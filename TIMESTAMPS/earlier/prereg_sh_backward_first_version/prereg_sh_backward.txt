@@ -1,0 +1,4 @@
+d672c4a7665ac8d1fa2460a88f682180a5ce03ae29606d1b7f3b3bd887f7b717  experiments/PREREG_sh_backward.md
+d2f192b5d73e4080c34e27d34e375b7e9aee34a5c59abdff789d8b5f9a5195bc  experiments/sh_backward.py
+80794ce9437fc7ef005f312960c5d4b2c047bdfe8d6dc45ddf8e9c8903e34697  theory/uniqueness_pieces.py
+private repository commit 2a62eac

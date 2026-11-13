@@ -1,0 +1,86 @@
+{
+  "mode": "smoke",
+  "graph": "close",
+  "mu_max": 4.478036515036575,
+  "speckle": {
+    "res": 48,
+    "L": 40,
+    "F": 6,
+    "analytic": {
+      "D": 1.026149451386269,
+      "r2": 0.9892402114904265,
+      "px": 79,
+      "comps": 1,
+      "comps8": 1
+    },
+    "rows": [
+      {
+        "D": 1.1955807094642021,
+        "r2": 0.963329345293599,
+        "px": 259,
+        "comps": 12,
+        "comps8": 10,
+        "S": 1,
+        "secs": 0.5
+      },
+      {
+        "D": 1.1830460993207201,
+        "r2": 0.9739056266684251,
+        "px": 162,
+        "comps": 14,
+        "comps8": 12,
+        "S": 4,
+        "secs": 1.9
+      }
+    ]
+  },
+  "gating": {
+    "res": 40,
+    "L": 30,
+    "S": 4,
+    "rows": [
+      {
+        "D": 1.3312628112707021,
+        "r2": 0.9467079841158387,
+        "px": 160,
+        "comps": 13,
+        "comps8": 10,
+        "F": 6,
+        "z": 0,
+        "secs": 0.7
+      },
+      {
+        "D": 0.8339666028013978,
+        "r2": 0.4877857107742789,
+        "px": 13,
+        "comps": 4,
+        "comps8": 4,
+        "F": 6,
+        "z": 1,
+        "secs": 0.0
+      },
+      {
+        "D": 1.4876072147233597,
+        "r2": 0.9985700577749287,
+        "px": 385,
+        "comps": 4,
+        "comps8": 2,
+        "F": 16,
+        "z": 0,
+        "secs": 3.0
+      },
+      {
+        "D": 0.762829118688227,
+        "r2": 0.9867647399162495,
+        "px": 19,
+        "comps": 7,
+        "comps8": 7,
+        "F": 16,
+        "z": 1,
+        "secs": 0.0
+      }
+    ]
+  },
+  "verdict_speckle": "SPECKLE: px 259 -> 162 and comps 12 -> 14 as S 1 -> 4; analytic px=79 comps=1. Excess does NOT behave like variance.",
+  "verdict_gating": "GATING: level set collapses at z=1 for F=[6, 16] -- width does not rescue resolvability."
+}

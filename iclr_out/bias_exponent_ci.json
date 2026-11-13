@@ -1,0 +1,35 @@
+{
+ "sb0.3_F>=48": {
+  "point": -1.074561094625268,
+  "lo": -1.5739081138035442,
+  "hi": -0.8491079271730121,
+  "dropped_nonpositive": 181,
+  "excludes_half": true,
+  "contains_one": true
+ },
+ "sb0.3_all F": {
+  "point": -1.1104822755632875,
+  "lo": -1.4416258274128908,
+  "hi": -0.971140990683104,
+  "dropped_nonpositive": 191,
+  "excludes_half": true,
+  "contains_one": true
+ },
+ "sb0.0_F>=48": {
+  "point": -0.6146237857275798,
+  "lo": -0.7474274852666052,
+  "hi": -0.4973980594924165,
+  "dropped_nonpositive": 0,
+  "excludes_half": false,
+  "contains_one": false
+ },
+ "sb0.0_all F": {
+  "point": -0.6640065189283046,
+  "lo": -0.753798076824,
+  "hi": -0.5900814720081295,
+  "dropped_nonpositive": 0,
+  "excludes_half": true,
+  "contains_one": false
+ },
+ "rule": "CONFIRMED"
+}

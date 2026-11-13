@@ -1,0 +1,28 @@
+# IP-GNN — verified dependency pins (2026-08-15)
+#
+# Supersedes the original requirements.txt, whose range `numpy>=1.24,<3` + `torch>=2.2`
+# ALLOWS the broken combination torch 2.3.x + numpy 2.x. See ENVIRONMENT.md.
+#
+# Symptom of the broken combo:
+#   UserWarning: Failed to initialize NumPy: _ARRAY_API not found
+#   RuntimeError: Numpy is not available
+#
+# Check after installing:
+#   python -c "import torch,numpy; torch.zeros(3).numpy(); print('bridge OK')"
+
+numpy>=2.0,<3
+torch>=2.4          # >=2.4 required for NumPy 2 support. the cluster runs 2.6.0+cu124.
+scipy>=1.10
+networkx>=3.0
+matplotlib>=3.7
+tqdm>=4.65
+
+# the cluster (CUDA 12.4), no internet -- build the wheel elsewhere and scp it over:
+#   pip install torch==2.6.* --index-url https://download.pytorch.org/whl/cu124
+#
+# Conservative alternative if you must keep torch 2.3.x:
+#   numpy>=1.24,<2  +  torch>=2.2,<2.4
+#
+# The core displacement pipeline (induced_boundary.py, boundary_extensions.py,
+# linear_boundary.py, fractal_frontier.py, log_paper/, sweeps/*.py)
+# is numpy-only and unaffected by the torch pin.

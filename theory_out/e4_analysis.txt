@@ -1,0 +1,6 @@
+F=  64: hub/ER displacement ratio 1.197 [1.146, 1.248]
+F= 128: hub/ER displacement ratio 1.393 [1.290, 1.514]
+F= 256: hub/ER displacement ratio 1.246 [1.052, 1.352]
+F= 512: hub/ER displacement ratio 0.994 [0.906, 1.212]
+verdict INCONCLUSIVE; trend (ratio512 - ratio128) CI [-0.537, -0.135] -> H3 True; depth spot ok = False
+predictors (Spearman with excess): {256: {'r6': 0.45652173913043476, 'pi4': 0.3217391304347825, 'hub': 0.582735391031654, 'gap': 0.2121739130434782}, 512: {'r6': 0.21652173913043476, 'pi4': 0.07391304347826086, 'hub': 0.34007393715429357, 'gap': 0.25304347826086954}}

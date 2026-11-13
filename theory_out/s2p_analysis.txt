@@ -1,0 +1,7 @@
+MUTAG        R_Gamma/R_Gamma_lin 0.924 [0.872,0.975] (vs s: 0.303) H1 True | H3 True F=16: s_x=1.02 argmax +0.25 p_in 0.99 drop +0.148 F=32: s_x=0.23 argmax +0.00 p_in 0.71 drop +0.125 F=64: s_x=1.07 argmax +0.25 p_in 1.00 drop +0.150
+PTC_MR       R_Gamma/R_Gamma_lin 0.904 [0.884,0.995] (vs s: 0.958) H1 True | H3 False F=16: s_x=1.02 argmax +0.50 p_in 0.71 drop +0.010 F=32: s_x=0.96 argmax +0.00 p_in 0.99 drop +0.026 F=64: s_x=1.04 argmax +0.50 p_in 0.95 drop +0.026
+PROTEINS     R_Gamma/R_Gamma_lin 0.794 [0.752,0.843] (vs s: 0.544) H1 True | H3 True F=16: s_x=1.17 argmax +0.00 p_in 1.00 drop +0.057 F=32: s_x=1.39 argmax +0.25 p_in 0.99 drop +0.056 F=64: s_x=1.40 argmax +0.00 p_in 1.00 drop +0.062
+NCI1         R_Gamma/R_Gamma_lin 0.862 [0.753,0.968] (vs s: 0.280) H1 True | H3 True F=16: s_x=1.01 argmax +0.25 p_in 1.00 drop +0.096 F=32: s_x=0.98 argmax +0.25 p_in 1.00 drop +0.098 F=64: s_x=1.11 argmax +0.25 p_in 1.00 drop +0.120
+IMDB-BINARY  R_Gamma/R_Gamma_lin 0.720 [0.667,0.794] (vs s: 0.368) H1 True | H3 True F=16: s_x=1.39 argmax +0.50 p_in 1.00 drop +0.094 F=32: s_x=1.43 argmax +0.50 p_in 1.00 drop +0.095 F=64: s_x=1.48 argmax +0.50 p_in 1.00 drop +0.101
+IMDB-MULTI   R_Gamma/R_Gamma_lin 1.050 [1.030,1.059] (vs s: 0.864) H1 False | H3 False F=16: s_x=1.43 argmax +0.00 p_in 0.82 drop +0.012 F=32: s_x=1.38 argmax -0.50 p_in 0.05 drop +0.006 F=64: s_x=1.36 argmax +0.00 p_in 0.71 drop +0.004
+verdict INCONCLUSIVE: H1 5/6, H1 refuted 1/6, H3 4/6

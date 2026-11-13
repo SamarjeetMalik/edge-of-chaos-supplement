@@ -1,0 +1,172 @@
+{
+ "repo-close": {
+  "S": 1024,
+  "n_changes": 1,
+  "crossing": 1.8443051450479735,
+  "all_crossings": [
+   1.8443051450479735
+  ],
+  "first_pos_2se": 1.9276987447698746,
+  "first32": 1.6347
+ },
+ "repo-middle": {
+  "S": 512,
+  "n_changes": 1,
+  "crossing": 1.6795844838011142,
+  "all_crossings": [
+   1.6795844838011142
+  ],
+  "first_pos_2se": 1.7406694560669458,
+  "first32": 1.6097
+ },
+ "repo-far": {
+  "S": 1024,
+  "n_changes": 1,
+  "crossing": 1.7207052304767476,
+  "all_crossings": [
+   1.7207052304767476
+  ],
+  "first_pos_2se": 1.7406694560669458,
+  "first32": 1.5599
+ },
+ "ER-n16": {
+  "S": 512,
+  "n_changes": 1,
+  "crossing": 1.5707310304557789,
+  "all_crossings": [
+   1.5707310304557789
+  ],
+  "first_pos_2se": 1.6159832635983264,
+  "first32": 1.5225
+ },
+ "ER-n32": {
+  "S": 512,
+  "n_changes": 1,
+  "crossing": 1.5239619465214256,
+  "all_crossings": [
+   1.5239619465214256
+  ],
+  "first_pos_2se": 1.5785774058577406,
+  "first32": 1.4103
+ },
+ "BA-n16": {
+  "S": 1024,
+  "n_changes": 1,
+  "crossing": 1.4455323976182974,
+  "all_crossings": [
+   1.4455323976182974
+  ],
+  "first_pos_2se": 1.491297071129707,
+  "first32": 1.4975
+ },
+ "BA-n32": {
+  "S": 512,
+  "n_changes": 1,
+  "crossing": 1.4538788599325276,
+  "all_crossings": [
+   1.4538788599325276
+  ],
+  "first_pos_2se": 1.4788284518828452,
+  "first32": 1.3354
+ },
+ "WS-n16": {
+  "S": 512,
+  "n_changes": 1,
+  "crossing": 1.6838668708121434,
+  "all_crossings": [
+   1.6838668708121434
+  ],
+  "first_pos_2se": 1.7406694560669458,
+  "first32": 1.5599
+ },
+ "WS-n32": {
+  "S": 512,
+  "n_changes": 1,
+  "crossing": 1.4426730343711394,
+  "all_crossings": [
+   1.4426730343711394
+  ],
+  "first_pos_2se": 1.491297071129707,
+  "first32": 1.4227
+ },
+ "MUTAG-0": {
+  "S": 512,
+  "n_changes": 1,
+  "crossing": 1.409256370475023,
+  "all_crossings": [
+   1.409256370475023
+  ],
+  "first_pos_2se": 1.4538912133891215,
+  "first32": 1.2232
+ },
+ "MUTAG-1": {
+  "S": 512,
+  "n_changes": 1,
+  "crossing": 1.422775763012812,
+  "all_crossings": [
+   1.422775763012812
+  ],
+  "first_pos_2se": 1.4663598326359832,
+  "first32": 1.3853
+ },
+ "PROTEINS-0": {
+  "S": 512,
+  "n_changes": 1,
+  "crossing": 1.5987638872046017,
+  "all_crossings": [
+   1.5987638872046017
+  ],
+  "first_pos_2se": 1.6159832635983264,
+  "first32": 1.6721
+ },
+ "PROTEINS-1": {
+  "S": 1024,
+  "n_changes": 1,
+  "crossing": 1.433076692408237,
+  "all_crossings": [
+   1.433076692408237
+  ],
+  "first_pos_2se": 1.4538912133891215,
+  "first32": 1.4352
+ },
+ "ENZYMES-0": {
+  "S": 512,
+  "n_changes": 1,
+  "crossing": 1.5038980144603575,
+  "all_crossings": [
+   1.5038980144603575
+  ],
+  "first_pos_2se": 1.5411715481171548,
+  "first32": 1.4851
+ },
+ "ENZYMES-1": {
+  "S": 512,
+  "n_changes": 1,
+  "crossing": 1.5600167201798973,
+  "all_crossings": [
+   1.5600167201798973
+  ],
+  "first_pos_2se": 1.6035146443514645,
+  "first32": 1.6347
+ },
+ "IMDB-BINARY-0": {
+  "S": 1024,
+  "n_changes": 1,
+  "crossing": 1.7705272967848342,
+  "all_crossings": [
+   1.7705272967848342
+  ],
+  "first_pos_2se": 1.8030125523012552,
+  "first32": 1.6721
+ },
+ "IMDB-BINARY-1": {
+  "S": 4096,
+  "n_changes": 1,
+  "crossing": 1.8522165730633975,
+  "all_crossings": [
+   1.8522165730633975
+  ],
+  "first_pos_2se": 1.8902928870292888,
+  "first32": 1.6596
+ }
+}

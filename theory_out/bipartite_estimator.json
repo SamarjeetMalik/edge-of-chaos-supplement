@@ -1,0 +1,59 @@
+{
+ "F": 512,
+ "L": 2560,
+ "S": 4,
+ "groups": 16,
+ "cells": {
+  "independent_draws/bipartite": {
+   "disp_pct": 0.40734893744539397,
+   "lo": 0.1755574203542844,
+   "hi": 0.7584302334094077,
+   "groups": 16
+  },
+  "independent_draws/non_bipartite": {
+   "disp_pct": 1.5945122192764822,
+   "lo": 1.0639734771419018,
+   "hi": 2.1398436162189483,
+   "groups": 16
+  },
+  "shared_draws_as_network/bipartite": {
+   "disp_pct": 1.2007534865468807,
+   "lo": 0.4447353774627417,
+   "hi": 2.063906294472055,
+   "groups": 16
+  },
+  "shared_draws_as_network/non_bipartite": {
+   "disp_pct": 3.962223300289262,
+   "lo": 2.913585593016676,
+   "hi": 4.917014470262045,
+   "groups": 16
+  }
+ },
+ "chain_true_Cq": {
+  "bipartite": 0.92,
+  "non_bipartite": 5.32
+ },
+ "network_measured": {
+  "Q4": [
+   1.69,
+   1.1,
+   2.32
+  ],
+  "C16": [
+   1.51,
+   0.95,
+   2.13
+  ],
+  "rr4-n16": [
+   3.92,
+   3.25,
+   4.58
+  ],
+  "C15": [
+   3.6,
+   2.98,
+   4.21
+  ],
+  "mlp_L2560": 4.47
+ }
+}

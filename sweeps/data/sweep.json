@@ -1,0 +1,332 @@
+{
+  "E0": {
+    "rows": [
+      {
+        "graph": "repo-close",
+        "mu_max": 4.478036515036577,
+        "field_scale": 5.140057078751334,
+        "tanh": 0.0037912782982285897,
+        "sublinear": 0.0028028177823756772
+      },
+      {
+        "graph": "repo-middle",
+        "mu_max": 3.873328567686907,
+        "field_scale": 5.1410541915073065,
+        "tanh": 0.004166250489500006,
+        "sublinear": 0.0026509373497569655
+      },
+      {
+        "graph": "repo-far",
+        "mu_max": 3.289945082937479,
+        "field_scale": 5.140502378629879,
+        "tanh": 0.003421183968741248,
+        "sublinear": 0.0031434406728917674
+      },
+      {
+        "graph": "ER-n16",
+        "mu_max": 5.634580659123986,
+        "field_scale": 5.144546838786737,
+        "tanh": 0.00256957305212481,
+        "sublinear": 0.0026076184194492175
+      },
+      {
+        "graph": "ER-n32",
+        "mu_max": 7.992567210070694,
+        "field_scale": 5.1324261625496845,
+        "tanh": 0.003312839123246758,
+        "sublinear": 0.002571802427876163
+      },
+      {
+        "graph": "BA-n16",
+        "mu_max": 4.584893559461237,
+        "field_scale": 5.14202240676033,
+        "tanh": 0.0019925673784547127,
+        "sublinear": 0.002205623754178432
+      }
+    ],
+    "max_excess": 0.004166250489500006,
+    "verdict": "DOMINANCE HOLDS to 0.08% of the field range (worst absolute excess +0.0042): consistent with the annealed Proposition 2 plus finite-L quenched fluctuation. The conic lower-bounds the true boundary."
+  },
+  "E1": {
+    "rows": [
+      {
+        "graph": "repo-close",
+        "n": 8,
+        "mu_max": 4.478036515036577,
+        "tanh_crossings": [],
+        "linear_crossings": [
+          1.1057
+        ],
+        "tanh_chi_max": -0.021006151985921952
+      },
+      {
+        "graph": "repo-middle",
+        "n": 8,
+        "mu_max": 3.873328567686907,
+        "tanh_crossings": [],
+        "linear_crossings": [
+          1.1057
+        ],
+        "tanh_chi_max": -0.021006151985921952
+      },
+      {
+        "graph": "repo-far",
+        "n": 8,
+        "mu_max": 3.289945082937479,
+        "tanh_crossings": [],
+        "linear_crossings": [
+          1.1057
+        ],
+        "tanh_chi_max": -0.021006151985921952
+      },
+      {
+        "graph": "ER-n16",
+        "n": 16,
+        "mu_max": 5.634580659123986,
+        "tanh_crossings": [],
+        "linear_crossings": [
+          1.0907
+        ],
+        "tanh_chi_max": -0.0333283663280051
+      },
+      {
+        "graph": "ER-n32",
+        "n": 32,
+        "mu_max": 7.992567210070694,
+        "tanh_crossings": [],
+        "linear_crossings": [
+          1.0907
+        ],
+        "tanh_chi_max": -0.025818743686484735
+      },
+      {
+        "graph": "BA-n16",
+        "n": 16,
+        "mu_max": 4.584893559461237,
+        "tanh_crossings": [],
+        "linear_crossings": [
+          1.0907
+        ],
+        "tanh_chi_max": -0.0333283663280051
+      },
+      {
+        "graph": "BA-n32",
+        "n": 32,
+        "mu_max": 7.46765334153122,
+        "tanh_crossings": [],
+        "linear_crossings": [
+          1.0907
+        ],
+        "tanh_chi_max": -0.025818743686484735
+      },
+      {
+        "graph": "WS-n16",
+        "n": 16,
+        "mu_max": 4.147637968639216,
+        "tanh_crossings": [],
+        "linear_crossings": [
+          1.0907
+        ],
+        "tanh_chi_max": -0.0333283663280051
+      },
+      {
+        "graph": "WS-n32",
+        "n": 32,
+        "mu_max": 4.310834076608891,
+        "tanh_crossings": [],
+        "linear_crossings": [
+          1.0907
+        ],
+        "tanh_chi_max": -0.025818743686484735
+      },
+      {
+        "graph": "MUTAG-0",
+        "n": 17,
+        "mu_max": 2.4567286289802444,
+        "tanh_crossings": [],
+        "linear_crossings": [
+          1.0907
+        ],
+        "tanh_chi_max": -0.033769679418038594
+      },
+      {
+        "graph": "MUTAG-1",
+        "n": 13,
+        "mu_max": 2.3871911820323075,
+        "tanh_crossings": [],
+        "linear_crossings": [
+          1.0907
+        ],
+        "tanh_chi_max": -0.028644053741123002
+      },
+      {
+        "graph": "PROTEINS-0",
+        "n": 27,
+        "mu_max": 3.603837722821802,
+        "tanh_crossings": [],
+        "linear_crossings": [
+          1.0907
+        ],
+        "tanh_chi_max": -0.025208657055048732
+      },
+      {
+        "graph": "PROTEINS-1",
+        "n": 24,
+        "mu_max": 4.5241212077369015,
+        "tanh_crossings": [],
+        "linear_crossings": [
+          1.0907
+        ],
+        "tanh_chi_max": -0.03857523403935372
+      },
+      {
+        "graph": "ENZYMES-0",
+        "n": 37,
+        "mu_max": 4.953272666751826,
+        "tanh_crossings": [],
+        "linear_crossings": [
+          1.1057
+        ],
+        "tanh_chi_max": -0.04353207202408981
+      },
+      {
+        "graph": "ENZYMES-1",
+        "n": 23,
+        "mu_max": 4.760882139633269,
+        "tanh_crossings": [],
+        "linear_crossings": [
+          1.0907
+        ],
+        "tanh_chi_max": -0.03087333584633243
+      },
+      {
+        "graph": "IMDB-BINARY-0",
+        "n": 20,
+        "mu_max": 9.102903011776599,
+        "tanh_crossings": [],
+        "linear_crossings": [
+          1.1057
+        ],
+        "tanh_chi_max": -0.025051957717817694
+      },
+      {
+        "graph": "IMDB-BINARY-1",
+        "n": 32,
+        "mu_max": 11.466372675619096,
+        "tanh_crossings": [],
+        "linear_crossings": [
+          1.0907
+        ],
+        "tanh_chi_max": -0.025818743686484735
+      }
+    ],
+    "n_no_tanh_crossing": 17,
+    "n_graphs": 17,
+    "linear_mean": 1.095111764705882,
+    "linear_std": 0.006834676493307162,
+    "c1_prediction": 1.0938666666666668,
+    "verdict": "tanh loses the crossing on 17/17 graphs; the linear crossing is graph-independent at 1.0951 +/- 0.0068 against the C1 prediction 1.0939."
+  },
+  "E2": {
+    "rows": [
+      {
+        "F": 6,
+        "tanh_crossings": [],
+        "linear_crossings": [
+          1.1057
+        ],
+        "tanh_chi_max": -0.021006151985921952,
+        "c1_prediction": 1.0938666666666668
+      },
+      {
+        "F": 16,
+        "tanh_crossings": [
+          1.4801,
+          1.495,
+          1.51
+        ],
+        "linear_crossings": [
+          1.0308
+        ],
+        "tanh_chi_max": 0.1521853495594445,
+        "c1_prediction": 1.0352
+      },
+      {
+        "F": 48,
+        "tanh_crossings": [
+          1.2105
+        ],
+        "linear_crossings": [
+          1.0158
+        ],
+        "tanh_chi_max": 0.26717436147221346,
+        "c1_prediction": 1.0117333333333334
+      },
+      {
+        "F": 128,
+        "tanh_crossings": [
+          1.0458
+        ],
+        "linear_crossings": [
+          1.0009
+        ],
+        "tanh_chi_max": 0.2947181891351154,
+        "c1_prediction": 1.0044
+      },
+      {
+        "F": 256,
+        "tanh_crossings": [
+          1.0458
+        ],
+        "linear_crossings": [
+          1.0009
+        ],
+        "tanh_chi_max": 0.3015551847353529,
+        "c1_prediction": 1.0022
+      }
+    ],
+    "verdict": "tanh has no crossing at 1/5 widths up to F=256; width does not restore it."
+  },
+  "E3": {
+    "analytic_D": 1.072884737745007,
+    "rows": [
+      {
+        "S": 32,
+        "D": 1.4655267295009469,
+        "lo": 1.4256761630861927,
+        "hi": 1.5120368915945783,
+        "excess": 0.39264199175593983,
+        "px": 367.75,
+        "secs": 39.5
+      },
+      {
+        "S": 128,
+        "D": 1.288979527776791,
+        "lo": 1.2131615928998842,
+        "hi": 1.3638706429988963,
+        "excess": 0.216094790031784,
+        "px": 204.25,
+        "secs": 83.0
+      },
+      {
+        "S": 512,
+        "D": 1.1700380038868812,
+        "lo": 1.161038247792451,
+        "hi": 1.1800887304273378,
+        "excess": 0.09715326614187414,
+        "px": 122.75,
+        "secs": 236.3
+      },
+      {
+        "S": 1024,
+        "D": 1.1670379179546142,
+        "lo": 1.0797613169208335,
+        "hi": 1.2630859881281038,
+        "excess": 0.09415318020960717,
+        "px": 92.25,
+        "secs": 460.8
+      }
+    ],
+    "verdict": "STILL SHORT at S=1024: best D=1.167 [1.080,1.263] vs analytic 1.073 (excess +0.094)."
+  }
+}

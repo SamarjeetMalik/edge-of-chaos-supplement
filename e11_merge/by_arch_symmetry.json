@@ -1,0 +1,22 @@
+{
+ "symmetric": [
+  "gcn",
+  "gin"
+ ],
+ "non_symmetric": [
+  "sage"
+ ],
+ "measured_minus_clin_symmetric": [
+  -0.0038870666064408014,
+  -0.009881985555219215,
+  0.0025228868619434105,
+  64
+ ],
+ "measured_minus_clin_nonsymmetric": [
+  -0.00022211155564161571,
+  -0.006158321066443653,
+  0.006527190478439635,
+  32
+ ],
+ "intervals_overlap": true
+}

@@ -1,0 +1,441 @@
+{
+  "F0_max_deviation": 0.0,
+  "F1": {
+    "rows": [
+      {
+        "graph": "repo-close",
+        "mu_max": 4.478036515036577,
+        "analytic_D": 1.072884737745007,
+        "D": 1.4655267295009469,
+        "lo": 1.4256761630861927,
+        "hi": 1.5120368915945783,
+        "excess": 0.39264199175593983,
+        "min_sigma_s": 1.537684210526316,
+        "px_inside_conic": 0
+      },
+      {
+        "graph": "ER-n16",
+        "mu_max": 5.634580659123986,
+        "analytic_D": 1.072884737745007,
+        "D": 1.387343843948512,
+        "lo": 1.3650047673455334,
+        "hi": 1.4096829205514905,
+        "excess": 0.3144591062035049,
+        "min_sigma_s": 1.4580526315789475,
+        "px_inside_conic": 0
+      },
+      {
+        "graph": "BA-n16",
+        "mu_max": 4.584893559461237,
+        "analytic_D": 1.072884737745007,
+        "D": 1.3921769983642838,
+        "lo": 1.3423718754094633,
+        "hi": 1.460941059984735,
+        "excess": 0.31929226061927674,
+        "min_sigma_s": 1.3034736842105263,
+        "px_inside_conic": 0
+      },
+      {
+        "graph": "WS-n16",
+        "mu_max": 4.147637968639216,
+        "analytic_D": 1.072884737745007,
+        "D": 1.3567902218945749,
+        "lo": 1.3152062750280176,
+        "hi": 1.4065645899725379,
+        "excess": 0.28390548414956784,
+        "min_sigma_s": 1.5002105263157897,
+        "px_inside_conic": 0
+      },
+      {
+        "graph": "MUTAG-0",
+        "mu_max": 2.4567286289802444,
+        "analytic_D": 1.072884737745007,
+        "D": 1.4061996586223926,
+        "lo": 1.3734890908677004,
+        "hi": 1.4360738649919866,
+        "excess": 0.33331492087738557,
+        "min_sigma_s": 0.8303684210526316,
+        "px_inside_conic": 0
+      },
+      {
+        "graph": "IMDB-BINARY-0",
+        "mu_max": 9.102903011776599,
+        "analytic_D": 1.072884737745007,
+        "D": 1.5201059119683233,
+        "lo": 1.4816021715531646,
+        "hi": 1.563385979823324,
+        "excess": 0.4472211742233163,
+        "min_sigma_s": 1.537684210526316,
+        "px_inside_conic": 0
+      }
+    ],
+    "verdict": "On 6/6 graphs the measured D excludes the analytic value; on 6/6 the level set never enters the conic region. The 1-D result generalizes to 2-D across families."
+  },
+  "F2": {
+    "rows": [
+      {
+        "F": 4,
+        "crossings": [],
+        "chi_max": -0.03897438655660451
+      },
+      {
+        "F": 6,
+        "crossings": [],
+        "chi_max": -0.02146284410670136
+      },
+      {
+        "F": 8,
+        "crossings": [
+          2.9439,
+          2.9688
+        ],
+        "chi_max": 0.012999163062076944
+      },
+      {
+        "F": 10,
+        "crossings": [
+          1.8591,
+          1.8965,
+          1.9215,
+          1.9838,
+          1.9963,
+          2.0087,
+          2.0337,
+          2.2207,
+          2.2332,
+          2.4202,
+          2.4327
+        ],
+        "chi_max": 0.06340631321286441
+      },
+      {
+        "F": 12,
+        "crossings": [
+          1.6347,
+          1.7594,
+          1.7718
+        ],
+        "chi_max": 0.11066625402531101
+      },
+      {
+        "F": 14,
+        "crossings": [
+          1.5723,
+          1.6097,
+          1.6222
+        ],
+        "chi_max": 0.13736546411837447
+      },
+      {
+        "F": 16,
+        "crossings": [
+          1.3728,
+          1.3853,
+          1.3978,
+          1.4227,
+          1.4352,
+          1.4726,
+          1.5349
+        ],
+        "chi_max": 0.1575633520759781
+      },
+      {
+        "F": 20,
+        "crossings": [
+          1.3354
+        ],
+        "chi_max": 0.2038584618647814
+      },
+      {
+        "F": 24,
+        "crossings": [
+          1.2482,
+          1.2731,
+          1.298
+        ],
+        "chi_max": 0.21972264700494373
+      },
+      {
+        "F": 32,
+        "crossings": [
+          1.2232
+        ],
+        "chi_max": 0.24097052630045826
+      }
+    ],
+    "no_crossing": [
+      4,
+      6
+    ],
+    "crossing": [
+      8,
+      10,
+      12,
+      14,
+      16,
+      20,
+      24,
+      32
+    ],
+    "threshold": "between F=6 and F=8"
+  },
+  "F3": {
+    "rows": [
+      {
+        "graph": "repo-close",
+        "operator": "raw",
+        "tanh_crossings": [],
+        "linear_crossings": [
+          1.1057
+        ],
+        "chi_max": -0.021006151985921952
+      },
+      {
+        "graph": "repo-close",
+        "operator": "selfloop",
+        "tanh_crossings": [],
+        "linear_crossings": [
+          1.1057
+        ],
+        "chi_max": -0.021006151985921952
+      },
+      {
+        "graph": "repo-close",
+        "operator": "rw",
+        "tanh_crossings": [],
+        "linear_crossings": [
+          1.1057
+        ],
+        "chi_max": -0.021006151985921952
+      },
+      {
+        "graph": "repo-close",
+        "operator": "sym",
+        "tanh_crossings": [],
+        "linear_crossings": [
+          1.1057
+        ],
+        "chi_max": -0.021006151985921952
+      },
+      {
+        "graph": "ER-n16",
+        "operator": "raw",
+        "tanh_crossings": [],
+        "linear_crossings": [
+          1.0907
+        ],
+        "chi_max": -0.0333283663280051
+      },
+      {
+        "graph": "ER-n16",
+        "operator": "selfloop",
+        "tanh_crossings": [],
+        "linear_crossings": [
+          1.0907
+        ],
+        "chi_max": -0.0333283663280051
+      },
+      {
+        "graph": "ER-n16",
+        "operator": "rw",
+        "tanh_crossings": [],
+        "linear_crossings": [
+          1.0907
+        ],
+        "chi_max": -0.0333283663280051
+      },
+      {
+        "graph": "ER-n16",
+        "operator": "sym",
+        "tanh_crossings": [],
+        "linear_crossings": [
+          1.0907
+        ],
+        "chi_max": -0.0333283663280051
+      },
+      {
+        "graph": "BA-n16",
+        "operator": "raw",
+        "tanh_crossings": [],
+        "linear_crossings": [
+          1.0907
+        ],
+        "chi_max": -0.0333283663280051
+      },
+      {
+        "graph": "BA-n16",
+        "operator": "selfloop",
+        "tanh_crossings": [],
+        "linear_crossings": [
+          1.0907
+        ],
+        "chi_max": -0.0333283663280051
+      },
+      {
+        "graph": "BA-n16",
+        "operator": "rw",
+        "tanh_crossings": [],
+        "linear_crossings": [
+          1.0907
+        ],
+        "chi_max": -0.0333283663280051
+      },
+      {
+        "graph": "BA-n16",
+        "operator": "sym",
+        "tanh_crossings": [],
+        "linear_crossings": [
+          1.0907
+        ],
+        "chi_max": -0.0333283663280051
+      }
+    ],
+    "n_no_crossing": 12,
+    "n_cells": 12
+  },
+  "F4": {
+    "rows": [
+      {
+        "activation": "tanh",
+        "odd": true,
+        "crossings": [],
+        "chi_max": -0.021006151985921952
+      },
+      {
+        "activation": "sublinear",
+        "odd": true,
+        "crossings": [],
+        "chi_max": -0.022180187773424988
+      },
+      {
+        "activation": "softsign",
+        "odd": true,
+        "crossings": [],
+        "chi_max": -0.02120342116733816
+      },
+      {
+        "activation": "arctan",
+        "odd": true,
+        "crossings": [],
+        "chi_max": -0.02066391629881785
+      },
+      {
+        "activation": "erf",
+        "odd": true,
+        "crossings": [],
+        "chi_max": -0.02100356819832672
+      },
+      {
+        "activation": "relu",
+        "odd": false,
+        "crossings": [],
+        "chi_max": -589.2404183923229
+      },
+      {
+        "activation": "gelu",
+        "odd": false,
+        "crossings": [],
+        "chi_max": -0.13587919601958712
+      },
+      {
+        "activation": "linear",
+        "odd": true,
+        "crossings": [
+          1.1057
+        ],
+        "chi_max": 1.0044425072655851
+      }
+    ],
+    "odd_nonlinear_no_crossing": [
+      "tanh",
+      "sublinear",
+      "softsign",
+      "arctan",
+      "erf"
+    ]
+  },
+  "F5": {
+    "rows": [
+      {
+        "F": 6,
+        "L": 40,
+        "crossings": [],
+        "chi_max": -0.031677953083981025
+      },
+      {
+        "F": 6,
+        "L": 80,
+        "crossings": [],
+        "chi_max": -0.03313820863289669
+      },
+      {
+        "F": 6,
+        "L": 160,
+        "crossings": [],
+        "chi_max": -0.021006151985921952
+      },
+      {
+        "F": 6,
+        "L": 320,
+        "crossings": [],
+        "chi_max": -0.020429308650874885
+      },
+      {
+        "F": 6,
+        "L": 640,
+        "crossings": [],
+        "chi_max": -0.018263794971422213
+      },
+      {
+        "F": 16,
+        "L": 40,
+        "crossings": [
+          1.3902,
+          1.4202,
+          1.4351
+        ],
+        "chi_max": 0.17665478125110345
+      },
+      {
+        "F": 16,
+        "L": 80,
+        "crossings": [
+          1.3902,
+          1.4351,
+          1.4501
+        ],
+        "chi_max": 0.16194717781479878
+      },
+      {
+        "F": 16,
+        "L": 160,
+        "crossings": [
+          1.4801,
+          1.495,
+          1.51
+        ],
+        "chi_max": 0.1521853495594445
+      },
+      {
+        "F": 16,
+        "L": 320,
+        "crossings": [
+          1.4651
+        ],
+        "chi_max": 0.15442017113842632
+      },
+      {
+        "F": 16,
+        "L": 640,
+        "crossings": [
+          1.4501,
+          1.4651,
+          1.4801,
+          1.495,
+          1.51
+        ],
+        "chi_max": 0.15206950709383904
+      }
+    ]
+  }
+}

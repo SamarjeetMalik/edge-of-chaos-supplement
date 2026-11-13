@@ -1,0 +1,1051 @@
+{
+  "ray": 0.5,
+  "conic_sigma_s": 0.8660254037844386,
+  "G1": {
+    "ray": 0.5,
+    "conic_sigma_s": 0.8660254037844386,
+    "rows": [
+      {
+        "graph": "repo-close",
+        "n": 8,
+        "mu_max": 4.478036515036577,
+        "tanh_crossings": [
+          1.6347,
+          1.6472,
+          1.9589,
+          2.0711,
+          2.0836,
+          2.1085,
+          2.121
+        ],
+        "linear_crossings": [
+          0.9738
+        ],
+        "tanh_chi_max": 0.041342506829980585
+      },
+      {
+        "graph": "repo-middle",
+        "n": 8,
+        "mu_max": 3.873328567686907,
+        "tanh_crossings": [
+          1.6097,
+          1.6222,
+          1.6347,
+          1.6472,
+          1.6721,
+          1.722,
+          1.7469
+        ],
+        "linear_crossings": [
+          0.9738
+        ],
+        "tanh_chi_max": 0.05384191912349713
+      },
+      {
+        "graph": "repo-far",
+        "n": 8,
+        "mu_max": 3.289945082937479,
+        "tanh_crossings": [
+          1.5599,
+          1.5723,
+          1.6097,
+          1.6222,
+          1.6596,
+          1.6846,
+          1.697,
+          1.7095,
+          1.7344,
+          2.707,
+          2.7195
+        ],
+        "linear_crossings": [
+          0.9738
+        ],
+        "tanh_chi_max": 0.0440653917776693
+      },
+      {
+        "graph": "ER-n16",
+        "n": 16,
+        "mu_max": 5.634580659123986,
+        "tanh_crossings": [
+          1.5225,
+          1.5349,
+          1.5474,
+          1.5723,
+          1.5973,
+          1.6097,
+          1.6347
+        ],
+        "linear_crossings": [
+          0.9614
+        ],
+        "tanh_chi_max": 0.08462613444251457
+      },
+      {
+        "graph": "ER-n32",
+        "n": 32,
+        "mu_max": 7.992567210070694,
+        "tanh_crossings": [
+          1.4103,
+          1.4477,
+          1.4975
+        ],
+        "linear_crossings": [
+          0.9863
+        ],
+        "tanh_chi_max": 0.11012553514793781
+      },
+      {
+        "graph": "BA-n16",
+        "n": 16,
+        "mu_max": 4.584893559461237,
+        "tanh_crossings": [
+          1.4975
+        ],
+        "linear_crossings": [
+          0.9614
+        ],
+        "tanh_chi_max": 0.09045229096039323
+      },
+      {
+        "graph": "BA-n32",
+        "n": 32,
+        "mu_max": 7.46765334153122,
+        "tanh_crossings": [
+          1.3354,
+          1.4227,
+          1.4477
+        ],
+        "linear_crossings": [
+          0.9863
+        ],
+        "tanh_chi_max": 0.10764016269951916
+      },
+      {
+        "graph": "WS-n16",
+        "n": 16,
+        "mu_max": 4.147637968639216,
+        "tanh_crossings": [
+          1.5599,
+          1.5723,
+          1.5973
+        ],
+        "linear_crossings": [
+          0.9614
+        ],
+        "tanh_chi_max": 0.0977896853529274
+      },
+      {
+        "graph": "WS-n32",
+        "n": 32,
+        "mu_max": 4.310834076608891,
+        "tanh_crossings": [
+          1.4227,
+          1.4352,
+          1.4477
+        ],
+        "linear_crossings": [
+          0.9863
+        ],
+        "tanh_chi_max": 0.111384946786187
+      },
+      {
+        "graph": "MUTAG-0",
+        "n": 17,
+        "mu_max": 2.4567286289802444,
+        "tanh_crossings": [
+          1.2232,
+          1.3105,
+          1.4227
+        ],
+        "linear_crossings": [
+          0.9738
+        ],
+        "tanh_chi_max": 0.10841305501097244
+      },
+      {
+        "graph": "MUTAG-1",
+        "n": 13,
+        "mu_max": 2.3871911820323075,
+        "tanh_crossings": [
+          1.3853,
+          1.3978,
+          1.4103,
+          1.5474,
+          1.5599
+        ],
+        "linear_crossings": [
+          0.9614
+        ],
+        "tanh_chi_max": 0.09281491736974908
+      },
+      {
+        "graph": "PROTEINS-0",
+        "n": 27,
+        "mu_max": 3.603837722821802,
+        "tanh_crossings": [
+          1.6721,
+          1.6846,
+          1.697
+        ],
+        "linear_crossings": [
+          0.9738
+        ],
+        "tanh_chi_max": 0.07982807149441035
+      },
+      {
+        "graph": "PROTEINS-1",
+        "n": 24,
+        "mu_max": 4.5241212077369015,
+        "tanh_crossings": [
+          1.4352,
+          1.4477,
+          1.4601
+        ],
+        "linear_crossings": [
+          0.9738
+        ],
+        "tanh_chi_max": 0.10159368820938283
+      },
+      {
+        "graph": "ENZYMES-0",
+        "n": 37,
+        "mu_max": 4.953272666751826,
+        "tanh_crossings": [
+          1.4851,
+          1.5349,
+          1.5848
+        ],
+        "linear_crossings": [
+          0.9738
+        ],
+        "tanh_chi_max": 0.10463754046674176
+      },
+      {
+        "graph": "ENZYMES-1",
+        "n": 23,
+        "mu_max": 4.760882139633269,
+        "tanh_crossings": [
+          1.6347,
+          1.6472,
+          1.6721,
+          1.697,
+          1.7095
+        ],
+        "linear_crossings": [
+          0.9863
+        ],
+        "tanh_chi_max": 0.10770739216589716
+      },
+      {
+        "graph": "IMDB-BINARY-0",
+        "n": 20,
+        "mu_max": 9.102903011776599,
+        "tanh_crossings": [
+          1.6721,
+          1.6846,
+          1.697,
+          1.7095,
+          1.722,
+          1.7594,
+          1.7718,
+          1.7843,
+          1.7968,
+          1.8092,
+          1.8217
+        ],
+        "linear_crossings": [
+          0.9614
+        ],
+        "tanh_chi_max": 0.06390191178389369
+      },
+      {
+        "graph": "IMDB-BINARY-1",
+        "n": 32,
+        "mu_max": 11.466372675619096,
+        "tanh_crossings": [
+          1.6596,
+          1.6721,
+          1.7344,
+          1.7469,
+          1.7843,
+          1.8092,
+          1.8342,
+          1.8467,
+          1.8591,
+          1.8716,
+          1.8841,
+          1.9215,
+          1.9339,
+          1.9963,
+          2.0087,
+          2.0212,
+          2.0337
+        ],
+        "linear_crossings": [
+          0.9863
+        ],
+        "tanh_chi_max": 0.052609870126254815
+      }
+    ],
+    "n_no_crossing": 0,
+    "n_graphs": 17,
+    "linear_min": 0.9614,
+    "linear_max": 0.9863
+  },
+  "G2": {
+    "rows": [
+      {
+        "graph": "repo-close",
+        "operator": "raw",
+        "mu_max": 4.4780365150365835,
+        "tanh_crossings": [
+          1.6347,
+          1.6472,
+          1.9589,
+          2.0711,
+          2.0836,
+          2.1085,
+          2.121
+        ],
+        "linear_crossings": [
+          0.9738
+        ],
+        "chi_max": 0.041342507032091434
+      },
+      {
+        "graph": "repo-close",
+        "operator": "selfloop",
+        "mu_max": 5.4780365150365835,
+        "tanh_crossings": [
+          2.0462,
+          2.0586,
+          2.1459,
+          2.1584,
+          2.2456,
+          2.2831,
+          2.3205,
+          2.3329,
+          2.3579,
+          2.3828,
+          2.3953,
+          2.4077,
+          2.4202,
+          2.4826,
+          2.495,
+          2.5698,
+          2.5823,
+          2.6446,
+          2.6571,
+          2.707,
+          2.7319,
+          2.7569,
+          2.7693,
+          2.8441,
+          2.8566,
+          2.8691,
+          2.8815,
+          2.894,
+          2.9439,
+          2.9564,
+          2.9688,
+          2.9813,
+          2.9938
+        ],
+        "linear_crossings": [
+          0.9738
+        ],
+        "chi_max": 0.028160274697586897
+      },
+      {
+        "graph": "repo-close",
+        "operator": "rw",
+        "mu_max": 1.0000000000000007,
+        "tanh_crossings": [],
+        "linear_crossings": [
+          0.9738
+        ],
+        "chi_max": -0.029778761989892016
+      },
+      {
+        "graph": "repo-close",
+        "operator": "sym",
+        "mu_max": 0.9999999999999999,
+        "tanh_crossings": [
+          1.722,
+          1.7344,
+          1.8841,
+          1.8965,
+          1.909,
+          1.9464,
+          1.9713,
+          1.9838,
+          1.9963,
+          2.0462,
+          2.0586,
+          2.0836,
+          2.096,
+          2.8441,
+          2.8566
+        ],
+        "linear_crossings": [
+          0.9738
+        ],
+        "chi_max": 0.053010130740168165
+      },
+      {
+        "graph": "ER-n16",
+        "operator": "raw",
+        "mu_max": 5.63458065912399,
+        "tanh_crossings": [
+          1.5225,
+          1.5349,
+          1.5474,
+          1.5723,
+          1.5973,
+          1.6097,
+          1.6347
+        ],
+        "linear_crossings": [
+          0.9614
+        ],
+        "chi_max": 0.08462610020557722
+      },
+      {
+        "graph": "ER-n16",
+        "operator": "selfloop",
+        "mu_max": 6.634580659123992,
+        "tanh_crossings": [
+          1.722,
+          1.7843,
+          1.7968
+        ],
+        "linear_crossings": [
+          0.9614
+        ],
+        "chi_max": 0.07285649821182937
+      },
+      {
+        "graph": "ER-n16",
+        "operator": "rw",
+        "mu_max": 1.0000000000000022,
+        "tanh_crossings": [],
+        "linear_crossings": [
+          0.9614
+        ],
+        "chi_max": -0.032168381675705626
+      },
+      {
+        "graph": "ER-n16",
+        "operator": "sym",
+        "mu_max": 1.0000000000000016,
+        "tanh_crossings": [
+          1.5723,
+          1.5848,
+          1.6222
+        ],
+        "linear_crossings": [
+          0.9614
+        ],
+        "chi_max": 0.09385780959159655
+      },
+      {
+        "graph": "BA-n16",
+        "operator": "raw",
+        "mu_max": 4.58489355946123,
+        "tanh_crossings": [
+          1.4975
+        ],
+        "linear_crossings": [
+          0.9614
+        ],
+        "chi_max": 0.09045233441945791
+      },
+      {
+        "graph": "BA-n16",
+        "operator": "selfloop",
+        "mu_max": 5.5848935594612445,
+        "tanh_crossings": [
+          1.51,
+          1.5225,
+          1.5474,
+          1.5723,
+          1.5848,
+          1.6222,
+          1.6596,
+          1.6846,
+          1.697,
+          1.7095,
+          1.722,
+          1.8092,
+          1.8217,
+          1.8342,
+          1.8467
+        ],
+        "linear_crossings": [
+          0.9614
+        ],
+        "chi_max": 0.07536824026381246
+      },
+      {
+        "graph": "BA-n16",
+        "operator": "rw",
+        "mu_max": 1.0000000000000018,
+        "tanh_crossings": [],
+        "linear_crossings": [
+          0.9614
+        ],
+        "chi_max": -0.030060126042999312
+      },
+      {
+        "graph": "BA-n16",
+        "operator": "sym",
+        "mu_max": 1.0000000000000024,
+        "tanh_crossings": [
+          1.4103,
+          1.4227,
+          1.4352,
+          1.4477,
+          1.4726
+        ],
+        "linear_crossings": [
+          0.9614
+        ],
+        "chi_max": 0.09873412323162464
+      },
+      {
+        "graph": "WS-n16",
+        "operator": "raw",
+        "mu_max": 4.1476379686392235,
+        "tanh_crossings": [
+          1.5599,
+          1.5723,
+          1.5973
+        ],
+        "linear_crossings": [
+          0.9614
+        ],
+        "chi_max": 0.09778819612528966
+      },
+      {
+        "graph": "WS-n16",
+        "operator": "selfloop",
+        "mu_max": 5.147637968639222,
+        "tanh_crossings": [
+          1.7469,
+          1.7594,
+          1.7968,
+          1.8092,
+          1.8217,
+          1.8965,
+          1.909
+        ],
+        "linear_crossings": [
+          0.9614
+        ],
+        "chi_max": 0.07980804898477979
+      },
+      {
+        "graph": "WS-n16",
+        "operator": "rw",
+        "mu_max": 1.0000000000000002,
+        "tanh_crossings": [],
+        "linear_crossings": [
+          0.9614
+        ],
+        "chi_max": -0.032249656432659445
+      },
+      {
+        "graph": "WS-n16",
+        "operator": "sym",
+        "mu_max": 1.0000000000000009,
+        "tanh_crossings": [
+          1.7469,
+          1.7594,
+          1.7843,
+          1.8591,
+          1.8716
+        ],
+        "linear_crossings": [
+          0.9614
+        ],
+        "chi_max": 0.10112694411963291
+      }
+    ],
+    "n_no_crossing": 4,
+    "n_cells": 16,
+    "n_distinct_chi": 15
+  },
+  "G3": {
+    "rows": [
+      {
+        "activation": "tanh",
+        "crossings": [
+          1.6347,
+          1.6472,
+          1.9589,
+          2.0711,
+          2.0836,
+          2.1085,
+          2.121
+        ],
+        "chi_max": 0.041342506829980585,
+        "phi_prime_0": 1.0,
+        "sup_phi_prime": 1.0,
+        "phi_prime_tail": 0.0,
+        "odd": true
+      },
+      {
+        "activation": "sublinear",
+        "crossings": [],
+        "chi_max": -0.025566523899016785,
+        "phi_prime_0": 1.0,
+        "sup_phi_prime": 1.0,
+        "phi_prime_tail": 0.11200098545494398,
+        "odd": true
+      },
+      {
+        "activation": "softsign",
+        "crossings": [],
+        "chi_max": -0.017915448806947898,
+        "phi_prime_0": 1.0,
+        "sup_phi_prime": 1.0,
+        "phi_prime_tail": 0.002266710105294669,
+        "odd": true
+      },
+      {
+        "activation": "arctan",
+        "crossings": [
+          2.2955,
+          2.308,
+          2.3454,
+          2.3579,
+          2.4826,
+          2.52,
+          2.5948,
+          2.6072,
+          2.6696,
+          2.6945,
+          2.7319,
+          2.7693,
+          2.919,
+          2.9314,
+          2.9564,
+          2.9688,
+          2.9813,
+          2.9938
+        ],
+        "chi_max": 0.017267335002518813,
+        "phi_prime_0": 1.0,
+        "sup_phi_prime": 1.0,
+        "phi_prime_tail": 0.0024927708647813,
+        "odd": true
+      },
+      {
+        "activation": "erf",
+        "crossings": [
+          1.4975,
+          1.51,
+          1.5225,
+          1.5349,
+          1.5723,
+          1.5848,
+          1.6721,
+          1.6846,
+          1.7095,
+          1.722,
+          1.7469,
+          1.7594,
+          1.7843,
+          1.8217,
+          1.8342,
+          1.8965,
+          1.909
+        ],
+        "chi_max": 0.04971967761235535,
+        "phi_prime_0": 1.0,
+        "sup_phi_prime": 1.0,
+        "phi_prime_tail": 3.2194679361764973e-137,
+        "odd": true
+      },
+      {
+        "activation": "relu",
+        "crossings": [],
+        "chi_max": -344.32947056540496,
+        "phi_prime_0": 0.0,
+        "sup_phi_prime": 1.0,
+        "phi_prime_tail": 1.0,
+        "odd": false
+      },
+      {
+        "activation": "gelu",
+        "crossings": [],
+        "chi_max": -0.18537546642570185,
+        "phi_prime_0": 0.5,
+        "sup_phi_prime": 1.0998389235600563,
+        "phi_prime_tail": 1.0000000000000515,
+        "odd": false
+      },
+      {
+        "activation": "linear",
+        "crossings": [
+          0.9738
+        ],
+        "chi_max": 1.0219728261658878,
+        "phi_prime_0": 1.0,
+        "sup_phi_prime": 1.0,
+        "phi_prime_tail": 1.0,
+        "odd": true
+      }
+    ]
+  },
+  "G4": {
+    "rows": [
+      {
+        "L": 20,
+        "F": 4,
+        "LoverF": 5.0,
+        "crossing": false,
+        "first_crossing": null,
+        "chi_max": -0.07999904377632293
+      },
+      {
+        "L": 20,
+        "F": 6,
+        "LoverF": 3.3333333333333335,
+        "crossing": true,
+        "first_crossing": 1.8095,
+        "chi_max": 0.052793534766366196
+      },
+      {
+        "L": 20,
+        "F": 8,
+        "LoverF": 2.5,
+        "crossing": true,
+        "first_crossing": 1.5998,
+        "chi_max": 0.17124013933540286
+      },
+      {
+        "L": 20,
+        "F": 12,
+        "LoverF": 1.6666666666666667,
+        "crossing": true,
+        "first_crossing": 1.495,
+        "chi_max": 0.2198047314244381
+      },
+      {
+        "L": 20,
+        "F": 16,
+        "LoverF": 1.25,
+        "crossing": true,
+        "first_crossing": 1.3004,
+        "chi_max": 0.2497919030857831
+      },
+      {
+        "L": 20,
+        "F": 24,
+        "LoverF": 0.8333333333333334,
+        "crossing": true,
+        "first_crossing": 1.3004,
+        "chi_max": 0.2709823266514797
+      },
+      {
+        "L": 20,
+        "F": 32,
+        "LoverF": 0.625,
+        "crossing": true,
+        "first_crossing": 1.2554,
+        "chi_max": 0.2693203204267757
+      },
+      {
+        "L": 40,
+        "F": 4,
+        "LoverF": 10.0,
+        "crossing": false,
+        "first_crossing": null,
+        "chi_max": -0.04315570238441271
+      },
+      {
+        "L": 40,
+        "F": 6,
+        "LoverF": 6.666666666666667,
+        "crossing": true,
+        "first_crossing": 1.7795,
+        "chi_max": 0.06594692152137444
+      },
+      {
+        "L": 40,
+        "F": 8,
+        "LoverF": 5.0,
+        "crossing": true,
+        "first_crossing": 1.51,
+        "chi_max": 0.12814734158704283
+      },
+      {
+        "L": 40,
+        "F": 12,
+        "LoverF": 3.3333333333333335,
+        "crossing": true,
+        "first_crossing": 1.3902,
+        "chi_max": 0.19745868784440984
+      },
+      {
+        "L": 40,
+        "F": 16,
+        "LoverF": 2.5,
+        "crossing": true,
+        "first_crossing": 1.3453,
+        "chi_max": 0.23410911696347814
+      },
+      {
+        "L": 40,
+        "F": 24,
+        "LoverF": 1.6666666666666667,
+        "crossing": true,
+        "first_crossing": 1.2255,
+        "chi_max": 0.2651772470454459
+      },
+      {
+        "L": 40,
+        "F": 32,
+        "LoverF": 1.25,
+        "crossing": true,
+        "first_crossing": 1.1955,
+        "chi_max": 0.2794803227408633
+      },
+      {
+        "L": 80,
+        "F": 4,
+        "LoverF": 20.0,
+        "crossing": false,
+        "first_crossing": null,
+        "chi_max": -0.0484033761198152
+      },
+      {
+        "L": 80,
+        "F": 6,
+        "LoverF": 13.333333333333334,
+        "crossing": true,
+        "first_crossing": 1.495,
+        "chi_max": 0.060013275522965
+      },
+      {
+        "L": 80,
+        "F": 8,
+        "LoverF": 10.0,
+        "crossing": true,
+        "first_crossing": 1.3902,
+        "chi_max": 0.13683671207810957
+      },
+      {
+        "L": 80,
+        "F": 12,
+        "LoverF": 6.666666666666667,
+        "crossing": true,
+        "first_crossing": 1.3603,
+        "chi_max": 0.21046479541276547
+      },
+      {
+        "L": 80,
+        "F": 16,
+        "LoverF": 5.0,
+        "crossing": true,
+        "first_crossing": 1.2854,
+        "chi_max": 0.23723037812385264
+      },
+      {
+        "L": 80,
+        "F": 24,
+        "LoverF": 3.3333333333333335,
+        "crossing": true,
+        "first_crossing": 1.2405,
+        "chi_max": 0.2531527268115117
+      },
+      {
+        "L": 80,
+        "F": 32,
+        "LoverF": 2.5,
+        "crossing": true,
+        "first_crossing": 1.1806,
+        "chi_max": 0.2723662683957664
+      },
+      {
+        "L": 160,
+        "F": 4,
+        "LoverF": 40.0,
+        "crossing": false,
+        "first_crossing": null,
+        "chi_max": -0.033822883209164434
+      },
+      {
+        "L": 160,
+        "F": 6,
+        "LoverF": 26.666666666666668,
+        "crossing": true,
+        "first_crossing": 1.6747,
+        "chi_max": 0.05977582527496354
+      },
+      {
+        "L": 160,
+        "F": 8,
+        "LoverF": 20.0,
+        "crossing": true,
+        "first_crossing": 1.4801,
+        "chi_max": 0.13258247210189344
+      },
+      {
+        "L": 160,
+        "F": 12,
+        "LoverF": 13.333333333333334,
+        "crossing": true,
+        "first_crossing": 1.3153,
+        "chi_max": 0.20338908503271907
+      },
+      {
+        "L": 160,
+        "F": 16,
+        "LoverF": 10.0,
+        "crossing": true,
+        "first_crossing": 1.2854,
+        "chi_max": 0.23208983833517022
+      },
+      {
+        "L": 160,
+        "F": 24,
+        "LoverF": 6.666666666666667,
+        "crossing": true,
+        "first_crossing": 1.1955,
+        "chi_max": 0.26054425778549695
+      },
+      {
+        "L": 160,
+        "F": 32,
+        "LoverF": 5.0,
+        "crossing": true,
+        "first_crossing": 1.1806,
+        "chi_max": 0.27196512955919105
+      },
+      {
+        "L": 320,
+        "F": 4,
+        "LoverF": 80.0,
+        "crossing": false,
+        "first_crossing": null,
+        "chi_max": -0.02865355880717598
+      },
+      {
+        "L": 320,
+        "F": 6,
+        "LoverF": 53.333333333333336,
+        "crossing": true,
+        "first_crossing": 1.7346,
+        "chi_max": 0.04516762167829275
+      },
+      {
+        "L": 320,
+        "F": 8,
+        "LoverF": 40.0,
+        "crossing": true,
+        "first_crossing": 1.495,
+        "chi_max": 0.12623812903257164
+      },
+      {
+        "L": 320,
+        "F": 12,
+        "LoverF": 26.666666666666668,
+        "crossing": true,
+        "first_crossing": 1.3153,
+        "chi_max": 0.19594450460770327
+      },
+      {
+        "L": 320,
+        "F": 16,
+        "LoverF": 20.0,
+        "crossing": true,
+        "first_crossing": 1.2854,
+        "chi_max": 0.22729742895102253
+      },
+      {
+        "L": 320,
+        "F": 24,
+        "LoverF": 13.333333333333334,
+        "crossing": true,
+        "first_crossing": 1.1955,
+        "chi_max": 0.25520355887244195
+      },
+      {
+        "L": 320,
+        "F": 32,
+        "LoverF": 10.0,
+        "crossing": true,
+        "first_crossing": 1.1057,
+        "chi_max": 0.27306482576228724
+      },
+      {
+        "L": 640,
+        "F": 4,
+        "LoverF": 160.0,
+        "crossing": false,
+        "first_crossing": null,
+        "chi_max": -0.01962308708930532
+      },
+      {
+        "L": 640,
+        "F": 6,
+        "LoverF": 106.66666666666667,
+        "crossing": true,
+        "first_crossing": 1.7795,
+        "chi_max": 0.04317402954028401
+      },
+      {
+        "L": 640,
+        "F": 8,
+        "LoverF": 80.0,
+        "crossing": true,
+        "first_crossing": 1.495,
+        "chi_max": 0.12550629035996227
+      },
+      {
+        "L": 640,
+        "F": 12,
+        "LoverF": 53.333333333333336,
+        "crossing": true,
+        "first_crossing": 1.3303,
+        "chi_max": 0.19718278350192994
+      },
+      {
+        "L": 640,
+        "F": 16,
+        "LoverF": 40.0,
+        "crossing": true,
+        "first_crossing": 1.2704,
+        "chi_max": 0.22794401491275093
+      },
+      {
+        "L": 640,
+        "F": 24,
+        "LoverF": 26.666666666666668,
+        "crossing": true,
+        "first_crossing": 1.2105,
+        "chi_max": 0.2584242893679881
+      },
+      {
+        "L": 640,
+        "F": 32,
+        "LoverF": 20.0,
+        "crossing": true,
+        "first_crossing": 1.1506,
+        "chi_max": 0.27223701475222006
+      }
+    ],
+    "critical_F_by_L": {
+      "20": 4,
+      "40": 4,
+      "80": 4,
+      "160": 4,
+      "320": 4,
+      "640": 4
+    },
+    "verdict": "WIDTH-ONLY: the largest non-crossing width is the same at every depth (4), so the obstruction is set by F, not by L/F."
+  }
+}

@@ -1,0 +1,164 @@
+{
+ "F16_L160": {
+  "F": 16,
+  "L": 160,
+  "network_stored": 39.36380946169611,
+  "chain_paper": 51.039950147893435,
+  "chain_pooled": 50.76739087137747,
+  "Cq": 50.2,
+  "groups_multi": 0
+ },
+ "F48_L160": {
+  "F": 48,
+  "L": 160,
+  "network_stored": 17.923068230525672,
+  "chain_paper": 20.242219237272657,
+  "chain_pooled": 22.210525153832904,
+  "Cq": 20.7,
+  "groups_multi": 1
+ },
+ "F128_L160": {
+  "F": 128,
+  "L": 160,
+  "network_stored": 8.03009050331827,
+  "chain_paper": 10.446101966371183,
+  "chain_pooled": 12.033789398746775,
+  "Cq": 11.4,
+  "groups_multi": 1
+ },
+ "F256_L160": {
+  "F": 256,
+  "L": 160,
+  "network_stored": 5.462559530558031,
+  "chain_paper": 6.883979016311162,
+  "chain_pooled": 7.01142972946156,
+  "Cq": 7.7,
+  "groups_multi": 0
+ },
+ "F512_L160": {
+  "F": 512,
+  "L": 160,
+  "network_stored": 3.6108370382530204,
+  "chain_paper": 4.516653272303,
+  "chain_pooled": 3.984353669448981,
+  "Cq": 5.3,
+  "groups_multi": 0
+ },
+ "F1024_L160": {
+  "F": 1024,
+  "L": 160,
+  "network_stored": 3.140975492271225,
+  "chain_paper": 3.327145178976987,
+  "chain_pooled": 2.7171037120337305,
+  "Cq": 3.7,
+  "groups_multi": 0
+ },
+ "F16_L640": {
+  "F": 16,
+  "L": 640,
+  "network_stored": 48.241701872341814,
+  "chain_paper": 47.57095794936447,
+  "chain_pooled": 47.50031264235452,
+  "Cq": 50.2,
+  "groups_multi": 0
+ },
+ "F48_L640": {
+  "F": 48,
+  "L": 640,
+  "network_stored": 17.430149736632366,
+  "chain_paper": 21.175098931673965,
+  "chain_pooled": 21.414784721734947,
+  "Cq": 20.7,
+  "groups_multi": 0
+ },
+ "F128_L640": {
+  "F": 128,
+  "L": 640,
+  "network_stored": 9.282307187897224,
+  "chain_paper": 8.79501339646314,
+  "chain_pooled": 9.185132960441766,
+  "Cq": 11.4,
+  "groups_multi": 0
+ },
+ "F256_L640": {
+  "F": 256,
+  "L": 640,
+  "network_stored": 5.59184726305679,
+  "chain_paper": 8.044906665261724,
+  "chain_pooled": 8.244831478867454,
+  "Cq": 7.7,
+  "groups_multi": 0
+ },
+ "F512_L640": {
+  "F": 512,
+  "L": 640,
+  "network_stored": 4.6340539643555525,
+  "chain_paper": 5.627659357010675,
+  "chain_pooled": 5.9241753689442955,
+  "Cq": 5.3,
+  "groups_multi": 0
+ },
+ "F1024_L640": {
+  "F": 1024,
+  "L": 640,
+  "network_stored": 2.0874012982692562,
+  "chain_paper": 4.706677259683007,
+  "chain_pooled": 5.039223234324908,
+  "Cq": 3.7,
+  "groups_multi": 0
+ },
+ "F16_L2560": {
+  "F": 16,
+  "L": 2560,
+  "network_stored": 47.88759477570156,
+  "chain_paper": 51.602122209497594,
+  "chain_pooled": 51.63856545160357,
+  "Cq": 50.2,
+  "groups_multi": 0
+ },
+ "F48_L2560": {
+  "F": 48,
+  "L": 2560,
+  "network_stored": 20.546543689920394,
+  "chain_paper": 20.231103091254337,
+  "chain_pooled": 20.24834375724862,
+  "Cq": 20.7,
+  "groups_multi": 0
+ },
+ "F128_L2560": {
+  "F": 128,
+  "L": 2560,
+  "network_stored": 10.369752508730146,
+  "chain_paper": 11.91360216765791,
+  "chain_pooled": 11.972974730298347,
+  "Cq": 11.4,
+  "groups_multi": 0
+ },
+ "F256_L2560": {
+  "F": 256,
+  "L": 2560,
+  "network_stored": 6.898153958276562,
+  "chain_paper": 8.401396874902725,
+  "chain_pooled": 8.49183217077487,
+  "Cq": 7.7,
+  "groups_multi": 0
+ },
+ "F512_L2560": {
+  "F": 512,
+  "L": 2560,
+  "network_stored": 4.465134494307488,
+  "chain_paper": 5.728917476466944,
+  "chain_pooled": 5.8834430123875014,
+  "Cq": 5.3,
+  "groups_multi": 0
+ },
+ "F1024_L2560": {
+  "F": 1024,
+  "L": 2560,
+  "network_stored": 3.3712705991822602,
+  "chain_paper": 3.0834125670365395,
+  "chain_pooled": 3.2320907418836864,
+  "Cq": 3.7,
+  "groups_multi": 0
+ }
+}

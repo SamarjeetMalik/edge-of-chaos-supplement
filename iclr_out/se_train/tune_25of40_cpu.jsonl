@@ -1,0 +1,16 @@
+{"task": "mnist", "F": 32, "r": 16, "init": "q", "opt": "sgd_tuned", "lr": 0.3, "seed": 1000, "stage": "tune", "loss": 2.3022759842855365, "device": "cpu"}
+{"task": "mnist", "F": 64, "r": 4, "init": "lin", "opt": "lars", "lr": 0.001, "seed": 1000, "stage": "tune", "loss": 2.302314899452772, "device": "cpu"}
+{"task": "mnist", "F": 64, "r": 4, "init": "beyond", "opt": "adam", "lr": 0.0001, "seed": 1000, "stage": "tune", "loss": 2.3016753563484222, "device": "cpu"}
+{"task": "cifar", "F": 32, "r": 16, "init": "q", "opt": "sgd_tuned", "lr": 0.003, "seed": 1000, "stage": "tune", "loss": 2.3015012285929943, "device": "cpu"}
+{"task": "mnist", "F": 64, "r": 16, "init": "q", "opt": "adam", "lr": 0.01, "seed": 1000, "stage": "tune", "loss": 2.3349969607079024, "device": "cpu"}
+{"task": "cifar", "F": 64, "r": 4, "init": "lin", "opt": "sgd_tuned", "lr": 0.3, "seed": 1000, "stage": "tune", "loss": 2.2853067867937296, "device": "cpu"}
+{"task": "cifar", "F": 64, "r": 4, "init": "beyond", "opt": "lars", "lr": 0.001, "seed": 1000, "stage": "tune", "loss": 2.2964650435333818, "device": "cpu"}
+{"task": "cifar", "F": 64, "r": 16, "init": "q", "opt": "adam", "lr": 0.0001, "seed": 1000, "stage": "tune", "loss": 2.301524772176354, "device": "cpu"}
+{"task": "mnist", "F": 16, "r": 16, "init": "lin", "opt": "lars", "lr": 0.01, "seed": 1000, "stage": "tune", "loss": 2.2838716626980378, "device": "cpu"}
+{"task": "mnist", "F": 32, "r": 4, "init": "beyond", "opt": "sgd_tuned", "lr": 0.003, "seed": 1000, "stage": "tune", "loss": 2.300583853114, "device": "cpu"}
+{"task": "mnist", "F": 16, "r": 16, "init": "beyond", "opt": "adam", "lr": 0.001, "seed": 1000, "stage": "tune", "loss": 2.2962012541663617, "device": "cpu"}
+{"task": "cifar", "F": 16, "r": 16, "init": "lin", "opt": "lars", "lr": 0.0001, "seed": 1000, "stage": "tune", "loss": 2.231554653116395, "device": "cpu"}
+{"task": "mnist", "F": 16, "r": 4, "init": "q", "opt": "lars", "lr": 0.0001, "seed": 1000, "stage": "tune", "loss": 2.2093076774945986, "device": "cpu"}
+{"task": "cifar", "F": 16, "r": 4, "init": "q", "opt": "sgd_tuned", "lr": 0.03, "seed": 1000, "stage": "tune", "loss": 2.302955407016025, "device": "cpu"}
+{"task": "cifar", "F": 32, "r": 4, "init": "q", "opt": "adam", "lr": 0.001, "seed": 1000, "stage": "tune", "loss": 2.3029041203345613, "device": "cpu"}
+{"task": "cifar", "F": 16, "r": 16, "init": "beyond", "opt": "lars", "lr": 0.01, "seed": 1000, "stage": "tune", "loss": 2.3040720263708403, "device": "cpu"}

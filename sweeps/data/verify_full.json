@@ -1,0 +1,149 @@
+{
+  "mu_max": 4.478036515036577,
+  "F": 6,
+  "L": 160,
+  "S": 64,
+  "res": 200,
+  "quick": false,
+  "q0_max_deviation": 0.0,
+  "q1_rays": [
+    {
+      "sigma_n": 0.0,
+      "conic_sigma_s": 1.0,
+      "crossings": [],
+      "chi_max": -0.030512570592710432,
+      "chi_at_pred": -0.09185219907496359
+    },
+    {
+      "sigma_n": 0.05,
+      "conic_sigma_s": 0.9746117034106443,
+      "crossings": [],
+      "chi_max": -0.01462337442469556,
+      "chi_at_pred": -0.08867996692815532
+    },
+    {
+      "sigma_n": 0.1,
+      "conic_sigma_s": 0.8941319196293076,
+      "crossings": [
+        1.9293,
+        1.9892,
+        2.0191,
+        2.0491,
+        2.0641,
+        2.2737,
+        2.2887
+      ],
+      "chi_max": 0.031435810310392005,
+      "chi_at_pred": -0.09383124276410802
+    },
+    {
+      "sigma_n": 0.15,
+      "conic_sigma_s": 0.7408182987919365,
+      "crossings": [
+        1.7047,
+        1.7346,
+        1.7496,
+        1.7945,
+        1.8245
+      ],
+      "chi_max": 0.06158317007744948,
+      "chi_at_pred": -0.0877669749441692
+    },
+    {
+      "sigma_n": 0.2,
+      "conic_sigma_s": 0.44484554488042527,
+      "crossings": [
+        1.7496,
+        1.7945,
+        1.8095
+      ],
+      "chi_max": 0.07959120196438875,
+      "chi_at_pred": -0.08915741292602933
+    },
+    {
+      "sigma_n": 0.25,
+      "conic_sigma_s": null,
+      "crossings": [
+        1.7496,
+        1.7646,
+        1.7795,
+        1.7945,
+        1.8245
+      ],
+      "chi_max": 0.10627347450396589,
+      "chi_at_pred": null
+    }
+  ],
+  "q2_window": {
+    "ss_max": 6.0,
+    "sn_max": 0.6,
+    "px": 2173,
+    "frac_positive": 0.52295,
+    "D": 1.422381944145887,
+    "r2": 0.9973934181142585,
+    "ss_range": [
+      1.5826130653266333,
+      6.0
+    ],
+    "sn_range": [
+      0.05125628140703517,
+      0.6
+    ],
+    "touches_top_edge": true
+  },
+  "q3_saturation": [
+    {
+      "sat": 1.0,
+      "crossings": [],
+      "chi_max": -0.030512570592710432
+    },
+    {
+      "sat": 2.0,
+      "crossings": [],
+      "chi_max": -0.031673618552846027
+    },
+    {
+      "sat": 4.0,
+      "crossings": [],
+      "chi_max": -0.03029408163585537
+    },
+    {
+      "sat": 8.0,
+      "crossings": [],
+      "chi_max": -0.02677523232256105
+    },
+    {
+      "sat": "sublinear",
+      "crossings": [],
+      "chi_max": -0.03164395770799684
+    },
+    {
+      "sat": "linear",
+      "crossings": [
+        1.0907
+      ],
+      "chi_max": 1.0065253442489484
+    }
+  ],
+  "q3_note": "linear must cross at sigma_s=1 (conic at sn=0), shifted up by the finite-width correction 1+1/(2F)=1.083 at F=6",
+  "q4_init": [
+    {
+      "init": "ones",
+      "crossings": [],
+      "chi_max": -0.030512570592710432
+    },
+    {
+      "init": "randn",
+      "crossings": [],
+      "chi_max": -0.027129777885410968
+    },
+    {
+      "init": "small",
+      "crossings": [
+        1.0907,
+        1.1356
+      ],
+      "chi_max": 0.004809924501142704
+    }
+  ]
+}
