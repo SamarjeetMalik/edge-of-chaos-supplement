@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
-"""S-h: does the BACKWARD signal of a deep tanh MLP switch from vanishing to exploding at the finite-width crossing C_q, not at the linearized threshold?
-(pre-registration: experiments/PREREG_sh_backward.md, written 2026-11-14 and stamped by third parties before any registered cell was run)
+"""S-h: does the backward signal of a deep tanh MLP switch from vanishing to exploding at the finite-width crossing
+C_q rather than at the linearized threshold?
 
-Network: tanh MLP at sigma_b = 0 in the paper's parametrization (A = [[2]], sigma_n = 1/4, so g = sigma_s^2 + 1/4), float64, the layer map
-of experiments/sg_merge.py: z_l = sigma_s h_{l-1} W_s + (1/2) h_{l-1} W_n, h_l = tanh(z_l), W entries N(0, 1/F), h_0 = x W_in (x: MNIST PCA-64).
-Loss: l = u . h_L with u a fixed random unit vector per draw (a linear read-out of one scalar). The backpropagated error is
-delta_L = u, delta_{l-1} = (delta_l * (1 - h_l^2)) M_l^T with M_l = sigma_s W_s + (1/2) W_n.   (no autograd: this is the exact recursion)
-Statistic, per sample: r = (log|delta_{l1}| - log|delta_{l2}|) / (l2 - l1), with l1 = L/10 and l2 = 9L/10, i.e. the growth rate of the
-backward signal per layer toward the input.  M_h(g) = median over samples of r; per draw 64 samples; 16 draws; the weights are shared across the
-gain grid (only sigma_s changes), exactly as in sg_merge.py.
-Linear control: phi = identity, same weights; the recursion is rescaled every layer and the log of the rescaling is accumulated.
+Pre-registration: experiments/PREREG_sh_backward.md, written 2026-11-14 and time-stamped by third parties before
+any registered cell was run.
 
-Usage: python experiments/sh_backward.py selftest            (checks the recursion against torch autograd at F = 8, L = 24; CPU)
+Network: tanh MLP at sigma_b = 0 in the paper's parametrization (A = [[2]], sigma_n = 1/4, so g = sigma_s^2 + 1/4),
+float64, the layer map of experiments/sg_merge.py: z_l = sigma_s h_{l-1} W_s + (1/2) h_{l-1} W_n, h_l = tanh(z_l),
+W entries N(0, 1/F), h_0 = x W_in (x: MNIST PCA-64).
+Loss: u . h_L with u a fixed random unit vector per draw (a linear read-out of one scalar). The backpropagated error
+is delta_L = u, delta_{l-1} = (delta_l * (1 - h_l^2)) M_l^T with M_l = sigma_s W_s + (1/2) W_n, computed by this
+exact recursion without autograd.
+Statistic per sample: r = (log|delta_{l1}| - log|delta_{l2}|) / (l2 - l1) with l1 = L/10 and l2 = 9L/10, the growth
+rate of the backward signal per layer towards the input. M_h(g) is the median of r over samples; 64 samples per
+draw, 16 draws. Weights are shared across the gain grid (only sigma_s changes), as in sg_merge.py.
+Linear control: phi = identity with the same weights; the recursion is rescaled every layer and the log of the
+rescaling accumulated.
+
+Usage: python experiments/sh_backward.py selftest            (recursion vs torch autograd at F = 8, L = 24; CPU)
        python experiments/sh_backward.py run --F 32 --device cpu [--linear]
        python experiments/sh_backward.py analyze
 """

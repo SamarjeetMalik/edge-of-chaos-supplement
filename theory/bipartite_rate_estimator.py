@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
-"""Does the paper's estimator resolve the bipartite RATE? (2026-09-17, diagnostic.)
+"""Diagnostic: does the paper's estimator resolve the bipartite rate?
 
-The pre-registered rate test (experiments/bipartite_rate.py) measured slope -0.51 [-0.91, -0.09] for the
-bipartite arm across F = 256-1024, where the exact chain's true crossing C_q decays with slope -1
-(1.67 / 0.92 / 0.42 %). That test was within-protocol, so grid coupling cancels in the slope and cannot
-explain the gap. Two candidates remain: the branch is pre-asymptotic at these widths, or the paper's
-finite-L, grid-based estimator cannot resolve a displacement that is falling towards its own grid step.
+The pre-registered rate test (experiments/bipartite_rate.py) measured slope -0.51 [-0.91, -0.09] for the bipartite
+arm across F = 256-1024, where the exact chain's true crossing C_q decays with slope -1 (1.67 / 0.92 / 0.42 %).
+The test was within-protocol, so grid coupling cancels in the slope and cannot explain the gap. Two candidates
+remain: the branch is pre-asymptotic at these widths, or the paper's finite-L, grid-based estimator cannot resolve
+a displacement that is falling towards its own grid step.
 
-This runs the CHAIN through the paper's estimator (two blocks, shared grid draws, same grid and depth)
-at the same three widths. If its slope is also ~-0.5 while its own C_q decays at -1, the estimator is
-what flattens the measurement, and the paper should say the rate is unresolved rather than absent. If
-it reproduces -1, the measurement genuinely disagrees with the chain.
+This runs the chain through the paper's estimator (two blocks, shared grid draws, same grid and depth) at the same
+three widths. A slope of about -0.5 while C_q decays at -1 would mean the estimator flattens the measurement, and
+the rate should be reported as unresolved rather than absent. A slope of -1 would mean the measurement disagrees
+with the chain.
 
-DIAGNOSTIC, written after the verdict. The verdict stands as recorded either way.
+Written after the verdict of the pre-registered test, which stands as recorded either way.
+
 Usage: python theory/bipartite_rate_estimator.py [--groups 8]
 """
 import argparse, json, math, os, sys

@@ -1,37 +1,28 @@
 #!/usr/bin/env python3
 """
-W1 -- the quenched bound with a CV[phi'] error term.  Diagnostic first, proof second.
+Quenched bound with a CV[phi'] error term: diagnostic.
 
-Remark 3 of the backbone conjectures
+Remark 3 conjectures
 
     chi*_phi  <=  chi*_lin  +  (1/2) log E[phi'(Z)^2]  +  eps( CV[phi'(Z)] ),
     eps -> 0 as CV -> 0,  recovering Proposition 3 exactly at CV = 0.
 
-Before attempting that proof it is worth asking what the gap actually looks like on the
-data we already have, because the answer determines which statement is worth proving.
 Define the measured slack
 
     g(phi)  :=  chi*_phi  -  chi*_lin  -  (1/2) log E[phi'(Z)^2] .
 
-The conjecture asserts g <= eps(CV) with eps(0) = 0.  Three qualitatively different
-things could be true, and they call for three different theorems:
+The conjecture asserts g <= eps(CV) with eps(0) = 0. Three cases are possible:
 
-  (i)   g <= 0 everywhere        -> the ERROR TERM IS UNNECESSARY; the clean statement
-                                    chi*_phi <= chi*_lin + (1/2) log E[phi'^2] is what
-                                    should be proved, and it is stronger than Remark 3's.
-  (ii)  g > 0 and g grows with CV -> Remark 3 has the right shape; fit eps and prove it.
-  (iii) g < 0 but flat in CV      -> the slack is real but NOT governed by CV, which
-                                    refutes the SHAPE Remark 3 conjectures even though
-                                    the inequality holds.
+  (i)   g <= 0 everywhere: no error term is needed, and the stronger statement
+        chi*_phi <= chi*_lin + (1/2) log E[phi'^2] is the one to prove.
+  (ii)  g > 0 and g grows with CV: Remark 3 has the right shape; fit eps.
+  (iii) g < 0 but flat in CV: the inequality holds but the slack is not governed by CV.
 
-Source data: sweeps/data/mechanism.json (Table 5 of the report), the common
+Source data: sweeps/data/mechanism.json (Table 5 of the report), at the common
 operating point sigma_s = 1.5, sigma_n = 1/(2 mu_max), F = 6, L = 160, 64 seeds.
 
-*** CAVEAT, load-bearing.  Those are 64-seed POINT ESTIMATES with no confidence
-intervals.  This project has already been burned once by reading point estimates as
-resolved (the +-0.05 "marginality" call that was wrong at +-0.004).  Nothing here is a
-result until it is re-measured with 8 seed-groups and bootstrap CIs.  This script says
-what to prove, not what is true. ***
+Caveat: these are 64-seed point estimates with no confidence intervals. They are not
+a result until re-measured with 8 seed-groups and bootstrap CIs.
 
 Usage:
     python theory/verify_cv_bound.py --selftest

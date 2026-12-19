@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""T3 ratio step (2026-09-23). Given the past (state H, tangent v), is
+"""T3 ratio step. Given the past (state H, tangent v), is
     E[ ||phi'(Z) . u||^2 / ||u||^2 ]  <=  m_pi := sum_i m(q_i) pi_i   (pi_i = E[sum_a u_ia^2/||u||^2], expected share)
 and <= m_w := sum_i m(q_i) w_i (w_i = s_i^2/sum s^2, share of expectation)?  Exact Monte Carlo over one layer's weights.
 Without alignment (Cov(Z, u) = 0) the first holds with EQUALITY. Price's theorem: own-node alignment lowers the ratio,

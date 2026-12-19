@@ -1,31 +1,26 @@
 #!/usr/bin/env python3
-r"""First pass at proving Conjecture 1 WITH the alignment term, instead of
+r"""A one-step bound toward Conjecture 1 that keeps the alignment term instead of
 assuming it vanishes.
 
-THE SITUATION
+Background
+----------
+Conjecture 1: chi*_phi <= chi*_lin + 1/2 log E[phi'(Z)^2].
+It is tight when phi' is constant across coordinates (Prop. 4). Conditional on the
+state and tangent, (Z, u) is jointly Gaussian with covariance eq. (6), and the
+factorization that delivers the bound is exact only when that covariance vanishes.
+It does not: the measured alignment is 0.281 on the certificate corpus, and
+alignment correlates with the certificate slack at r = -0.81 (partial -0.76), with
+more alignment meaning more margin.
+
+Decomposition
 -------------
-Conjecture 1 says  chi*_phi <= chi*_lin + 1/2 log E[phi'(Z)^2].
-It is exactly tight when phi' is constant across coordinates (Prop. 4), and the
-paper locates the obstruction precisely: conditional on the state and tangent,
-(Z, u) is jointly Gaussian with covariance eq. (6), and the factorization that
-delivers the bound is exact only when that covariance vanishes. Measured, it does
-not -- alignment 0.281 on the certificate corpus.
-
-The paper then reports something the proof attempt should have used: alignment
-tracks the certificate slack at r = -0.81 (partial -0.76), and MORE alignment
-means MORE margin. A correlation that strong says the correction is systematic,
-not noise, and its sign says the obstruction HELPS. That is the opposite of an
-obstruction; it is an unused resource.
-
-THE DECOMPOSITION
------------------
 Per layer, v^{l+1} = phi'(Z) . u, so the one-step gain over the linear map is
 
     G = ||v^{l+1}||^2 / ||u||^2 = sum_ia phi'(Z_ia)^2 u_ia^2 / sum_ia u_ia^2,
 
 i.e. a WEIGHTED average of phi'^2 with weights w_ia = u_ia^2/||u||^2. The bound
-needs <phi'^2>_w <= E[phi'^2] (unweighted). Independence would give it; instead
-we compute the correction exactly.
+needs <phi'^2>_w <= E[phi'^2] (unweighted). Independence would give this; here the
+correction is computed exactly.
 
 For a mean-zero jointly Gaussian pair (Z,u), Var Z = q, Var u = s^2, corr rho,
 write u = (c/q) Z + xi with xi independent of Z. Then
@@ -33,30 +28,30 @@ write u = (c/q) Z + xi with xi independent of Z. Then
     E[phi'(Z)^2 u^2] = s^2 E[phi'(Z)^2] * ( 1 - rho^2 (1 - kappa) ),
     kappa := E[phi'(Z)^2 Z^2] / ( q E[phi'(Z)^2] ).
 
-CLAIM (the lemma this rests on):  kappa <= 1.
+Lemma:  kappa <= 1.
     kappa <= 1  <=>  Cov(phi'(Z)^2, Z^2) <= 0.
 phi odd => phi' even; for every activation in the paper's class phi'^2 is
 non-increasing in |x| while Z^2 is increasing in |x|, so the covariance of a
 decreasing and an increasing function of the same variable is <= 0 (Chebyshev's
 association / Harris inequality).
 
-CONSEQUENCE
+Consequence
     E[phi'(Z)^2 u^2] <= s^2 E[phi'(Z)^2],  with the deficit exactly
     rho^2 (1 - kappa), strictly positive whenever the alignment is nonzero and
     phi' is non-constant.
 
-So the alignment does not obstruct the bound -- it strengthens it, by a factor
-(1 - rho^2(1-kappa)), and the strengthening grows with rho^2. That is exactly the
-sign and the monotonicity the r = -0.81 measurement reports.
+So the alignment strengthens the bound by a factor (1 - rho^2(1-kappa)), more so
+as rho^2 grows, matching the sign and monotonicity of the measured correlation.
 
-WHAT THIS IS AND IS NOT
-    IS:     an exact one-step identity plus a proved inequality, giving a bound
-            that carries the alignment explicitly rather than wishing it away.
-    IS NOT: the full quenched statement. Going from one step to chi* needs the
-            stationary average of log G, and (Z,u) at different layers are not
-            independent. Oseledets gives existence of the limit; what remains is
-            to control E_stationary[log G], where Jensen (log concave) points the
-            right way but the layer-to-layer dependence still needs an argument.
+Scope
+    Established: an exact one-step identity and an inequality, giving a bound that
+                 carries the alignment explicitly.
+    Not established: the full quenched statement. Going from one step to chi*
+                 needs the stationary average of log G, and (Z,u) at different
+                 layers are not independent. Oseledets gives existence of the
+                 limit; controlling E_stationary[log G], where Jensen (log
+                 concave) points the right way, still needs an argument for the
+                 layer-to-layer dependence.
 
 Usage:  python theory/corrected_quenched_bound.py            # verify
         python theory/corrected_quenched_bound.py --selftest # gates
@@ -67,8 +62,8 @@ import numpy as np
 from scipy.special import erf
 
 # 201, matching induced_boundary.py. numpy's hermegauss computes weights as
-# 1/(fm*fm) and overflows above ~300 nodes, silently returning nan -- which a
-# max()-based gate then reports as -inf and PASSES. Both were true here.
+# 1/(fm*fm), which overflows above ~300 nodes and silently returns nan; a
+# max()-based gate would then report -inf and pass.
 _GH_N = 201
 
 
@@ -79,14 +74,12 @@ def _gh(q):
 
 
 def _egauss(f, q):
-    r"""E[f(Z)], Z ~ N(0,q), by ADAPTIVE quadrature split at the origin.
+    r"""E[f(Z)], Z ~ N(0,q), by adaptive quadrature split at the origin.
 
-    Not Gauss-Hermite. GH is exact for polynomials and converges fast only for
-    smooth integrands; softsign has phi'(x) = 1/(1+|x|)^2, so phi'^2 has a KINK
-    at x = 0 and GH(201) misprices E[phi'^2] by ~5.7% at q = 1 -- which showed up
-    here as a 1.4e-1 disagreement with direct simulation while the four smooth
-    activations agreed to ~1e-3. Splitting the interval at 0 puts the kink on a
-    boundary, where adaptive quadrature handles it exactly.
+    Gauss-Hermite converges fast only for smooth integrands. softsign has
+    phi'(x) = 1/(1+|x|)^2, so phi'^2 has a kink at x = 0 and GH(201) misprices
+    E[phi'^2] by ~5.7% at q = 1. Splitting the interval at 0 puts the kink on a
+    boundary, where adaptive quadrature handles it.
     """
     from scipy.integrate import quad
     s = np.sqrt(q)

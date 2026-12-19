@@ -7,7 +7,7 @@ Network: tanh message-passing network at sigma_b = 0 on the graph-active ray, z 
 sigma_n = 1/(2 mu_max), so g = sigma_s^2 + 1/4; float64 on CUDA. H is (nodes, F).
 Inputs: every node gets its own MNIST PCA-64 vector (iclr_out/e1_mnist_pca64.npz); an input X is (nodes, 64). It is paired with
 X' = X + eps D, D a random direction orthogonal to X (Frobenius), eps set so that 1 - cos(X, X') = 1e-4 exactly, the cosine taken
-over all node features at once. Both inputs pass through the SAME weights. The difference v = h' - h is carried exactly, as in
+over all node features at once. Both inputs pass through the same weights. The difference v = h' - h is carried exactly, as in
 sg_merge.py. Statistic: M(g) = median over pairs and draws of log(1 - c_L) - log(1 - c_0), c the cosine of the two hidden states
 over all nodes and channels.
 
@@ -71,7 +71,7 @@ def field(A, F, L, gs, draw, device, linear=False, XV=None):
         z = ss * (h @ Ws) + sn * ((At @ h) @ Wn); d = ss * (v @ Ws) + sn * ((At @ v) @ Wn)
         if linear:                                                                  # homogeneous: a common rescale is exact
             s = z.flatten(1).norm(dim=1).view(-1, 1, 1, 1); h, v = z / s, d / s
-        else:                                                                       # tanh is NOT homogeneous: never rescale
+        else:                                                                       # tanh is not homogeneous: never rescale
             tz = torch.tanh(z); h, v = tz, torch.tanh(d) * (1 - tz * torch.tanh(z + d))
     return (torch.log(omc(h, v)) - lc0).cpu().numpy()
 

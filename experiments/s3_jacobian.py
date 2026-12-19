@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
-"""S3, EXPLORATORY (Stage A; not registered, per PLAN_2028_SCORE_v2.md: 'register only if the exploratory curve shows it').
-Question: does the depth-L input-output Jacobian of a random tanh MLP at initialization change character at x = F nu = 1/2, where
-Theorem 5 / Proposition 8 put the switch between rho^2 -> 1 (x < 1/2) and E rho^2 = 1/(2x) (x > 1/2)?
-Per (F, x, seed): forward burn-in of 50F layers from a random input, then L = 2F further layers during which we propagate
+"""S3 (exploratory Stage A, not registered; to be registered only if the exploratory curve shows the effect,
+PLAN_2028_SCORE_v2.md).
+
+Does the depth-L input-output Jacobian of a random tanh MLP at initialization change character at x = F nu = 1/2,
+where Theorem 5 / Proposition 8 put the switch between rho^2 -> 1 (x < 1/2) and E rho^2 = 1/(2x) (x > 1/2)?
+
+Per (F, x, seed): a forward burn-in of 50F layers from a random input, then L = 2F further layers during which we
+propagate
   (a) one random tangent v (mean rho^2 = cos^2(v, h) over the L layers),
-  (b) the full Jacobian M = prod D_l W_l (F x F, renormalized each layer), recording at l in {F/4, F/2, F, 2F}:
-      stable rank ||M||_F^2 / ||M||_2^2, and cos^2 between M's top left-singular vector and the current state h.
-Usage: python experiments/s3_jacobian.py [--procs 180]; output theory_out/s3_jacobian.json"""
+  (b) the full Jacobian M = prod D_l W_l (F x F, renormalized each layer), recording at l in {F/4, F/2, F, 2F} the
+      stable rank ||M||_F^2 / ||M||_2^2 and cos^2 between the top left singular vector of M and the state h.
+
+Usage: python experiments/s3_jacobian.py [--procs 180]; output theory_out/s3_jacobian.json
+"""
 import json, math, os, sys
 import numpy as np
 from scipy.special import digamma

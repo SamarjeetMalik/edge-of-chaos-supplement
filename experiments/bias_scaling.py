@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Falsification test of the double-root mechanism (2026-09-14, pre-registered here).
+"""Falsification test of the double-root mechanism (2026-09-14, pre-registered in this docstring).
 
 Mechanism: at sigma_b = 0 the mean-field tangent gain G(g) touches 1 quadratically (Lemma), so
 an O(1/F) finite-width correction moves the crossing by O(F^-1/2). At sigma_b > 0 the mean-field
 root g_ind(sigma_b) is simple (G_b crosses 1 with non-zero slope), so the same O(1/F) correction
 should move the crossing by O(F^-1).
-PREDICTION (fixed before running): on the MLP at sigma_b = 0.3 the relative displacement of the
+Prediction (fixed before running): on the MLP at sigma_b = 0.3 the relative displacement of the
 measured crossing from the mean-field crossing sigma_ind decays with a fitted exponent near -1
 (95% CI excluding -1/2), while at sigma_b = 0 it is near -1/2. If the sigma_b = 0.3 CI contains
 -1/2 and excludes -1, the mechanism is falsified.
@@ -14,7 +14,7 @@ Same estimator and grid logic as scaling_study.py; baseline is sigma_ind(sigma_b
 1/2 log G_b(g) + gamma_F = 0.
 
 Usage: python experiments/bias_scaling.py -> iclr_out/bias_scaling.json
-(2026-09-14 review round 5: output now also stores per-group crossings so the pre-registered CI rule
+(Updated 2026-09-14: the output also stores per-group crossings so the pre-registered CI rule
 can be evaluated by experiments/bias_exponent_ci.py; the measurement itself is unchanged and
 deterministic in the seeds, and run 1 is kept as iclr_out/bias_scaling_run1.json.)
 """

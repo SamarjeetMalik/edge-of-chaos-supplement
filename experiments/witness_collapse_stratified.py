@@ -1,24 +1,25 @@
 #!/usr/bin/env python3
 """
-W2 measurement -- witness collapse, stratified by spectral separation.
+Witness collapse, stratified by spectral separation.
 
-Runs the validated separation machinery of `witness_collapse.py` (imported, not
-reimplemented) on the controlled-distance corpus from `src/witness_generator.py`.
+Runs the separation machinery of `witness_collapse.py` on the controlled-distance
+corpus from `src/witness_generator.py`.
 
-TWO MEASUREMENTS, and only the second is a result.
+Two measurements:
 
-(A) CONTROLLED NULL, true by construction.  With constant node features and sum
-    aggregation the network's ceiling is 1-WL, and every pair here is 1-WL-equivalent, so
-    the separation is EXACTLY zero.  For d-regular A, A1 = d1, so all node embeddings stay
-    identical at every layer and the readout is n times a common row -- the same for both
-    graphs.  `witness_collapse.py`'s own header records this as failure mode 1.  It is a
-    theorem-level consequence of the GIN ceiling (Xu et al. 2019), NOT an experimental
-    finding, and it must never be headlined.  We measure it as a gate on the corpus.
+(A) Controlled null, true by construction. With constant node features and sum
+    aggregation the network's ceiling is 1-WL, and every pair here is 1-WL-equivalent,
+    so the separation is exactly zero. For d-regular A, A1 = d1, so all node embeddings
+    stay identical at every layer and the readout is n times a common row, the same for
+    both graphs. This is a consequence of the GIN ceiling (Xu et al. 2019), not an
+    experimental finding; it is measured as a check on the corpus.
 
-(B) THE RESULT.  With random node features (>1-WL) and the permutation-invariant sorted
-    readout, separation is nonzero.  The new question the controlled corpus makes askable:
-    **does that separation scale with the spectral distance the MPNN cannot see?**  The
-    existential statement in the brief cannot ask this; five prescribed d_spec strata can.
+(B) With random node features (>1-WL) and the permutation-invariant sorted readout,
+    separation is nonzero. Question: does it scale with the spectral distance the MPNN
+    cannot see, across five prescribed d_spec strata?
+
+d_spec is confounded with n on this corpus, so no spectral dependence is claimed (see
+the note in run()).
 
 Usage:
     python experiments/witness_collapse_stratified.py --selftest
@@ -56,9 +57,9 @@ def g(s):
 def constant_feature_separation(G1, G2, L=8, dim=16, seed=0):
     """(A) The 1-WL-bounded control: constant features, sum aggregation, sum readout.
 
-    float64 deliberately.  In float32 this returns ~2e-5 -- accumulation noise over 8
-    layers of tanh/matmul summed across n nodes, not signal -- which is enough to look
-    like a real separation if the threshold is set carelessly.  In float64 it is 7e-14.
+    float64 deliberately: float32 returns ~2e-5 (accumulation noise over 8 layers of
+    tanh/matmul summed across n nodes), which can look like a real separation if the
+    threshold is loose. float64 gives 7e-14.
     """
     A1 = torch.tensor(nx.to_numpy_array(G1), dtype=torch.float64)
     A2 = torch.tensor(nx.to_numpy_array(G2), dtype=torch.float64)
@@ -143,11 +144,11 @@ def run(pairs_path, per_stratum, L, dim, S, outdir):
     # do the extreme strata separate?
     lo_r, hi_r = rows[0], rows[-1]
     dj = lo_r["ci"][1] < hi_r["ci"][0] or hi_r["ci"][1] < lo_r["ci"][0]
-    # d_spec is CONFOUNDED WITH n on this corpus (corr = -0.424): larger spectral
+    # d_spec is confounded with n on this corpus (corr = -0.424): larger spectral
     # distances occur preferentially on smaller regular graphs.  A pooled trend across
     # strata therefore cannot be attributed to d_spec.  Measured within fixed n it
     # disappears (Spearman +0.126 p=0.70 at n=14, +0.371 p=0.24 at n=16), so the pooled
-    # trend below is reported as CONFOUNDED and no spectral dependence is claimed.
+    # trend below is reported as confounded and no spectral dependence is claimed.
     n_all = np.array([pairs[i]["n"] for s in strata for i in s])
     ds_all = np.array([pairs[i]["d_spec"] for s in strata for i in s])
     corr_dn = float(np.corrcoef(ds_all, n_all)[0, 1])
@@ -193,8 +194,8 @@ def selftest():
     print(f"  [{'PASS' if ok else 'FAIL'}] (A) constant-feature separation is zero "
           f"({w:.3e}) -- the GIN ceiling is 1-WL")
 
-    # The iso-control is NOT machine-zero here, and it should not be expected to be.
-    # The common random features are attached to node INDICES, so permutation invariance
+    # The iso-control is not machine-zero here, and is not expected to be.
+    # The common random features are attached to node indices, so permutation invariance
     # of the sorted readout holds only in expectation over the RNF draw; at finite S the
     # residual is Monte Carlo noise falling as 1/sqrt(S).  The principled test is that
     # rate, not an absolute threshold: iso*sqrt(S) must be roughly constant while the

@@ -1,35 +1,28 @@
 #!/usr/bin/env python3
-"""
-Close the four empirical objections to FINDING_conic_not_measurable.md.
+"""Experiments E0-E3 following FINDING_conic_not_measurable.md.
 
-E0  DOMINANCE   numerical check of Proposition 2. The provable statement is
-                ANNEALED: for odd phi with |phi'| <= phi'(0) = 1, the expected
-                squared tangent norm grows no faster than in the linear case,
-                so the annealed critical locus of phi lies on or outside the
-                conic and the conic is a LOWER BOUND on the true boundary.
+E0  Dominance. Numerical check of Proposition 2. The provable statement is
+    annealed: for odd phi with |phi'| <= phi'(0) = 1, the expected squared
+    tangent norm grows no faster than in the linear case, so the annealed
+    critical locus of phi lies on or outside the conic and the conic is a lower
+    bound on the true boundary.
 
-                The QUENCHED top Lyapunov exponent is NOT pointwise dominated:
-                the tangent vector is renormalized each step, so the two
-                dynamics track different directions and their exponents are not
-                comparable term by term. We therefore test whether the excess
-                chi*_phi - chi*_lin is small relative to the field scale, not
-                whether it is <= 0. (An earlier version of this script asserted
-                pointwise domination and this check refuted it -- max excess
-                +0.0042 across six graphs. Kept as a guard.)
+    The quenched top Lyapunov exponent is not pointwise dominated: the tangent
+    vector is renormalized each step, so the two dynamics track different
+    directions and their exponents are not comparable term by term (max excess
+    +0.0042 observed across six graphs). The test is therefore whether the
+    excess chi*_phi - chi*_lin is small relative to the field scale.
 
-E1  GRAPHS      "only one graph". Erdos-Renyi, Barabasi-Albert, Watts-Strogatz
-                at two sizes each, the three frozen repo pairs, and eight real
-                graphs from MUTAG / PROTEINS / ENZYMES / IMDB-BINARY
-                (mu_max 2.39 -> 11.47). Does tanh lose the crossing on all of
-                them, and does the linear map cross at the graph-INDEPENDENT
-                C1 value 1 + 0.5632/F?
+E1  Graphs. Erdos-Renyi, Barabasi-Albert and Watts-Strogatz at two sizes each,
+    the three frozen repo pairs, and eight real graphs from MUTAG / PROTEINS /
+    ENZYMES / IMDB-BINARY (mu_max 2.39 to 11.47). Does tanh lose the crossing on
+    all of them, and does the linear map cross at the graph-independent C1 value
+    1 + 0.5632/F?
 
-E2  WIDTH       "F <= 48 is not huge". F in {6,16,48,128,256}. Does the crossing
-                come back at large width?
+E2  Width. F in {6,16,48,128,256}. Does the crossing return at large width?
 
-E3  DEPTH-OF-AVERAGING  "you estimate S ~ 1e3 but only ran S <= 64". Run the
-                2-D control out to S = 1024 and see whether D reaches the
-                analytic 1.073.
+E3  Averaging. Run the 2-D control out to S = 1024 and check whether D reaches
+    the analytic 1.073.
 
 Usage:  python sweep.py --out sweep.json [--procs 64] [--only E1,E2]
 """

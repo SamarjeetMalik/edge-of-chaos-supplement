@@ -1,26 +1,21 @@
 #!/usr/bin/env python3
-"""
-graph_transformer_tracking.py -- does the distance-tracking result extend ABOVE the
-1-WL ceiling, to Graph Transformers?
+"""Distance-tracking analysis for a Graph Transformer, a model above the 1-WL ceiling.
 
-Reviewers ask whether the conclusions hold for graph transformers / higher-order
-models. This is a genuine test of a BOUNDARY of the theory, not a formality:
+Two predictions about the boundary of the theory are tested:
 
   * Theorem 1 (effres is over-discriminative) is stated against the 1-WL ceiling.
-    A >1-WL model can in principle resolve effective resistance, so the
-    over-discriminative gap should SHRINK  -> effres tracking should IMPROVE.
-  * The spectral boundary (Sec 6-7) assumes the graph enters only through a FIXED
-    aggregation operator S. A full-attention transformer replaces S by a LEARNED
-    dense attention matrix, so that assumption partially breaks
-    -> the spectral lead may WEAKEN.
+    A model above 1-WL can in principle resolve effective resistance, so the
+    over-discriminative gap should shrink and effres tracking should improve.
+  * The spectral boundary (Sec 6-7) assumes the graph enters only through a fixed
+    aggregation operator S. A full-attention transformer replaces S by a learned
+    dense attention matrix, so that assumption partially breaks and the spectral
+    lead may weaken.
 
-Both predictions are falsifiable. We report whatever happens.
+Model: full (unmasked) self-attention over all nodes plus Laplacian positional
+encoding (top-k eigenvectors of the normalised Laplacian, sign-flipped
+canonically). The positional encoding lifts the model above 1-WL.
 
-Model: Graph Transformer = full (unmasked) self-attention over all nodes +
-Laplacian positional encoding (top-k eigenvectors of the normalised Laplacian,
-sign-flipped canonically). LapPE lifts the model above 1-WL.
-
-    python graph_transformer_tracking.py --tudir _tudata/MUTAG --seeds 42,7,13
+Usage:  python graph_transformer_tracking.py --tudir _tudata/MUTAG --seeds 42,7,13
 """
 import argparse
 import os

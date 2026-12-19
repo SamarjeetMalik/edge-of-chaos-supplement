@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""E2 step 3 (EXPLORATORY, 2026-09-19): are the F = 6 corpus crossings behind the main text's '26-72%'
+"""E2 step 3 (exploratory, 2026-09-19): are the F = 6 corpus crossings behind the main text's '26-72%'
 noise-triggered first sign changes?
 
 Reruns sweep3 G1 exactly (the same estimator sweep2.mean_field and realization indices, the same ray
 sigma_n = 0.5/mu, sigma_s = linspace(0.02, 3.0, 240), L = 160, F = 6), but with realizations 0..511 instead of
-0..31. The first 32 are the original, so the S = 32 crossings must REPRODUCE the stored ones (checked first).
+0..31. The first 32 are the original, so the S = 32 crossings must reproduce the stored ones (checked first).
 Per graph it reports: the S = 32 first crossing; the S = 512 field at that point (mean +/- SE); the number of
 sign changes at S = 32 and at S = 512; the S = 512 first crossing; and the first sigma_s where the S = 512
 field is above +2 SE."""

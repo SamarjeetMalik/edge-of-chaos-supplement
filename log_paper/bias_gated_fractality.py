@@ -1,42 +1,37 @@
 #!/usr/bin/env python3
-"""
-C3 (LoG headline): is the fractal frontier BIAS-GATED on graphs?
+"""Is the fractal frontier on graphs gated by the bias?
 
-Claim under test. In the zero-bias two-weight MPNN
+In the zero-bias two-weight MPNN
     H <- tanh(sigma_s H W_s + sigma_n A H W_n)
-the fixed point is the ORIGIN, where tanh'(0)=1. The tangent (chi*) boundary
-therefore coincides exactly with the linear boundary
-sigma_s^2 + mu_max(A)^2 sigma_n^2 = 1 -- a smooth conic. Saturation only bounds
-the amplitude ABOVE that boundary (bounded chaos), so the transition is a smooth
-crossover and strict ridge extraction returns no stable ridge points.
+the fixed point is the origin, where tanh'(0) = 1. The tangent (chi*) boundary therefore coincides with the linear
+boundary sigma_s^2 + mu_max(A)^2 sigma_n^2 = 1, a smooth conic. Saturation only bounds the amplitude above that
+boundary (bounded chaos), so the transition is a smooth crossover and strict ridge extraction returns no stable
+ridge points.
 
-Turning on a bias (sigma_b > 0) moves the fixed point OFF the origin. Now
-E[tanh'(z*)^2] < 1 varies over the plane with the realized pre-activations, so
-the zero-locus is no longer a conic and can in principle roughen.
+A bias (sigma_b > 0) moves the fixed point off the origin. E[tanh'(z*)^2] < 1 then varies over the plane with the
+realized pre-activations, so the zero-locus is no longer a conic and can in principle roughen.
 
-PREDICTION: box dimension D of the chi*=0 locus is ~1 (smooth) at sigma_b=0 and
-RISES with sigma_b. If it does not, the fractal frontier does not transfer to
-graph propagation and the mechanism above is why.
+Prediction: the box dimension D of the chi* = 0 locus is about 1 (smooth) at sigma_b = 0 and rises with sigma_b.
+If it does not, the fractal frontier does not transfer to graph propagation by this mechanism.
 
-Protocol (matches fractal_frontier.py, whose box-counter is validated by
---selftest against circle/Koch/noise BEFORE any network run):
-  * SHARED standard-normal weights per layer, RESCALED per cell, so the growth
-    field is a continuous deterministic function of (sigma_s, sigma_n) and its
-    zero-locus is a genuine finite-width curve rather than sampling noise;
-  * one independent weight realization per SEED -> one D per seed -> bootstrap
-    CI across seeds. Overlapping CIs between sigma_b levels = not resolved;
-  * a NOISE NULL (independent draws per cell) upper-bounds D at ~2.
+Protocol (as in fractal_frontier.py, whose box counter is checked by --selftest against a circle, the Koch curve
+and noise):
+  * standard-normal weights per layer are shared and rescaled per cell, so the growth field is a continuous
+    deterministic function of (sigma_s, sigma_n) and its zero-locus is a finite-width curve, not sampling noise;
+  * one independent weight realization per seed gives one D per seed, with a bootstrap CI across seeds;
+    overlapping CIs between sigma_b levels mean the difference is not resolved;
+  * a noise null (independent draws per cell) gives an upper reference for D of about 2.
 
 Usage:
-  python bias_gated_fractality.py --pilot            # local CPU sanity pass
-  python bias_gated_fractality.py --full --gpu 2     # the cluster: paper resolution
+  python bias_gated_fractality.py --pilot            # local CPU check
+  python bias_gated_fractality.py --full --gpu 2     # cluster, paper resolution
 """
 import argparse, json, os, sys
 
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from fractal_frontier import box_count_dimension, sign_boundary  # validated counter
+from fractal_frontier import box_count_dimension, sign_boundary  # box counter
 import linear_boundary as lb                                     # repo pairs, mu_max
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -48,24 +43,20 @@ if hasattr(sys.stdout, "reconfigure"):
 # =============================================================================
 def tangent_growth_grid(A, ss_grid, sn_grid, sb, L, F, seed, independent=False,
                         S=1):
-    """Top tangent Lyapunov exponent of the two-weight tanh MPNN with bias scale
-    `sb`, over the (sigma_self, sigma_neighbor) grid. Returns (ni, nj) field;
-    field > 0 chaotic, < 0 ordered, zero-locus = the boundary we box-count.
+    """Top tangent Lyapunov exponent of the two-weight tanh MPNN with bias scale `sb` over the (sigma_self,
+    sigma_neighbor) grid. Returns an (ni, nj) field: > 0 chaotic, < 0 ordered; the zero-locus is the boundary that is
+    box-counted.
 
-    Weights are drawn ONCE PER LAYER and shared across every cell, then scaled
-    per cell by (sigma_s, sigma_n) -- the fractal-faithful path. `independent`
+    Weights are drawn once per layer, shared across cells and scaled per cell by (sigma_s, sigma_n). `independent`
     draws fresh weights per cell instead (the noise null).
 
-    `S` averages the growth FIELD over S independent weight realizations. This
-    suppresses quenched realization variance without smoothing the boundary
-    itself (each realization shares weights across cells, so each contributes a
-    continuous field). S is the knob the convergence diagnostic sweeps: a
-    boundary that is merely noisy flattens toward D=1 as S grows, a genuinely
-    rough one does not.
+    `S` averages the growth field over S independent weight realizations. This suppresses quenched realization
+    variance without smoothing the boundary itself, since each realization contributes a continuous field. The
+    convergence diagnostic sweeps S: a boundary that is only noisy flattens towards D = 1 as S grows, a rough one does
+    not.
 
-    The bias enters the FORWARD pass only; it is absent from the tangent
-    recursion. That is exactly the mechanism under test: the bias acts purely by
-    moving the fixed point off the origin and thereby depressing tanh'(z*)^2.
+    The bias enters the forward pass only, not the tangent recursion: it acts by moving the fixed point off the origin
+    and thereby reducing tanh'(z*)^2, which is the mechanism under test.
     """
     if S > 1:
         return np.mean([tangent_growth_grid(A, ss_grid, sn_grid, sb, L, F,

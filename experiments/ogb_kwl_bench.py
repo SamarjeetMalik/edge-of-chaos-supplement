@@ -1,20 +1,18 @@
 #!/usr/bin/env python3
-"""
-ogb_kwl_bench.py -- extend the two empirical claims to a real large benchmark
-(OGB ogbg-molhiv, 41k graphs) and test the k-WL / expressivity prediction.
+"""ogb_kwl_bench.py: the two empirical claims on a large benchmark (OGB ogbg-molhiv, 41k graphs), and a test of
+the k-WL expressivity prediction.
 
 Three parts:
-  (A) OVERSMOOTHING ordering on molhiv graphs (rho(S): GCN >> SAGE > GIN).
-  (B) TRACKING: trained-GIN representation distance vs {spectral,heat,WL,effres}
-      on molhiv -- does spectral still lead on a large real benchmark?
-  (C) k-WL: does effective-resistance tracking IMPROVE when the model is lifted
-      above 1-WL (random node features)?  Tests Remark 6.8 of the project brief:
-      over-discriminative distances become matched at higher expressive ceiling.
+  (A) Oversmoothing ordering on molhiv graphs (rho(S): GCN >> SAGE > GIN).
+  (B) Tracking: trained-GIN representation distance vs {spectral, heat, WL, effres} on molhiv, to see whether
+      spectral still leads.
+  (C) k-WL: does effective-resistance tracking improve when the model is lifted above 1-WL by random node
+      features? Tests Remark 6.8 (over-discriminative distances are matched better at a higher expressive ceiling).
 
-Loads OGB raw CSVs directly (no torch_geometric / ogb needed); topology only,
-matching the unattributed analysis in the paper.
+Loads the OGB raw CSVs directly (no torch_geometric or ogb needed). Topology only, matching the unattributed
+analysis in the paper.
 
-    python ogb_kwl_bench.py --part all --n_train 400 --n_pool 60
+Usage: python ogb_kwl_bench.py --part all --n_train 400 --n_pool 60
 """
 import argparse
 import gzip

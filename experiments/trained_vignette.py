@@ -1,21 +1,19 @@
 #!/usr/bin/env python3
 """
-trained_vignette.py -- "does it hold away from initialisation?" (review blocker B3).
+trained_vignette.py -- does distance tracking hold after training?
 
-Every headline result in the project is at RANDOM init. The standard reviewer
-question is whether the distance-tracking survives TRAINING. This trains a plain
-GIN graph-classifier, then repeats the taxonomy phase analysis with the TRAINED
-(fixed) weights: it correlates the trained network's pairwise representation
-distance against each graph distance (spectral / heat / effective-resistance /
-1-WL) over a graph pool, and reports the Spearman ordering. The random-init
-result (C6) had spectral leading (rho=0.856); the question is whether a trained
-net keeps that ordering.
+Trains a plain GIN graph classifier, then repeats the taxonomy phase analysis with
+the trained (fixed) weights: it computes the Spearman correlation between the
+network's pairwise representation distance and each graph distance (spectral /
+heat / effective-resistance / 1-WL) over a graph pool, and reports the ordering.
+At random initialisation spectral distance led (rho=0.856); the question is
+whether a trained net keeps that ordering.
 
 Plain torch only (no torch_geometric -- the cluster has no internet). Smoke uses a
 synthetic 2-family task; the cluster run points --tudir at a PRE-STAGED TU dataset
 (MUTAG / PROTEINS: DS_A.txt, DS_graph_indicator.txt, DS_graph_labels.txt).
 
-Repo idiom:
+Usage:
     python trained_vignette.py --selftest       # training lowers loss; analysis runs
     python trained_vignette.py --smoke          # tiny synthetic, few epochs, CPU
     python trained_vignette.py --full --gpu 0 --tudir /path/MUTAG   # the cluster

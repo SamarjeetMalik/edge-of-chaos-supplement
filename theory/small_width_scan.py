@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Revision diagnostic (written 2026-11-13, before any run of this script): at which small widths does the exact chain's
+"""Diagnostic (written 2026-11-13, before any run of this script): at which small widths does the exact chain's
 exponent change sign at all?  Corollary 2 gives a zero for every F >= F_0 with F_0 not explicit; this scan asks where the zero
 appears numerically.  It is NOT a proof and not a registered prediction; it is reported whatever it shows.
 

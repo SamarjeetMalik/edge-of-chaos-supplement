@@ -13,7 +13,7 @@ so Y_l = ||v^l||^2 / prod_{k<l} (g M_k) is a supermartingale; Jensen on log Y_L.
 
 This script checks the statement numerically three ways, none of which is the proof:
   --onestep     Monte Carlo of E[||v'||^2 | state] against g M ||v||^2 at fixed states,
-                including v aligned with H (the case the Lemma 1 correction exists for).
+                including v aligned with H (the case the Lemma 1 correction addresses).
   --sigmab      the deterministic corollary M_l <= m(sigma_b^2): on the graph-active ray the
                 expected exponent is negative for sigma_s < sqrt(1/m(sigma_b^2) - 1/4). Compared
                 against all 32 measured sigma_b > 0 crossings (must lie at or above it).

@@ -1,15 +1,12 @@
 #!/usr/bin/env python3
-"""
-gat_tracking.py -- broaden architecture coverage with a 4th, ATTENTION-based
-message-passing family (GAT). Reviewers asked for architectural diversity beyond
-GIN/GCN/GraphSAGE; GAT is the natural attention member of the taxonomy.
+"""Distance-tracking analysis for an attention-based message-passing model (GAT).
 
-We train a single-head GAT, then run the same distance-tracking analysis as the
-other architectures (spectral / heat / WL / effres) and report whether spectral
-still leads. Reuses trained_vignette.train and trained_vignette.phase_analysis, so
-the protocol is identical to the paper's other architectures.
+Trains a single-head GAT, then runs the same distance-tracking analysis as for
+GIN/GCN/GraphSAGE (spectral / heat / WL / effres) and reports which distance
+leads. Reuses trained_vignette.train and trained_vignette.phase_analysis, so the
+protocol is identical to that of the paper's other architectures.
 
-    python gat_tracking.py --tudir _tudata/MUTAG --seeds 42,7,13
+Usage:  python gat_tracking.py --tudir _tudata/MUTAG --seeds 42,7,13
 """
 import argparse
 import os

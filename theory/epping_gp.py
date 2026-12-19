@@ -3,9 +3,9 @@ r"""Epping et al. (NeurIPS 2024, arXiv:2406.02269) non-oversmoothing criterion.
 
 "Graph Neural Networks Do Not Always Oversmooth", Epping, Rene, Helias, Schaub.
 
-This implements THEIR criterion, not an approximation of it, so that the `epping`
+This implements their criterion, not an approximation of it, so that the `epping`
 arm of experiments/e11_init.py is a faithful baseline rather than a
-hand-rolled stand-in. Everything below is traced to a numbered equation.
+stand-in. Everything below is traced to a numbered equation.
 
   (6)  A = I - (g/d_max)(D - Adj)                 row-stochastic, g in (0,1)
   (9)  K^{l+1} = sigma_b^2 11^T + sigma_w^2 A C^{l} A^T
@@ -13,14 +13,14 @@ hand-rolled stand-in. Everything below is traced to a numbered equation.
        -- analytic only for phi(x) = erf(sqrt(pi) x / 2), which is the activation
        all of their experiments use, and which is exactly our `erf`.
   (17) H_{ab,gd} = sigma_w^2 sum_{tf} (1/2)(1+delta_{gd}) A_{at} A_{bf} dC_{tf}/dK_{gd}
-  (20) max_i |lambda_i^p| > 1   <=>  NON-OVERSMOOTHING (chaotic)
+  (20) max_i |lambda_i^p| > 1   <=>  non-oversmoothing (chaotic)
 
-The linearization point for (20) is the CONSTANT-covariance (zero-distance) state
+The linearization point for (20) is the constant-covariance (zero-distance) state
 K_{ab} = k, not a general equilibrium; row-stochasticity makes that an exact fixed
 point (19), which is what makes the criterion well posed.
 
 ------------------------------------------------------------------------------
-TWO THINGS THE PAPER DOES NOT GIVE, BOTH RESOLVED AGAINST THE AUTHORS' OWN CODE
+Two points not given correctly in the paper, resolved against the authors' code
 ------------------------------------------------------------------------------
 1. dC/dK is never printed for a general graph. Differentiating (22), with
    s = pi/2 and z_{tf} = s K_{tf}/sqrt((1+sK_{tt})(1+sK_{ff})):
@@ -29,23 +29,23 @@ TWO THINGS THE PAPER DOES NOT GIVE, BOTH RESOLVED AGAINST THE AUTHORS' OWN CODE
            s * 1[{t,f} == {g,d}] / sqrt((1+sK_tt)(1+sK_ff))
          - (z/2) s ( 1[g=d=t]/(1+sK_tt) + 1[g=d=f]/(1+sK_ff) ) ]
 
-   with K_{gd} and K_{dg} treated as ONE variable. `--selftest` checks this
+   with K_{gd} and K_{dg} treated as one variable. `--selftest` checks this
    against central finite differences and checks that (17) assembled from it
    reproduces the true Jacobian of the map (9)+(22).
 
-2. THE PAPER'S PRINTED COMPLETE-GRAPH COEFFICIENTS (35)-(38) ARE WRONG, and we
+2. The paper's printed complete-graph coefficients (35)-(38) are wrong, and we
    do not use them. Eq (19) forces g_a + g_c = h_a + h_c = sigma_w^2 (setting
    C_a = C_c = c must return sigma_b^2 + sigma_w^2 c in both). The printed
    values violate this -- at N=5, g=0.3 they give 1.7575 and 2.1569 sigma_w^2 --
    and using them yields critical values wrong by up to 46x.
 
-   The authors' RELEASED CODE is correct (github.com/bepping/non-oversmoothing-gcns,
+   The authors' released code is correct (github.com/bepping/non-oversmoothing-gcns,
    src/GCN_methods/models.py, class complete_graph_GCNGP), and satisfies both
    identities identically:
        b = 1 - g,  eps = g/(N-1),  so b + (N-1)eps = 1 and
        g_a + g_c = h_a + h_c = sigma_w^2 [b + (N-1)eps]^2 = sigma_w^2.
-   So (35)-(38) are typos in the manuscript, their published Figure 1 is fine,
-   and implementing the corrected algebra IS implementing their method. We use
+   So (35)-(38) are typos in the manuscript, their published Figure 1 is unaffected,
+   and implementing the corrected algebra is implementing their method. We use
    their code's coefficients verbatim below and `--selftest` asserts the two
    identities hold.
 
@@ -77,7 +77,7 @@ def C_a(k):
 
 
 def dC_dK(K):
-    """d C_{tf} / d K_{gd} at K, as an (N,N,N,N) array. K_{gd} and K_{dg} are ONE
+    """d C_{tf} / d K_{gd} at K, as an (N,N,N,N) array. K_{gd} and K_{dg} are one
     variable, which is the convention that makes eq (17) reproduce the Jacobian."""
     n = K.shape[0]
     dg = np.sqrt(1.0 + S * np.diag(K))
@@ -218,7 +218,7 @@ def selftest():
 
     print("=== epping_gp selftest ===")
 
-    # 1. The identities eq (19) forces, which the PRINTED (35)-(38) violate.
+    # 1. The identities eq (19) forces, which the printed (35)-(38) violate.
     worst = 0.0
     for N in (5, 7, 10, 100):
         for g in (0.15, 0.3, 0.5, 0.9):
@@ -266,7 +266,7 @@ def selftest():
     def T(K):
         return sb2 + sw2 * (A @ C_of_K(K) @ A.T)
 
-    # Test H as an OPERATOR, not entrywise. Eq (16) sums over ORDERED (gamma,
+    # Test H as an operator, not entrywise. Eq (16) sums over ordered (gamma,
     # delta), so for a symmetric Delta the off-diagonal variable is visited
     # twice; the 1/2(1+delta) weight in (17) is exactly what compensates. An
     # entrywise comparison against a single-variable finite difference is

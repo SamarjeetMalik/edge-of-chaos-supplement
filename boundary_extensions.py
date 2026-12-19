@@ -2,20 +2,20 @@
 """
 Two analytic/numeric extensions of the linear-boundary result:
 
-(a) FINITE-WIDTH CORRECTION to the boundary intercept. At sigma_neighbor=0 the
-    ordered/chaotic boundary is a pure random-matrix-product Lyapunov problem
+(a) Finite-width correction to the boundary intercept. At sigma_neighbor=0 the
+    ordered/chaotic boundary is a random-matrix-product Lyapunov problem
     (graph-independent): the top Lyapunov exponent of products of N(0,1/F) FxF
     matrices is lambda_1(sigma=1) = C(F) < 0, so the critical self-scale is
     sigma_self,crit(F) = exp(-C(F)) ~= 1 + 1/(2F). We measure C(F) and fit.
 
-(b) TANH SMALL-SIGNAL BOUNDARY. The repo's model has NO BIAS, so the tanh fixed
-    point sits at the origin where tanh'(0)=1. Hence the zero-bias tanh
-    ordered/chaotic boundary is EXACTLY the linear boundary
+(b) Tanh small-signal boundary. The repo's model has no bias, so the tanh fixed
+    point is at the origin, where tanh'(0)=1. The zero-bias tanh ordered/chaotic
+    boundary is therefore the linear boundary
     sigma_self^2 + mu_max(A)^2 sigma_neighbor^2 = 1. Saturation bounds the
-    amplitude ABOVE the boundary (bounded chaos -> smooth crossover, no sharp
-    ridge) but does not move the boundary LOCATION. We verify by measuring the
-    tanh tangent Lyapunov (chi*) boundary and overlaying it on the linear
-    boundary and the repo's tanh distance surface.
+    amplitude above the boundary (a smooth crossover with no sharp ridge) but
+    does not move the boundary location. We check this by measuring the tanh
+    tangent Lyapunov (chi*) boundary and overlaying it on the linear boundary
+    and the repo's tanh distance surface.
 
 Usage:  python boundary_extensions.py --out boundary_ext_out \
             --repo <fixed_graph_distance/full dir>
@@ -99,7 +99,7 @@ def finite_width_correction(outdir, Fs=(4, 8, 16, 32, 64, 128, 256),
 # (b) tanh small-signal boundary == linear boundary (zero-bias, origin fixed pt)
 # ============================================================================
 def tanh_tangent_growth_grid(A, ss_grid, sn_grid, L, F, n_seeds, seed0):
-    """chi* (tangent Lyapunov) of the ZERO-BIAS tanh two-weight net
+    """chi* (tangent Lyapunov) of the zero-bias tanh two-weight net
     H<-tanh(H W_self + A H W_neighbor), shared weights scaled per cell, all-one
     init (as in the repo). Boundary chi*=0."""
     n = A.shape[0]
@@ -134,10 +134,9 @@ def tanh_tangent_growth_grid(A, ss_grid, sn_grid, L, F, n_seeds, seed0):
 
 
 def tanh_boundary(repo_dir, outdir, a_fw=0.56, F_repo=6):
-    """Zero-bias tanh has an origin fixed point (tanh'(0)=1), so the small-signal
-    boundary IS the linear mu^2 boundary. We confirm the repo's tanh ordered-region
-    edge sits at the FINITE-WIDTH-CORRECTED boundary (RHS gain sigma_crit(F)^2 with
-    sigma_crit=1+a/F), tying (a) and (b) together on the repo's own surface."""
+    """Overlay the linear (mu^2) boundary and its finite-width-corrected form
+    (sigma_crit = 1 + a_fw/F_repo, self-scale gain sigma_crit^2) on the repo's
+    tanh distance surface. Writes tanh_boundary.png to outdir."""
     print("\n=== (b) tanh boundary = linear boundary (origin, tanh'(0)=1); "
           "repo edge at finite-width-corrected boundary ===")
     D_MAX = 2.0 * np.sqrt(8 * 6)

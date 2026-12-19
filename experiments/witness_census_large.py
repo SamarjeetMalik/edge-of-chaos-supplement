@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """
 witness_census_large.py -- extend the over-discriminative witness census to
-n = 8, 9, 10 (reviewer ask: "isn't this a small-graph curiosity?").
+n = 8, 9, 10.
 
 Exhaustive enumeration is only tractable for n<=7 (atlas). For n=8,9,10 we use
-the fact that ALL d-regular graphs on n nodes are mutually 1-WL-equivalent (WL
+the fact that all d-regular graphs on n nodes are mutually 1-WL-equivalent (WL
 colours stay uniform), so every non-isomorphic pair of same-(n,d) regular graphs
 is a 1-WL witness (d_1WL=0). By Theorem 1 each has d_eff>0; we confirm it and
 check for reverse violations (a pair with d_1WL>0 but d_eff=0 -- impossible by
-Thm 1, verified empirically). This is a LARGE SAMPLE, not exhaustive, and is
-labelled as such.
+Thm 1, verified empirically). This is a large sample, not an exhaustive
+census.
 
     python witness_census_large.py            # n=8,9,10
     python witness_census_large.py --selftest # tiny, validates the machinery
@@ -46,9 +46,9 @@ def wl_uniform(G):
 
 def _spectral_fingerprint(A):
     """Rounded sorted Laplacian spectrum. Different fingerprint => provably
-    NON-isomorphic (a cheap certificate; no is_isomorphic in the hot loop).
+    non-isomorphic (a cheap certificate; no is_isomorphic in the hot loop).
     Same fingerprint (cospectral) is treated conservatively as 'possibly iso'
-    and excluded, so every counted pair is a GUARANTEED non-iso witness."""
+    and excluded, so every counted pair is a guaranteed non-isomorphic witness."""
     L = np.diag(A.sum(1)) - A
     return tuple(np.round(np.sort(np.linalg.eigvalsh(L)), 5))
 

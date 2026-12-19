@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Re-score the sigma_b > 0 crossings against C_ind on the SETTLED finite-width convention.
+"""Re-score the sigma_b > 0 crossings against C_ind using the radius-scaled finite-width convention.
 
 e2_out/e2_sigma_b.json (2026-08-15) stores predictions as sigma_s * (1 + 0.5632/F), the
-ray-crossing convention retired on 2026-08-29 when e2_sigma_b.py switched to the shared
-induced_boundary.sigma_s_on_ray_fw (conic radius). The runner was fixed but its output was
-never regenerated, so the paper's 27.4% came from the retired convention (review finding
-2026-09-13). The measured crossings do not depend on the convention; only the prediction
-does, so this re-scores the stored crossings without re-running the sweep.
+ray-crossing convention retired on 2026-08-29, when e2_sigma_b.py switched to the shared
+induced_boundary.sigma_s_on_ray_fw (conic radius). The stored output was not regenerated,
+and the 27.4% figure in the paper came from the retired convention. The measured crossings
+do not depend on the convention, only the prediction does, so this re-scores the stored
+crossings without re-running the sweep.
 
 Usage:  python experiments/sigma_b_reanalyze.py   -> iclr_out/sigma_b_conic_radius.json
 """

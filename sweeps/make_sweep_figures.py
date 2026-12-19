@@ -35,8 +35,8 @@ plt.rcParams.update({
     "figure.dpi": 200, "savefig.bbox": "tight",
     # Type 42 = TrueType. Matplotlib defaults to Type 3, which embeds glyphs
     # under /uniXXXX names: the text is then neither extractable nor searchable
-    # and renders as broken glyph codes in some viewers. Six figures shipped that
-    # way (fig1-fig6). Many venues also disallow Type 3 at camera-ready.
+    # and renders as broken glyph codes in some viewers. Many venues also
+    # disallow Type 3 at camera-ready.
     "pdf.fonttype": 42, "ps.fonttype": 42,
 })
 

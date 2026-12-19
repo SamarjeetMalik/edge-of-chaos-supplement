@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""float64 CUDA port of the chi* field estimator (2026-09-16, review round 6).
+"""float64 CUDA port of the chi* field estimator (2026-09-16).
 
-Mirrors experiments/e1_width.growth_field_act exactly -- same grid, same H0 = ones, same random
-unit tangent, same per-layer weight draws, same second-half log-norm average -- in torch float64 on
-a GPU. RTX 6000 Ada runs fp64 at 1/64 rate (~1.4 TFLOP/s), which is comparable to this (contended)
+Mirrors experiments/e1_width.growth_field_act (same grid, H0 = ones, random unit tangent,
+per-layer weight draws and second-half log-norm average) in torch float64 on a GPU. RTX 6000 Ada runs fp64 at 1/64 rate (~1.4 TFLOP/s), which is comparable to this (contended)
 112-core host, so the point of the port is to add capacity beside the CPU runs, not to be faster per
 card.
 

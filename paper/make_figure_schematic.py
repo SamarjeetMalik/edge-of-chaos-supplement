@@ -6,7 +6,7 @@
     alignment cost switches on (measured by theory/window_sweep.py: 2F chi = -0.05, -0.9, -0.95 at s = 0, 0.1, 0.25).
 (b) sigma_b > 0: simple root, 2chi = s (x - x0) with s = 1; finite width lowers it by a/F with a = 1.85 (Appendix app:bias),
     so the crossing moves by a/(sF).
-(c) (added 2026-09-25, P3) the whole approach past C_lin(F) at F = 256: 2F chi on the exact chain (theory/phase_points.py, 32 seeds)
+(c) (added 2026-09-25) the whole approach past C_lin(F) at F = 256: 2F chi on the exact chain (theory/phase_points.py, 32 seeds)
     against x = F nu on a log axis, with the boundary-layer limit -min(1, 2x) (Theorem 5 + Proposition 8) and the window law
     x^2/(3F) - 1 (Theorem 3)."""
 import os, json, math, numpy as np

@@ -1,17 +1,15 @@
 #!/usr/bin/env python3
-"""
-regular_census_exact.py -- TRUE coverage for the n=8-10 witness census.
+"""regular_census_exact.py: coverage of the n = 8-10 witness census.
 
-Enumerates the connected d-regular graphs by random generation with exact
-isomorphism dedup, run to SATURATION (stop when no new graph appears in
-`patience` consecutive draws). For small n this recovers the complete family
-(the totals are small and known), so the reported counts are the actual number
-of non-isomorphic connected d-regular graphs -- giving a real coverage statement
-rather than a sampled fraction. Every same-(n,d) pair is a 1-WL witness; we
-confirm d_eff>0 on all and report the minimum.
+Enumerates connected d-regular graphs by random generation with exact isomorphism deduplication, run to saturation
+(stop when no new graph appears in `patience` consecutive draws). For small n this recovers the complete family
+(the totals are small and known), so the counts are the number of non-isomorphic connected d-regular graphs, not a
+sampled fraction. Every same-(n, d) pair is a 1-WL witness; d_eff is computed for all pairs and the minimum
+reported.
 
-    python regular_census_exact.py            # n=8,9,10
-    python regular_census_exact.py --selftest # C8 has exactly one 2-regular graph
+Usage:
+    python regular_census_exact.py            # n = 8, 9, 10
+    python regular_census_exact.py --selftest # C8 is the only connected 2-regular graph on 8 nodes
 """
 import argparse
 import itertools
@@ -37,7 +35,7 @@ def d_eff(A1, A2):
 
 
 def enumerate_regular(n, d, rng, patience=4000):
-    """All non-isomorphic connected d-regular graphs on n nodes, by random
+    """Non-isomorphic connected d-regular graphs on n nodes, by random
     generation + exact isomorphism dedup, to saturation. `saturated` is True if
     `patience` draws passed with no new graph (=> the family is complete)."""
     graphs, since_new = [], 0

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Width x depth scaling study with MLP and linear controls (2026-09-14, review round 4).
+"""Width x depth scaling study with MLP and linear controls (2026-09-14).
 
 Pre-registered questions (written before any run of this script):
   Q1  Does the displacement persist, vanish, or plateau as F -> 1024 (MLP: 2048)?
@@ -9,7 +9,7 @@ Pre-registered questions (written before any run of this script):
       gain family (graph-active ray)?  Regular graphs with node-uniform input reduce exactly
       to that MLP, so "graph-coupled" is only meaningful as a difference from it.
   Q4  (added 2026-09-14 after the 8-graph F=1024 results came in ABOVE the MLP and the closure,
-      and BEFORE this extension ran): at large width do irregular graphs converge to the MLP law,
+      and before this extension ran): at large width do irregular graphs converge to the MLP law,
       or decay more slowly? Mode "graphs2": four small TU graphs, F in {256, 1024, 2048} at
       L = 160, F = 1024 at L = 640 on two of them, linear control at F = 2048. Rule: a large-width
       graph excess is reported if, at F = 2048, the 4-graph mean's bootstrap CI lies above the MLP

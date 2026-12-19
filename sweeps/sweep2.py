@@ -1,30 +1,24 @@
 #!/usr/bin/env python3
-"""
-Second-round sweep: close the remaining reviewer objections.
+"""Experiments F0-F5: robustness of the sweep.py results.
 
-F0  FIDELITY  the generalized field (arbitrary activation, arbitrary graph
-              operator) must reproduce the validated reference exactly for
-              (tanh, raw adjacency). Asserted, not printed.
+F0  Fidelity. The generalized field (arbitrary activation, arbitrary graph
+    operator) must reproduce the validated reference for (tanh, raw adjacency).
+    Asserted.
 
-F1  2-D ON MANY GRAPHS   "the 17-graph evidence is 1-D; the 2-D box-counting is
-              one graph". Full 2-D control on six graphs spanning families and
-              spectra: box dimension, boundary location, and whether the level
-              set ever enters the conic region.
+F1  2-D control on six graphs spanning families and spectra: box dimension,
+    boundary location, and whether the level set enters the conic region.
 
-F2  WIDTH THRESHOLD      "you bracket 6 < F_crit <= 16 but do not resolve it".
-              F in {4,6,8,10,12,14,16,20,24,32}.
+F2  Width threshold. F in {4,6,8,10,12,14,16,20,24,32}.
 
-F3  GRAPH OPERATORS      "specific to raw adjacency?" Raw A, A+I, random-walk
-              D^-1 A, and symmetric normalized D^-1/2 A D^-1/2.
+F3  Graph operators. Raw A, A+I, random-walk D^-1 A, and symmetric normalized
+    D^-1/2 A D^-1/2.
 
-F4  ACTIVATIONS          "bounded vs unbounded is not the right axis". Eight
-              activations: odd ones satisfying Proposition 1-2's hypotheses
-              (tanh, sublinear, softsign, arctan, scaled erf), non-odd ones that
-              violate them (ReLU, GELU), and the linear control.
+F4  Activations. Eight: odd ones satisfying the hypotheses of Propositions 1-2
+    (tanh, sublinear, softsign, arctan, scaled erf), non-odd ones that violate
+    them (ReLU, GELU), and the linear control.
 
-F5  DEPTH                "chi* is a finite-L estimate". L in {40,...,640} at two
-              widths, to check the crossing is not hidden by finite-time
-              Lyapunov fluctuation.
+F5  Depth. L in {40,...,640} at two widths, to check that the crossing is not
+    hidden by finite-time Lyapunov fluctuation.
 
 Usage:  python sweep2.py --out sweep2.json [--procs 72] [--only F1,F2]
 """
@@ -70,11 +64,11 @@ def act(name, Z):
         from scipy.special import erf as _erf
         return _erf(_SQ * Z) / _SQ * _SQ, np.exp(-(_SQ * Z) ** 2)
     if name == "relu":
-        # NOT odd, and phi'(0) is undefined: violates Prop 1-2 outright. Included
+        # Not odd, and phi'(0) is undefined, so Prop 1-2 do not apply. Included
         # only to probe scope. The tangent collapses to numerical zero here, so
         # its chi* is a log-floor artifact (-1e-300 clamp), not a growth rate.
         return np.maximum(Z, 0.0), (Z > 0).astype(float)
-    if name == "gelu":                            # NOT odd: violates Prop 1-2
+    if name == "gelu":                            # not odd: violates Prop 1-2
         from scipy.special import expit           # numerically stable logistic
         c = 0.5 * (1.0 + np.tanh(0.7978845608 * (Z + 0.044715 * Z ** 3)))
         s = expit(1.702 * Z)

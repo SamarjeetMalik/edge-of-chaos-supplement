@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""E1b step 2a (EXPLORATORY, 2026-09-19): test the ingredients of the log-normal-sum model of the C_q
+"""E1b step 2a (exploratory, 2026-09-19): test the ingredients of the log-normal-sum model of the C_q
 batch-gradient profile. For each input b the log backward norm X_b(n) = log||delta_b||^2 at distance n from
 the output. The model needs (i) mean_b X_b(n) roughly flat (chi* = 0), (ii) Var_b X_b(n) growing linearly in
 n, and (iii) near-independence across inputs, so that the batch sum behaves like a sum of B log-normals.

@@ -30,9 +30,9 @@ def main():
         Y, Yse = [], []
         for b in e1_width.SEEDS[:8]:
             y, _, _ = RC.true_exponent(F, "tanh", mus, L, b, burn, bip=False)
-            # true_exponent returns 2*chi (its docstring), so 2F*chi = F*y. Until 2026-09-18 this read
-            # 2*F*y = 4F*chi, which made the stored residual equal the law itself away from the
-            # crossing and was misreported as an x-dependent O(1) limit (Appendix app:window).
+            # true_exponent returns 2*chi (see its docstring), so 2F*chi = F*y. Outputs generated
+            # before 2026-09-18 used 2*F*y = 4F*chi and are wrong: their residual equals the law
+            # itself away from the crossing (Appendix app:window).
             res = F * y - (F * (mus - 1.0 / F) ** 2 / 3 - 1.0)
             Y.append(res)
         Y = np.array(Y)

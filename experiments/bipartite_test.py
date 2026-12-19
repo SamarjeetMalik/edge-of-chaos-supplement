@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Pre-registered test: bipartite regular graphs are displaced O(1/F), not O(F^-1/2) (2026-09-14, review round 5).
+"""Pre-registered test: bipartite regular graphs are displaced O(1/F), not O(F^-1/2) (2026-09-14; pre-registered in this docstring).
 
-Written and committed BEFORE any full-network run of these graphs.
+Written and committed before any full-network run of these graphs.
 
-Derivation (theory/reduced_chain.py; scratch check in the round-5 notes). For a d-regular graph with
+Derivation (theory/reduced_chain.py). For a d-regular graph with
 node-uniform input the state is node-uniform and the tangent splits into eigen-blocks (Theorem 2, Step 1).
 The +d block sees the same matrix M_d = sigma_s W_s + sigma_n d W_n as the state, so the channel pairs
 (z_a, u_a) are correlated exactly as in the MLP; stationary state-tangent alignment then contributes the
@@ -26,7 +26,7 @@ L = 640, 8 seed groups, S = 8 (F <= 256) or 4 (F = 1024), interpolated first sig
 F in {64, 256, 1024}; grids F=64 [0.97, 1.5], F=256 [0.97, 1.25], F=1024 [0.98, 1.12]. Linear control on Q4
 at F = 256.
 
-DECISION RULE (primary, F = 1024):
+Decision rule (primary, F = 1024):
   SUPPORTED  if in every pair the bipartite graph's 95% CI upper bound lies below the non-bipartite mean
              AND the bipartite mean is at most half the non-bipartite mean;
   FALSIFIED  if in any pair the bipartite mean lies inside the non-bipartite graph's 95% CI;

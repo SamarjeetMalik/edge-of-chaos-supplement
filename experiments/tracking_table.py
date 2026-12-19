@@ -1,25 +1,17 @@
 #!/usr/bin/env python3
 """
-W8 -- the compact tracking table. PURE REUSE of ci_out/*.jsonl and the OGB summaries.
-No new computation; this script only aggregates and applies the CI discipline.
+Compact tracking table: aggregates ci_out/*.jsonl and the OGB summaries. No new computation.
 
-THE CLAIM, deliberately narrow:
-    rho(S) -- the graph functional the boundary law names -- is the functional that
-    propagation actually follows.
+Claim under test: rho(S), the graph functional named by the boundary law, is the functional
+that propagation follows.
 
-Evidence: across 7 TU datasets x 3 architectures x 8 seeds, the Spearman correlation
-between propagation geometry and each of four graph distances, and which distance leads.
+Data: 7 TU datasets x 3 architectures x 8 seeds; per cell, the Spearman correlation between
+propagation geometry and each of four graph distances, and which distance leads.
 
-DISCIPLINE. "Leads" is reported two ways, because they are different statements:
-  * leads on the point estimate;
-  * leads with DISJOINT 95% bootstrap CIs against the runner-up.
-A lead of 0.003 is not a lead. This project has already been burned once by reading
-point estimates as resolved (the +-0.05 marginality call that was wrong at +-0.004), and
-the correction cost two valid conclusions -- so both counts are printed, always.
+"Leads" is reported two ways: on the point estimate, and with 95% bootstrap CIs disjoint from
+the runner-up. A small lead with overlapping CIs is unresolved, so both counts are printed.
 
-SCOPE. One table. No effective-resistance theorem, no distance taxonomy beyond section 3,
-no oversmoothing section beyond one sentence. Widening this is exactly the over-scoping
-both earlier reviews flagged.
+The scope is this one comparison.
 
 Usage:
     python experiments/tracking_table.py --selftest
@@ -106,7 +98,7 @@ def run(outdir):
         print(f"     {c['dataset']}-{c['arch']}: spectral leads by {c['margin']:.3f} "
               f"but CIs OVERLAP with {c['runner']} -- count it as unresolved")
 
-    # ---- OGB ----------------------------------------------------------------
+    # ---- OGB summaries ----------------------------------------------------------------
     print(f"\n  -- OGB (molhiv, trained vignette), 3 seeds --")
     ogb = []
     for d in OGB_DIRS:

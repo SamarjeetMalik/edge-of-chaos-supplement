@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Check of Proposition prop:cost (2026-09-18): F*E_pi[rho^2 q K(q)] -> 1 on the exact chain at the predicted crossing.
 8 seeds, burn-in 60*sqrt(F). Observed 0.835/0.934/0.975 at F = 1024/4096/16384 (exact K(q)); 1.006/1.026/1.022 with
-K frozen at K(0) = 12|a| (the leading-order 'alignment cost' the appendix reported before). An earlier run with a fixed
-3000-step burn-in and 4 seeds gave 0.851 at F = 4096; that burn-in is too short at that width."""
+K frozen at K(0) = 12|a| (the leading-order 'alignment cost'). A fixed 3000-step burn-in is too short at F = 4096
+(it gave 0.851 with 4 seeds)."""
 import sys, os, time
 import numpy as np
 from scipy.special import digamma

@@ -98,7 +98,7 @@ def analyze():
     """Registered analysis: see PREREG_e3b_layer.md (same rules as E3, reference = exact chain)."""
     import glob
     Gs = graphs(); st = {k: E3.spectrum_stats(A) for k, A in Gs.items()}
-    files = sorted(glob.glob(os.path.join(OUT, "*.json")))   # sorted (2026-11-11): directory order made the bootstrap ends machine-dependent
+    files = sorted(glob.glob(os.path.join(OUT, "*.json")))   # sorted: directory order makes the bootstrap ends machine-dependent
     if not files:                                            # with no inputs the verdict rule below would read 0/0 as SUPPORTED
         raise SystemExit(f"no per-seed outputs in {OUT}; they ship with the supplement, or run `e3b_layer.py run` first")
     R = [json.load(open(p)) for p in files]; rng = np.random.default_rng(0)

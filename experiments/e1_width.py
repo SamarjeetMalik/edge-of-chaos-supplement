@@ -1,39 +1,29 @@
 #!/usr/bin/env python3
-"""
-E1 (new part) -- the width sweep ON THE GRAPH-ACTIVE RAY, and the sigma_b_eff(F) fit.
+"""Width sweep on the graph-active ray, and the fit of an effective bias sigma_b_eff(F).
 
-WHY A NEW RUNNER.  The report's existing F-sweep (F = 6,16,48,128,256) ran at
-sigma_n = 0 -- the degenerate ray, where the graph term is multiplied by zero and the
-measurement is of a width-F MLP (trap P1).  `PLAN_iclr2027.md` is explicit: it CANNOT be
-reused.  Everything else in E1/E3-E7 already has a validated runner
-(sweep{,2,3}.py, verify2.py, control.py); this is the one measurement that
-does not.
+The earlier F-sweep (F = 6, 16, 48, 128, 256) ran at sigma_n = 0, where the graph term is multiplied by zero and
+the measurement is of a width-F MLP, so it cannot be reused here.
 
-THE FIT.  `FINDING_meanfield_sees_no_displacement.md` observes that a bias and a
-finite-width fluctuation do the same thing -- knock the orbit off the origin so the
-linearization stops governing -- and defines sigma_b_eff(F) by matching C_ind's predicted
-crossing to the measured one at width F.  At F = 6 that gives tanh 0.5636, arctan 0.5612,
-erf 0.6386, sublinear 0.6560, softsign 0.1505.
+A bias and a finite-width fluctuation both move the orbit off the origin, so the linearization stops governing
+(FINDING_meanfield_sees_no_displacement.md). sigma_b_eff(F) is defined by matching the crossing predicted by C_ind
+to the one measured at width F. At F = 6 this gives tanh 0.5636, arctan 0.5612, erf 0.6386, sublinear 0.6560,
+softsign 0.1505. At a single width this is one number fitted to one number; it is informative only if
+sigma_b_eff(F) decays to 0 with a consistent law as F grows, which is what this script measures.
 
-**As it stands that number is worth nothing** -- one number fitted to one number at one
-width.  It becomes a result only if sigma_b_eff(F) decays to 0 with a consistent law as
-F grows, which is a direct, cheap, falsifiable prediction.  That is what this measures.
+sigma_b_eff(tanh, F=6) = 0.5636 is close to the finite-width constant 0.5632 in boundary_extensions.py. The two
+are unrelated quantities (a bias standard deviation and a coefficient of 1/F in a critical scale) and the
+agreement is very likely chance; revisit only if F = 16 and F = 48 also track it.
 
-> DO NOT BUILD ON THE COINCIDENCE.  sigma_b_eff(tanh, F=6) = 0.5636 sits next to the
-> finite-width constant 0.5632 in boundary_extensions.py.  These are unrelated quantities
-> -- a bias standard deviation versus a coefficient of 1/F in a critical scale -- and the
-> agreement is almost certainly chance.  Revisit only if F = 16 and F = 48 track it too.
-
-PRE-REGISTERED READING, fixed before the run:
-  * sigma_b_eff(F) -> 0 with a consistent law  =>  finite width acts as an effective bias;
-    the displacement is a finite-width effect, as the C_ind refutation requires.
-  * sigma_b_eff(F) flat or non-monotone        =>  the analogy fails; report it as failed
-    and drop it. The refutation stands on its own either way.
+Pre-registered reading, fixed before the run:
+  * sigma_b_eff(F) -> 0 with a consistent law: finite width acts as an effective bias, and the displacement is a
+    finite-width effect, as the C_ind refutation requires.
+  * sigma_b_eff(F) flat or non-monotone: the analogy fails and is reported as failed. The refutation of C_ind
+    does not depend on it.
 
 Usage:
     python experiments/e1_width.py --selftest
     python experiments/e1_width.py --smoke
-    python experiments/e1_width.py --full --procs 72        # the cluster: F up to 256
+    python experiments/e1_width.py --full --procs 72        # cluster, F up to 256
 """
 import argparse
 import importlib.util
@@ -76,20 +66,15 @@ MIN_FREE_GB = 5.0
 
 
 def growth_field_act(A, ss_grid, sn_grid, L, F, seed, act="tanh", init="ones", sb=0.0):
-    """growth_field, extended to all five activations of ACTIVATIONS.
+    """growth_field, extended to the five activations of ACTIVATIONS.
 
-    verify.growth_field parameterises only the tanh family through its `sat`
-    argument (phi_a(x) = a tanh(x/a)), plus a "sublinear" special case. It has no
-    branch for erf, arctan or softsign -- passing those names as `sat` lands in
-    the tanh branch and divides by a string.
+    verify.growth_field handles only the tanh family (through `sat`, phi_a(x) = a tanh(x/a)) and "sublinear"; it has
+    no branch for erf, arctan or softsign. This is a copy of that routine with those three branches added. The tanh
+    and sublinear branches keep the reference expressions verbatim instead of calling ACTIVATIONS[...], because
+    algebraically identical forms differ in the last ulp and q0() requires bit-identical agreement.
 
-    This is an exact copy of that routine with three branches ADDED. The tanh and
-    sublinear branches keep the reference's own expressions verbatim rather than
-    calling ACTIVATIONS[...], because the algebraically identical forms differ in
-    the last ulp -- e.g. sublinear's derivative is
-    (1+x^2)^-1/4 - x^2/2 (1+x^2)^-5/4 there against u^-5/4 (1 + x^2/2) here --
-    and Q0 is a bit-identical gate, not an approximate one. q0() asserts the two
-    shared branches still agree to 0.000e+00.
+    Inputs: adjacency A, grids of sigma_s and sigma_n, depth L, width F, seed, activation, initial state, bias scale.
+    Returns the mean log tangent growth over the second half of the layers, shape (len(ss_grid), len(sn_grid)).
     """
     n = A.shape[0]
     SS, SN = np.meshgrid(ss_grid, sn_grid, indexing="ij")
@@ -197,9 +182,8 @@ def q0(A, F):
     dev = float(np.abs(growth_field(A, ss, sn, 40, F, 3)
                        - REFERENCE(A, ss, sn, 0.0, 40, F, 3)).max())
     assert dev == 0.0, f"not bit-identical to reference ({dev:.3e})"
-    # The extended dispatch must not perturb the two branches the reference has.
-    # Without this, a copy-edit in growth_field_act could silently change every
-    # measurement while the gate above still passed.
+    # Also check that growth_field_act still matches the reference on the two
+    # branches they share.
     for a, s in (("tanh", 1.0), ("sublinear", "sublinear")):
         d2 = float(np.abs(growth_field_act(A, ss, sn, 40, F, 3, act=a)
                           - growth_field(A, ss, sn, 40, F, 3, sat=s)).max())
@@ -232,10 +216,9 @@ def run(graphs, widths, acts, L, S, res, procs, outdir):
         for act in acts:
             for F in widths:
                 f = partial(_one, A=A, ss=ss, sn=sn, L=L, F=F, act=act)
-                # One map over all len(SEEDS)*S tasks. The inner map used to be
-                # over S=8 alone, so every worker above --procs 8 sat idle.
-                # Flattened in group-major order, so seed group g still owns
-                # exactly tasks [g*S, (g+1)*S) and the grouping is unchanged.
+                # One map over all len(SEEDS)*S tasks, so that more than S workers
+                # are used. Tasks are in group-major order: seed group g owns
+                # tasks [g*S, (g+1)*S).
                 flds = pool.map(f, [b * 7919 + r for b in SEEDS for r in range(S)])
                 per = []
                 for gj in range(len(SEEDS)):

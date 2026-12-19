@@ -1,5 +1,5 @@
 Code and measured outputs for "From Double Root to Square Root: The Finite-Width Edge
-of Chaos" (ICLR 2027).
+of Chaos in MLPs and Uniform-Input Regular Graphs" (ICLR 2027).
 
 Environment: Python 3.9+, see requirements.txt. All measurements are float64. Most rows are
 CPU; rows tagged "platform": "cuda" were measured with the float64 CUDA estimator on a GPU

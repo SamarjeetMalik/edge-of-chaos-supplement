@@ -1,23 +1,19 @@
 #!/usr/bin/env python3
 """
-witness_collapse.py -- the "money experiment" (review blocker B3).
+witness_collapse.py -- robustness collapse on 1-WL-equivalent, distance-distinct
+witness pairs.
 
-Robustness collapse on 1-WL-equivalent, distance-distinct witness pairs.
-
-Getting an HONEST separation signal took three tries (documented so the paper
-doesn't repeat them):
-  1. Plain GIN + degree features -> ||z1-z2|| = 0 exactly. A GIN's ceiling IS
-     1-WL (Xu 2019), so it cannot separate a 1-WL-equivalent pair.
-  2. Random node features (RNF, >1-WL) + SUM readout -> still ~0: RNF lift the
-     network above 1-WL (per-node embeddings DO differ, gap ~0.17), but the sum
-     readout cancels the node-level difference (mean readouts equal to ~1e-5).
-     The readout, not the features, was the killer -- exactly the S1 confound.
-  3. FIX: RNF + the permutation-invariant SORTED representation, averaged over
-     RNF draws. E_rnf[ sort_nodes(H) ] is a deterministic graph descriptor that
-     (a) is IDENTICAL for isomorphic graphs (permutation-invariant -> the
-     iso-control separation is machine-zero), and (b) SEPARATES 1-WL-equivalent
-     non-isomorphic graphs, with the separation GROWING with depth (the
-     propagation-amplifies-topology signature).
+Why the separation is measured this way:
+  * Plain GIN with degree features gives ||z1-z2|| = 0 exactly: a GIN's ceiling is
+    1-WL (Xu 2019), so it cannot separate a 1-WL-equivalent pair.
+  * Random node features (RNF, >1-WL) with sum readout also give ~0: per-node
+    embeddings differ (gap ~0.17) but the sum readout cancels the difference (mean
+    readouts equal to ~1e-5).
+  * Used here: RNF plus the sorted node embeddings, averaged over RNF draws.
+    E_rnf[ sort_nodes(H) ] is a graph descriptor that (a) is identical for isomorphic
+    graphs (permutation-invariant, so the iso-control separation is machine-zero) and
+    (b) separates 1-WL-equivalent non-isomorphic graphs, with the separation growing
+    with depth.
 
 Separation := || E_rnf[sort(H(G1))] - E_rnf[sort(H(G2))] ||  (shared random net).
 Then:
@@ -26,25 +22,24 @@ Then:
     alpha_eff  = separation / d_eff    -> finite (effective resistance is
                                                   over-discriminative -> bounded)
 
-The single cleanest empirical signature of the taxonomy (Prop 4.2 / Thm 6.2).
-Reported as an 8-seed mean with a 95% bootstrap CI; the iso-control separation
-is reported alongside as the (machine-zero) noise floor. alpha_1WL is +inf
-exactly (d_1WL = 0), no estimation needed.
+This is the empirical signature of the taxonomy (Prop 4.2 / Thm 6.2). Reported as an
+8-seed mean with a 95% bootstrap CI; the iso-control separation is reported alongside
+as the noise floor. alpha_1WL is +inf exactly (d_1WL = 0), with no estimation.
 
-Repo idiom (matches ip_final_complete.py):
+Usage:
     python witness_collapse.py --selftest        # iso-control ~0 < witness > 0
     python witness_collapse.py --smoke           # tiny, CPU, 3 seeds
     python witness_collapse.py --full --gpu 0    # 8 seeds, full depth (the cluster)
 
-Reuses ip_final_complete.py for the witness pair and the graph distances;
-the sorted-representation GIN forward is local so ip_final_complete is untouched.
+Reuses ip_final_complete.py for the witness pair and the graph distances; the
+sorted-representation GIN forward is local.
 """
 import argparse
 import json
 import os
 import sys
 
-# --gpu / CPU selection must happen BEFORE torch is imported (via ip_final).
+# --gpu / CPU selection must happen before torch is imported (via ip_final).
 _pre = argparse.ArgumentParser(add_help=False)
 _pre.add_argument("--gpu", type=int, default=None)
 _pre.add_argument("--smoke", action="store_true")
@@ -118,7 +113,7 @@ def separation(g1, g2, L, d, S, seed):
     sw, sb = float(np.sqrt(SIGMA_W2 / d)), float(np.sqrt(SIGMA_B2))
     Ws = [torch.randn(S, d, d, generator=gen, device=ipc.DEVICE) * sw for _ in range(L)]
     bs = [torch.randn(S, 1, d, generator=gen, device=ipc.DEVICE) * sb for _ in range(L)]
-    rnf = torch.randn(S, n1, d, generator=gen, device=ipc.DEVICE)   # COMMON to both
+    rnf = torch.randn(S, n1, d, generator=gen, device=ipc.DEVICE)   # common to both
     dsc1 = _mean_sorted_rep(A1, rnf, Ws, bs)
     dsc2 = _mean_sorted_rep(A2, rnf, Ws, bs)
     return float(torch.norm(dsc1 - dsc2).item())

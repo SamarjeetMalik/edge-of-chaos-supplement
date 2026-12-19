@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
-"""E1b, step 1 (EXPLORATORY, 2026-09-19): which factor carries the tanh C_q gradient spread?
-Per layer l, the weight gradient is G_l = sum_b a_b delta_b^T over the batch, with a_b the activation into
-the layer and delta_b = dLoss/dz_l for example b. So log||G_l|| decomposes into:
+"""E1b step 1 (exploratory): which factor carries the tanh C_q gradient spread?
+
+The weight gradient of layer l is G_l = sum_b a_b delta_b^T over the batch, with a_b the activation into the layer
+and delta_b = dLoss/dz_l for example b. log||G_l|| is split into:
   forward   mean_b log||a_b||
   backward  mean_b log||delta_b||
   coherence log||G_l|| - log sqrt(sum_b ||a_b||^2 ||delta_b||^2)   (0 = incoherent, up to 0.5 log B = coherent)
-plus the mean pairwise cosine of activations across examples, the quantity that sets coherence.
+plus the mean pairwise cosine of activations across examples, which sets the coherence.
 
-READ THIS BEFORE USING THE OUTPUT. forward/backward are MEAN-LOG (typical) quantities, and "total" is NOT
-log||G_l||. At C_q the typical profile is flat, as chi* = 0 predicts. The batch gradient ||G_l|| is not flat,
-because per-example backward norms are log-normally dispersed across inputs (std ~3 nats at layer 1) and the
-sum is dominated by the extreme examples. That tail grows at a rate between the quenched rate (0) and the
-annealed mean-field rate 1/2 log G_mf(g_x): measured 0.031 / 0.005 / 0.0015 against 0.056 / 0.021 / 0.009 at
-F = 16 / 32 / 64. On 2026-09-19 this output was first misread as contradicting e1_gradient_profile.py."""
+Caveat: forward and backward are mean-log (typical) quantities, so "total" is not log||G_l||. At C_q the typical
+profile is flat, as chi* = 0 predicts, but the batch gradient ||G_l|| is not: per-example backward norms are
+log-normally dispersed across inputs (std about 3 nats at layer 1) and the sum is dominated by the extreme
+examples. That tail grows at a rate between the quenched rate (0) and the annealed mean-field rate
+1/2 log G_mf(g_x): measured 0.031 / 0.005 / 0.0015 against 0.056 / 0.021 / 0.009 at F = 16 / 32 / 64.
+This output therefore does not contradict e1_gradient_profile.py.
+"""
 import sys, os, math, numpy as np, torch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import e1_depth as E

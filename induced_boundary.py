@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
 """
-C_ind: the order/chaos boundary linearized at the fixed point the recursion
-REACHES, not at the origin.
+C_ind: the order/chaos boundary linearized at the fixed point the recursion reaches, not at
+the origin.
 
-WHY. C_lin (linear_boundary.py, Prop. 1) linearizes (1) at H = 0, which is a
-fixed point only when phi is odd AND sigma_b = 0. Table 1 of the report shows
-the orbit sits at the origin to machine precision for sigma_s <= 1 and departs
-immediately above -- i.e. the hypothesis fails exactly where the boundary is.
-Measured crossings land 41-93% outside the RAW conic C_lin (mean 75%), or
-26-72% (mean 56%) outside the finite-width-corrected boundary 0.9729, which is
-the baseline the paper quotes throughout. Always say which.
+C_lin (linear_boundary.py, Prop. 1) linearizes (1) at H = 0, which is a fixed point only when
+phi is odd and sigma_b = 0. Table 1 of the report shows that the orbit sits at the origin to
+machine precision for sigma_s <= 1 and departs immediately above, so the hypothesis fails
+where the boundary is. Measured crossings lie 41-93% outside the raw conic C_lin (mean 75%),
+or 26-72% (mean 56%) outside the finite-width-corrected boundary 0.9729, which is the
+baseline the paper quotes. State which baseline is meant.
 
-CONSTRUCTION. Take the leading eigendirection of the (symmetric) operator A,
-eigenvalue mu_max, and write
+Construction. Take the leading eigendirection of the symmetric operator A, eigenvalue mu_max,
+and write
 
     g  =  sigma_s^2 + mu_max^2 sigma_n^2          (the only way the graph enters)
 
@@ -20,35 +19,25 @@ The pre-activation variance q_Z obeys the mean-field self-consistency
 
     q_Z  =  g * E[ phi(sqrt(q_Z) xi)^2 ]  +  sigma_b^2 ,      xi ~ N(0,1)   (*)
 
-and the annealed tangent growth rate at that fixed point is g * E[phi'(Z)^2].
-So the boundary is
+and the annealed tangent growth rate at that fixed point is g * E[phi'(Z)^2]. The boundary is
 
     C_ind :   g * E[ phi'(Z)^2 ]  =  1 ,    Z ~ N(0, q_Z*) solving (*)
 
-At sigma_b = 0 and g <= 1 the only root of (*) is q_Z = 0, where E[phi'^2] = 1
-and C_ind collapses onto C_lin.
+At sigma_b = 0 and g <= 1 the only root of (*) is q_Z = 0, where E[phi'^2] = 1 and C_ind
+equals C_lin.
 
-REFUTED HYPOTHESIS, kept as the record of what this module was built to test.
-This docstring used to continue: "Above g = 1 the nontrivial root opens, phi'
-damps, and C_ind moves outward. That direction is the one Prop. 2 requires."
-THAT IS FALSE, and it is the finding. The nontrivial root does open, but the
-gain never returns to 1: by the Gaussian Poincare inequality, oddness makes
-E[phi(Z)^2] a variance, so E[phi(Z)^2] <= q * E[phi'(Z)^2], and substituting
-the fixed point q = g E[phi(Z)^2] gives g E[phi'(Z)^2] >= 1 for every g > 1,
-strictly unless phi is affine. So C_ind == C_lin at sigma_b = 0 -- mean field
-predicts NO displacement, and C_ind does not move outward at all. See the paper's
-Prop. 3 and its proof; lines 141-144 below already said this and contradicted
-the paragraph above them until 2026-08-17.
+At sigma_b = 0, C_ind also equals C_lin above g = 1: a nontrivial root opens, but by the
+Gaussian Poincare inequality oddness gives E[phi(Z)^2] <= q * E[phi'(Z)^2], and substituting
+q = g E[phi(Z)^2] gives g E[phi'(Z)^2] >= 1 for every g > 1, strictly unless phi is affine.
+Mean field therefore predicts no displacement, which refutes the hypothesis this module was
+written to test (that C_ind moves outward, as Prop. 2 requires). See the paper's Prop. 3.
 
-TWO THINGS THIS BUYS. (i) sigma_b > 0 is admissible: (*) is unchanged, whereas
-C_lin does not exist there at all (no origin fixed point). (ii) the operator
-enters only through mu_max, so the random-walk case (mu_max = 1 exactly) is
-predicted separately.
+C_ind is also defined for sigma_b > 0 ((*) is unchanged), where C_lin does not exist (no
+origin fixed point). The operator enters only through mu_max, so the random-walk case
+(mu_max = 1) is predicted separately.
 
-SCOPE. This is mean-field: F -> infinity, single leading mode. The measurements
-it is compared against are at F = 6 on graphs of n = 8-37, so a finite-width
-correction is expected and is applied explicitly (--fw), reusing the
-independently measured law 1 + 0.5632/F from boundary_extensions.py.
+Scope: mean field (F -> infinity, single leading mode). The measurements compared against are
+at F = 6 on graphs with n = 8-37, so a finite-width correction is applied (--no-fw skips it).
 
 Usage:
     python induced_boundary.py --selftest        # invariants, no data needed
@@ -70,22 +59,11 @@ if hasattr(sys.stdout, "reconfigure"):
 
 # Quadrature for E[f(sqrt(q) xi)], xi ~ N(0,1).
 #
-# CHANGED 2026-08-17 from Gauss-Hermite(201) to a SPLIT Gauss-Legendre rule, and
-# the reason is a real error that shipped:
-#
-#   softsign has phi'(x) = 1/(1+|x|)^2, so phi'^2 has a KINK at x = 0. Gauss-
-#   Hermite converges fast only for smooth integrands, and on this one it was
-#   wrong by 3.1% at q=0.5, 5.6% at q=1 and 14.9% at q=3.
-#
-# The old --selftest could not see it: it compared 201 nodes against 81 nodes OF
-# THE SAME RULE, and both converge to the same wrong answer. A convergence check
-# between two members of one broken family is not a correctness check. Check 9
-# now validates against an independent adaptive integrator, on softsign.
-#
-# Splitting at the origin puts the kink on an interval boundary, where Gauss-
-# Legendre is exact to its usual order. Nodes are precomputed in standardised
-# units so this stays as fast as the rule it replaces -- gauss() is called inside
-# root-finding loops and cannot afford adaptive quadrature.
+# A split Gauss-Legendre rule is used instead of Gauss-Hermite because softsign's
+# phi'^2 has a kink at x = 0: Gauss-Hermite(201) was wrong there by 3.1% at q=0.5,
+# 5.6% at q=1 and 14.9% at q=3. Splitting at the origin puts the kink on an interval
+# boundary. Selftest check 9 validates against an independent adaptive integrator.
+# Nodes are precomputed because gauss() is called inside root-finding loops.
 _QN = 240                       # per half-interval
 _Q_T = 40.0                     # +/- 40 sigma; the tail beyond is < 1e-300
 
@@ -103,9 +81,8 @@ def _build_nodes(n=_QN, T=_Q_T):
 
 _QX, _QW = _build_nodes()
 
-# The finite-width law measured independently in boundary_extensions.py.
-# Reported in the report as an empirical interpolation, NOT an asymptotic
-# expansion -- do not upgrade this claim.
+# Empirical finite-width interpolation from boundary_extensions.py (not an
+# asymptotic expansion).
 FW_A = 0.5632   # superseded 2026-09-14 by the exact law in finite_width.py; kept for provenance
 import finite_width as FWL  # exact finite-width law (Theorem 1)
 
@@ -202,10 +179,9 @@ def g_critical(phi, dphi, sigma_b=0.0, g_hi=200.0, n_scan=400):
 
 
 def gain_is_degenerate(phi, dphi, sigma_b=0.0, g_hi=50.0, n=200):
-    """True when g*E[phi'^2] >= 1 for all g >= 1 -- i.e. C_ind == C_lin.
+    """True when g*E[phi'^2] >= 1 for all g >= 1, i.e. C_ind == C_lin.
 
-    This is the zero-bias case, and it is a RESULT, not a failure: mean field
-    predicts no displacement at sigma_b = 0.
+    This holds at zero bias: mean field predicts no displacement at sigma_b = 0.
     """
     gs = np.linspace(1.0, g_hi, n)
     vals = [tangent_gain(g, phi, dphi, sigma_b)[0] for g in gs]
@@ -226,22 +202,17 @@ def sigma_s_on_ray(g, ray_frac=0.5):
 def sigma_s_on_ray_fw(g, F, ray_frac=0.5, apply_fw=True):
     """Finite-width-corrected ray crossing for a conic of critical gain g.
 
-    SETTLED 2026-08-29. The finite-width law corrects the conic RADIUS, not the
-    ray crossing. boundary_extensions.py:tanh_boundary calls it the "RHS gain
-    sigma_crit(F)^2 with sigma_crit = 1 + a/F", so the conic is
+    The finite-width law corrects the conic radius, not the ray crossing
+    (boundary_extensions.py:tanh_boundary), so the conic is
 
         sigma_s^2 + mu^2 sigma_n^2  =  g * sigma_crit(F)^2
 
     and on the graph-active ray (mu^2 sigma_n^2 = ray_frac^2) the crossing is
-    sqrt(g * sigma_crit^2 - ray_frac^2).  At g = 1, F = 6 that is 0.9729.
-
-    This module previously used C_LIN_RAY * sigma_crit = 0.8660 * 1.0939 =
-    0.9473, which scales the CROSSING instead -- a different operation, because
-    the ray height mu*sigma_n = ray_frac is fixed by the measurement and is not
-    dilated with the conic. Every other consumer already used the radius form
-    (r1_convergence.py:88, analyze_by_size.py:43, paper/make_figures_revision
-    .py:55, and sweeps/make_final_figures.py, corrected 2026-08-17), so
-    this file was the last holdout and the paper carried both conventions.
+    sqrt(g * sigma_crit^2 - ray_frac^2). sigma_crit^2 is the exact g_lin(F) from
+    finite_width.py. Scaling the crossing instead (0.8660 * sigma_crit) is not
+    equivalent, because mu*sigma_n = ray_frac is fixed by the measurement; this
+    module used that form before 2026-08-29. With the empirical law 1 + 0.5632/F,
+    the value at g = 1, F = 6 is 0.9729.
     """
     fw2 = FWL.g_lin(F) if apply_fw else 1.0
     v = g * fw2 - ray_frac ** 2
@@ -284,9 +255,8 @@ def predict_table2(F=6, apply_fw=True, sigma_b=0.0, act="tanh"):
     else:
         s_ind = sigma_s_on_ray(gc)
     fw = math.sqrt(FWL.g_lin(F)) if apply_fw else 1.0
-    # Radius-scaled, not crossing-scaled -- see sigma_s_on_ray_fw. gc is 1.0 in
-    # the degenerate branch, so C_ind_fw and C_lin_fw stay identical there and
-    # the R1 "0.000e+00" result is preserved by construction.
+    # Radius-scaled, not crossing-scaled (see sigma_s_on_ray_fw). gc is 1.0 in the
+    # degenerate branch, so C_ind_fw and C_lin_fw are identical there.
     s_ind_fw = sigma_s_on_ray_fw(gc, F, apply_fw=apply_fw)
     s_lin_fw = sigma_s_on_ray_fw(1.0, F, apply_fw=apply_fw)
 
@@ -297,18 +267,10 @@ def predict_table2(F=6, apply_fw=True, sigma_b=0.0, act="tanh"):
             "linear_control": lin_ctl,
             "C_lin": C_LIN_RAY, "C_lin_fw": s_lin_fw,
             "C_ind": s_ind, "C_ind_fw": s_ind_fw,
-            # BUG FIXED 2026-08-17. These two columns used to be
-            #     err_C_lin = (meas - C_LIN_RAY) / meas      <- RAW baseline
-            #     err_C_ind = (meas - s_ind_fw)  / meas      <- FW-CORRECTED baseline
-            # i.e. the same predicted value measured against two different
-            # baselines, which manufactured a spurious "C_ind beats C_lin by 5.3
-            # points" out of nothing but the 1 + 0.5632/F factor. (The figures
-            # then were 37.8% vs 43.1%, on the crossing-scaled fw baseline this
-            # module used until 2026-08-29; on the settled radius-scaled one the
-            # fw column is 36.1%.)
-            # When sigma_b = 0 the mean field is degenerate and C_ind IS C_lin
-            # bit-for-bit, so any difference between these columns is an artifact
-            # by construction. Both baselines are now reported for both objects.
+            # Both baselines are reported for both predictions, so that C_lin and C_ind
+            # are compared like for like: at sigma_b = 0 they are identical, and any
+            # difference between them would be an artifact. (Before 2026-08-17 the two
+            # error columns used different baselines.)
             "err_C_lin_raw": (meas - C_LIN_RAY) / meas,
             "err_C_ind_raw": (meas - s_ind) / meas,
             "err_C_lin_fw": (meas - s_lin_fw) / meas,
@@ -361,11 +323,8 @@ def report_table2(res):
           "construction\n      (report eq. 3), so neither can explain the "
           "per-graph spread. See --selftest.")
 
-    # Gate on the finite-width-corrected baseline, which is the one the paper
-    # quotes throughout (CLAIM_LEDGER L1). It is also the FRIENDLIER of the two
-    # (36.1% vs 43.1%), so failing on it is the stronger statement. Before 2026-08-17 this line
-    # read np.median(ei) with ei on the fw baseline and the C_lin column on the
-    # raw one, which is what produced the spurious 5.3-point "improvement".
+    # Gate on the finite-width-corrected baseline, which is the one the paper quotes
+    # (CLAIM_LEDGER L1). It is also the more favourable of the two (36.1% vs 43.1%).
     gate = np.median(eif)
     verdict = ("PASS (<=10%)" if gate <= 0.10 else
                "PARTIAL (10-25%: 'reduces the error, does not close it')"
@@ -415,25 +374,17 @@ def selftest():
 
     # 3. identity: no damping, so C_ind must equal C_lin exactly (boundary g = 1).
     #
-    # REWRITTEN 2026-08-29. This check used to read
-    #     gi = g_critical(phi, dphi)
-    #     chk("identity: g_crit == 1", np.isnan(gi) or abs(gi - 1.0) < 1e-4)
-    # and it was VACUOUS. g_critical returns nan for the identity, so the
-    # np.isnan disjunct satisfied it unconditionally -- and it satisfies it for
-    # tanh, erf and softsign too, i.e. for exactly the damping activations the
-    # identity is supposed to be distinguished from. A check that passes for
-    # every input tests nothing. This is the same failure the quadrature note
-    # above describes: an instrument validated only against itself.
+    # g_critical returns nan for the identity (and also for the damping activations
+    # at sigma_b = 0), so it cannot by itself distinguish them.
     #
-    # WHY the nan. The identity is the Poincare EQUALITY case -- which is why
-    # |phi'| <= phi'(0) = 1 is load-bearing rather than decorative -- and it is
-    # also why the fixed point cannot be found numerically here: resid(q) =
+    # Reason for the nan: the identity is the Poincare equality case (the bound
+    # |phi'| <= phi'(0) = 1 is needed here), and the fixed point cannot be found numerically here: resid(q) =
     # (g-1)q vanishes identically at g = 1, so the ~3e-14 relative quadrature
     # error in E[Z^2] IS the whole signal and the branch-open probe misfires.
     # For g > 1 the nan is mathematically correct: q = g q has no finite
-    # nontrivial root. So the nan is expected; it is simply not evidence.
+    # nontrivial root. So the nan is expected but is not evidence.
     #
-    # Test the invariant with an instrument that can see it. For the identity
+    # Test the invariant directly. For the identity
     # E[phi'^2] = 1 exactly at every q, hence the induced gain is exactly g,
     # hence the boundary is exactly g = 1, i.e. C_ind == C_lin.
     phi, dphi = ACTIVATIONS["identity"]
@@ -448,8 +399,8 @@ def selftest():
     chk("identity: induced gain == g, so the boundary is g == 1 (C_ind == C_lin)",
         d_gain < 1e-12, f"(max |gain - g| = {d_gain:.3e})")
 
-    # The discriminating power the old check lacked: a damping activation must
-    # come out strictly below the identity, or the two are not being told apart.
+    # A damping activation must come out strictly below the identity, so that the
+    # two are distinguished.
     e_tanh = gauss(lambda z: ACTIVATIONS["tanh"][1](z) ** 2, 1.0)
     chk("identity vs tanh: tanh damps at q=1, identity does not",
         e_tanh < 1.0 - 1e-3,
@@ -470,11 +421,11 @@ def selftest():
     chk("tanh: branch opens for g=1.05", qz > 0 and gain > 1.0,
         f"(q*={qz:.4g}, gain={gain:.4f})")
 
-    # 6. KEY RESULT: at sigma_b = 0 mean field predicts NO displacement.
+    # 6. At sigma_b = 0 mean field predicts no displacement.
     #    The gain rises monotonically from 1 and never returns, so C_ind
     #    degenerates onto C_lin. This reproduces the classical zero-bias
     #    tanh edge of chaos at sigma_w = 1 (Poole et al. 2016) and it means
-    #    the measured displacement (41-93% raw, 26-72% fw-corrected) is NOT a
+    #    the measured displacement (41-93% raw, 26-72% fw-corrected) is not a
     #    mean-field effect.
     for act in ("tanh", "erf", "arctan", "softsign", "sublinear"):
         chk(f"{act}: C_ind == C_lin at sigma_b=0 (mean field sees no displacement)",
@@ -492,10 +443,8 @@ def selftest():
         f"({[round(x, 4) for x in gcs]})")
 
     # 9. quadrature CORRECTNESS, against an independent adaptive integrator.
-    #    The old version compared 201 vs 81 nodes of the same Gauss-Hermite rule,
-    #    which cannot detect a systematic error -- both converge to the same wrong
-    #    answer, and on softsign that answer was 14.9% off at q = 3. Test the
-    #    activation that actually breaks, not the easy one.
+    #    Comparing two node counts of one rule cannot detect a systematic error, so
+    #    the reference is a different method, and softsign (the hard case) is included.
     from scipy.integrate import quad as _quad
     worst_q = 0.0
     for _name in ("softsign", "tanh", "sublinear"):

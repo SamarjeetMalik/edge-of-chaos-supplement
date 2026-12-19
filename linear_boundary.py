@@ -6,22 +6,22 @@ Model (the repo's fixed_graph_distance model MINUS tanh):
     H^{l+1} = H^l W_self + A H^l W_neighbor,
     W_self ~ N(0, sigma_self^2 / F),  W_neighbor ~ N(0, sigma_neighbor^2 / F).
 
-ANALYTICAL RESULT (this file formalizes + verifies the group's "sqrt boundary"):
+Analytical result (the "sqrt boundary", formalized and verified here):
 the exact node-covariance C_{uv}=E<H_u,H_v>/F obeys
     C^{l+1} = sigma_self^2 C + sigma_neighbor^2 A C A          (exact at ANY width F).
 Since A = sum_i mu_i e_i e_i^T, the superoperator is diagonal with eigenvalues
 sigma_self^2 + sigma_neighbor^2 mu_i mu_j; the largest gives the critical boundary
     sigma_self^2 + mu_max(A)^2 sigma_neighbor^2 = 1
     <=>  sigma_self = sqrt(1 - mu_max^2 sigma_neighbor^2)     (a quarter-ellipse = the sqrt law).
-The NEIGHBOR scale enters as mu_max SQUARED (A on both sides of C). mu_max(A) is a
-SPECTRAL quantity -> this explains the rho=0.86 spectral-tracking result. Replacing A by
+The neighbor scale enters as mu_max squared (A on both sides of C). mu_max(A) is a
+spectral quantity, which explains the rho=0.86 spectral-tracking result. Replacing A by
 any linear aggregation operator M gives sigma_self^2 + rho(M)^2 sigma_neighbor^2 = 1.
 
 Two boundaries, both verified here:
-  * annealed / second-moment (covariance recursion): the clean ellipse, EXACT at all F;
+  * annealed / second-moment (covariance recursion): the ellipse, exact at all F;
   * quenched / typical-realization Lyapunov (a single random net, median over seeds):
     shifted OUTWARD at finite width, converging to the ellipse as F -> infinity
-    (a genuine finite-width correction -- ties to the finite-width fractal frontier).
+    (a finite-width correction, related to the finite-width fractal frontier).
 
 Usage:  python linear_boundary.py --out linear_boundary_out [--quick]
 """
@@ -46,8 +46,8 @@ def mu_max(A):
 
 def eigenmode_closed_form_check(A, L=50):
     """Seed C_0 = e_max e_max^T (top adjacency eigenvector). Then A C A = mu^2 C,
-    so the covariance recursion growth is EXACTLY log(ss^2 + mu^2 sn^2) with no
-    transient -- a clean check of the superoperator eigenvalue formula. Returns
+    so the covariance recursion growth is exactly log(ss^2 + mu^2 sn^2) with no
+    transient, which checks the superoperator eigenvalue formula. Returns
     the max abs error over a small (ss, sn) grid."""
     w, V = np.linalg.eigh(A)
     e = V[:, -1]
@@ -167,11 +167,12 @@ def load_repo_pairs():
 
 
 def analyze_repo_pairs(ridge_dir, outdir, L, F_repo=6, n_seeds=24):
-    """For the repo's exact 3 pairs, overlay the linear mu^2 boundary (mean-field
-    + quenched F=6) on the repo's actual TANH distance surface, over their full
-    [0,3]^2 axes. Key finding: the linear theory predicts a SHARP instability at
-    sigma_neighbor ~ 1/mu ~ 0.2, but tanh saturation replaces it with a smooth
-    crossover -- the repo's strict ridge test finds 0 stable ridge points."""
+    """For the repo's 3 pairs, overlay the linear mu^2 boundary (mean-field and
+    quenched F=6) on the repo's tanh distance surface over the full [0,3]^2 axes.
+
+    The linear theory predicts a sharp instability at sigma_neighbor ~ 1/mu ~ 0.2;
+    tanh saturation replaces it with a smooth crossover (the repo's strict ridge
+    test finds 0 stable ridge points)."""
     D_MAX = 2.0 * np.sqrt(8 * 6)
     pairs = load_repo_pairs()
     surf = None
@@ -324,8 +325,8 @@ def main():
     plt.close()
     print("\nwrote", p1)
 
-    # finite-width: quenched sigma_self intercept a(F) -> 1 (the clean signal), and
-    # coefficient c(F)/mu^2 -> 1
+    # finite width: the quenched sigma_self intercept a(F) -> 1 (the clearer signal),
+    # and the coefficient c(F)/mu^2 -> 1
     fig2, (axa, axc) = plt.subplots(1, 2, figsize=(12, 4.6))
     for r in rows:
         axa.plot(Fs, [np.sqrt(max(r["a_q"][F], 0)) for F in Fs], marker="o",

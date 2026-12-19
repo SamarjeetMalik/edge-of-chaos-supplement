@@ -1,36 +1,32 @@
 #!/usr/bin/env python3
-r"""W7 / E11 grid with the Epping arm merged in.
+"""Analyze the E11 initialization grid with the Epping arm merged in.
 
-The five original arms are NOT re-run; the 3840 existing results merge with the
+The five original arms are not re-run: the 3840 existing results merge with the
 672 new Epping cells on (dataset, arch, L, arm, seed).
 
-An earlier version of this docstring justified that by calling the existing
-results "deterministic" because run_cell seeds per cell (torch.manual_seed(seed);
-np.random.seed(seed)). THAT CLAIM IS FALSE and is retracted here: e11_out/
-e11_primary.json is an earlier run of the pre-registered primary cell, and 14 of
-the 40 (arm, seed) pairs it shares with the grid have different accuracies
-(kaiming seed 21: 0.335106 there against 0.664894 here). Per-cell seeding fixes
-the initial weights, not the arithmetic downstream of them. See RESULT_init.md.
+The runs are not deterministic. run_cell seeds per cell (torch.manual_seed(seed);
+np.random.seed(seed)), which fixes the initial weights but not the arithmetic
+downstream of them. e11_out/e11_primary.json is an earlier run of the
+pre-registered primary cell, and 14 of the 40 (arm, seed) pairs it shares with the
+grid have different accuracies (kaiming seed 21: 0.335106 there against 0.664894
+here). See RESULT_init.md.
 
-What actually licenses the merge, and is checkable:
+The merge rests on two checkable facts:
   - both shards ran the same _job worker path with torch.set_num_threads(1)
-    (e11_init.py:320), so neither is a different code path;
+    (e11_init.py:320);
   - the union is 4512 rows carrying 4512 distinct (dataset, arch, L, arm, seed)
-    keys -- ZERO collisions, so no cell is silently overwritten by the other
-    shard and no reported mean averages two different runs of one cell.
-The second point is the one that matters, and check_prereg_init.py re-asserts it.
+    keys, so no cell is overwritten by the other shard and no reported mean
+    averages two different runs of one cell. check_prereg_init.py re-asserts this.
 
-DENOMINATORS DIFFER AND ARE REPORTED SEPARATELY. Epping covers 7 of 8 datasets
-(84 of 96 cells): eq. (20) diagonalises an N^2 x N^2 operator, and DD has no
-graph with N <= 20. Any comparison involving epping is therefore computed on the
-COMMON cells only -- comparing an 84-cell mean against a 96-cell mean would be a
-different-population comparison dressed up as a difference.
+Epping covers 7 of 8 datasets (84 of 96 cells): eq. (20) diagonalises an
+N^2 x N^2 operator, and DD has no graph with N <= 20. Comparisons involving
+epping are computed on the common cells only.
 
-Method, unchanged from the original analysis:
+Method:
   * outcome = accuracy - majority-class floor
-  * an arm ESCAPES a cell iff the 95% bootstrap CI on (acc - floor) excludes 0
-  * arm-vs-arm is PAIRED across matched (dataset, arch, L) cells, bootstrapped
-    over cells, 10,000 resamples at a fixed RNG.
+  * an arm escapes a cell iff the 95% bootstrap CI on (acc - floor) excludes 0
+  * arm-vs-arm comparisons are paired across matched (dataset, arch, L) cells,
+    bootstrapped over cells, 10,000 resamples at a fixed RNG seed.
 
 Usage:  python experiments/analyze_e11_merged.py
 """
@@ -145,20 +141,18 @@ def main():
         print(f"  {a:<14} - {b:<14} {len(d):>4} cells  {m:>+8.4f}  "
               f"[{lo:+.4f}, {hi:+.4f}]  {verdict}")
 
-    # The panel above puts each arm on its OWN denominator, which makes the arms
-    # non-comparable to each other: epping's +0.0084 is over 84 cells while
-    # measured's +0.0114 is over 96. Restricting every arm to epping's 84 cells
-    # is what makes "which arm is best" a fair question -- and it is what
-    # reconciles measured-vs-kaiming being larger while measured-minus-epping is
-    # negative.
+    # The panel above uses each arm's own set of cells (epping: 84, measured: 96),
+    # so the arms are not comparable to each other. Restrict every arm to epping's
+    # cells. This also reconciles measured-vs-kaiming being larger with
+    # measured-minus-epping being negative.
     common = {(ds, ar, L) for (ds, ar, L, a) in cellmean if a == "epping"}
     print(f"\n=== same panel, ALL arms restricted to epping's {len(common)} cells ===")
     print(f"  {'arm':<16}{'cells':>7}{'mean diff':>12}{'95% CI':>26}")
     for a in ARMS[1:]:
-        # sorted(): `common` is a set, its order follows the interpreter's hash seed,
-        # and the bootstrap resamples cells by position, so without the sort the
-        # interval ends moved in the fourth decimal between invocations
-        # (fixed 2026-11-11; no verdict changed over 20 hash seeds).
+        # sorted(): the bootstrap resamples cells by position, and set order follows
+        # the interpreter's hash seed. Without the sort the interval ends moved in the
+        # fourth decimal between invocations (fixed 2026-11-11; no verdict changed
+        # over 20 hash seeds).
         d = [cellmean[(ds, ar, L, a)] - cellmean[(ds, ar, L, "kaiming")]
              for (ds, ar, L) in sorted(common)
              if (ds, ar, L, a) in cellmean and (ds, ar, L, "kaiming") in cellmean]
@@ -186,7 +180,7 @@ def main():
         esc_by_arm[a] = n_esc
         print(f"  {a:<16}{len(sub):>7}{n_esc:>10}{np.mean(means):>14.4f}")
 
-    # POST HOC (added 2026-11-11, after every result above was known; not registered).
+    # Post hoc (added 2026-11-11, after every result above was known; not registered).
     # A cell can separate the arms only if some arm escapes the floor and some arm does
     # not. The other cells add zeros to every paired contrast, so the all-cell contrasts
     # are diluted. Restricting to the informative cells selects cells on the outcome:

@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-r"""R1: is the measured displacement stable as (L, S) grow at fixed width?
+"""Check whether the measured displacement is stable as (L, S) grow at fixed width.
 
-The reviewer's objection is that the paper measures Chat_{L,S}, not C_q, so the
-41-93% displacement might be a finite-(L,S) artifact. This tests it directly.
+The paper measures Chat_{L,S}, not C_q, so the 41-93% displacement could be a
+finite-(L, S) effect. Input: r1_out/r1_convergence.json.
 
-Two things must be kept apart, and the raw table conflates them:
+Coverage determines what can be compared:
 
-  * At F >= 16 every (graph, seed group) resolves -- coverage 32/32 -- so a change
-    across L or S is a real change in the measurement.
-  * At F = 4, 6, 8 coverage is partial and FALLS as S grows. That is the gate
-    working: averaging removes speckle sign changes, so graphs whose "crossing"
-    was noise stop crossing at all. But it means the surviving subset changes with
-    S, and comparing means across S there is a selection effect, not a trend.
+  * At F >= 16 every (graph, seed group) resolves (coverage 32/32), so a change
+    across L or S is a change in the measurement.
+  * At F = 4, 6, 8 coverage is partial and falls as S grows: averaging removes
+    speckle sign changes, so graphs whose crossing was noise stop crossing. The
+    surviving subset changes with S, and comparing means across S there is a
+    selection effect.
 
-So flatness is tested ONLY on the fully-covered widths, and the censored widths
-are reported separately with their coverage.
+Flatness is therefore tested only on the fully covered widths; the censored
+widths are reported separately with their coverage.
 
 Usage:  python experiments/analyze_r1.py
 """
@@ -120,8 +120,8 @@ def main():
                              else f"{'none':>10} {c:>2}/{t:<3}")
                 print(line)
 
-    # S-spread by depth. The 12.6 pp above is dominated by L = 40; the question
-    # is whether averaging still moves the answer once the chain is deep enough.
+    # S-spread by depth: the pooled 12.6 pp above is dominated by L = 40, so check
+    # whether averaging still moves the result at larger depth.
     print("\n=== S-SPREAD BY DEPTH (full coverage) ===")
     by_L = {}
     for L in Ls:

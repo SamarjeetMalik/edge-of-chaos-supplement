@@ -1,26 +1,23 @@
 #!/usr/bin/env python3
 """
-Resolve the four open questions in FINDING_conic_not_measurable.md, on the cluster.
+Checks four open questions in FINDING_conic_not_measurable.md.
 
-Q0  FIDELITY   our reimplementation must reproduce
-               bias_gated_fractality.tangent_growth_grid bit-for-bit for
-               (tanh, all-ones init). Everything below is worthless if it does
-               not, so it is an assert, not a print.
-Q1  RAYS       is the order->chaos transition a crossover at ALL sigma_n, or
+Q0  Fidelity   this reimplementation must reproduce
+               bias_gated_fractality.tangent_growth_grid to within 1e-12 for
+               (tanh, all-ones init); asserted, since the rest depends on it.
+Q1  Rays       is the order-to-chaos transition a crossover at all sigma_n, or
                only on the sigma_n=0 slice already checked locally?
-Q2  WINDOW     the S=32 survivors hug the top edge at sigma_s=1.8. Widen the
-               window; real feature or window artifact?
-Q3  SATURATION phi_a(x) = a*tanh(x/a) interpolates tanh (a=1) -> linear
-               (a=inf). If the crossover is a saturation effect, the sign
-               change must reappear as a grows, and at a=inf it must land on
-               the conic (up to the finite-width shift). This both tests the
-               mechanism and calibrates the pipeline against a known answer.
-Q4  INIT       H0=all-ones is inherited from the group repo and lies on the
-               symmetric all-ones direction. Does a random init behave
-               differently?
+Q2  Window     the S=32 survivors lie near the top edge at sigma_s=1.8; widen
+               the window to distinguish a real feature from a window artifact.
+Q3  Saturation phi_a(x) = a*tanh(x/a) interpolates tanh (a=1) and linear
+               (a=inf). If the crossover is a saturation effect, the sign change
+               must reappear as a grows, and at a=inf it must lie on the conic
+               (up to the finite-width shift). This tests the mechanism and
+               calibrates the pipeline against a known answer.
+Q4  Init       H0=all-ones is inherited from the group repo and lies on the
+               symmetric all-ones direction; does a random init differ?
 
-Runs on CPU (223 cores); the fields are small and embarrassingly parallel over
-weight realizations, so we Pool over those.
+Runs on CPU (223 cores), with a process pool over weight realizations.
 
 Usage:  python verify.py --out results.json [--procs 64]
 """
@@ -32,11 +29,10 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-# the cluster is offline and has no matplotlib; linear_boundary imports it at module
-# scope purely for plotting helpers we never call here. Stub it so the real,
-# validated linear_boundary / bias_gated_fractality import unmodified. Q0's
-# fidelity check is only meaningful against the genuine reference, so vendoring
-# our own copy of it instead is not an option.
+# The cluster is offline and has no matplotlib. linear_boundary imports it at
+# module scope for plotting helpers that are not called here, so stub it and import
+# linear_boundary / bias_gated_fractality unmodified: the Q0 fidelity check needs
+# the original reference code, not a vendored copy.
 if ("matplotlib" not in sys.modules
         and importlib.util.find_spec("matplotlib") is None):
     _mpl = types.ModuleType("matplotlib")
@@ -52,7 +48,7 @@ from bias_gated_fractality import tangent_growth_grid as REFERENCE
 
 
 # =============================================================================
-# faithful reimplementation of the validated field, with activation + init hooks
+# reimplementation of the validated field, with activation and init hooks
 # =============================================================================
 def growth_field(A, ss_grid, sn_grid, L, F, seed, sat=1.0, init="ones", sb=0.0):
     """Top tangent Lyapunov exponent over the (sigma_self, sigma_neighbour)
@@ -93,9 +89,9 @@ def growth_field(A, ss_grid, sn_grid, L, F, seed, sat=1.0, init="ones", sb=0.0):
             H = Z
             Tp = np.ones_like(Z)
         elif sat == "sublinear":
-            # phi(x) = x (1+x^2)^{-1/4}: odd, phi'(0)=1, UNBOUNDED (~|x|^{1/2})
+            # phi(x) = x (1+x^2)^{-1/4}: odd, phi'(0)=1, unbounded (~|x|^{1/2})
             # but nonlinear, with phi' decaying polynomially rather than
-            # exponentially. Separates "bounded" from "nonlinear" as the cause
+            # exponentially. Separates boundedness from nonlinearity as the cause
             # of the lost sign change.
             u = 1.0 + Z ** 2
             H = Z * u ** -0.25

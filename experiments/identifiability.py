@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-W4 -- separate E[phi'(Z)^2] from CV[phi'(Z)].
+Separate E[phi'(Z)^2] from CV[phi'(Z)].
 
-Report section 7.1 reports both statistics ordering chi* perfectly over five activations
-and states that it cannot separate them.  This builds the two synthetic families that do.
+Both statistics order chi* perfectly over five activations (report section 7.1), so those
+activations cannot separate them.  This builds two synthetic families designed to do so.
 
     phi(x)  = sum_k a_k b_k tanh(x / b_k),   a_k >= 0, sum a_k = 1, b_k > 0
     phi'(x) = sum_k a_k sech^2(x / b_k)
@@ -15,8 +15,8 @@ are admissible members of the same class as the five already tested.
     Family II  matched CV        (+-2%),    E[phi'^2] spread >= 0.05
 
 Pre-registration: experiments/PREREG_identifiability.md, written first.  The search below
-reads NO chi* measurement -- it imports the mean-field solver from induced_boundary.py and
-nothing else.  Design targets are mean-field; the achieved decorrelation MUST be
+reads no chi* measurement -- it imports the mean-field solver from induced_boundary.py and
+nothing else.  Design targets are mean-field; the achieved decorrelation must be
 re-reported at F = 6 from the measured state law before anything is claimed (PREREG s.3).
 
 Usage:
@@ -90,7 +90,7 @@ def candidates():
     """Two-, three- and four-component mixtures over a wide scale grid.
 
     The scale range spans 0.05..80 -- from activations that saturate almost immediately
-    to ones that are effectively linear over the whole state range.  No chi* is read.
+    to ones that are effectively linear over the whole state range.  No chi* measurement is read.
     """
     out = []
     for b1, b2 in itertools.combinations(SCALES2, 2):
@@ -122,8 +122,8 @@ def candidates():
 def reach(outdir):
     """Feasibility probe: what E-spread is attainable at ANY matched-CV band?
 
-    This asks whether PREREG s.4's `E spread >= 0.05` is achievable in principle, or
-    whether it was set above the reachable range.  It reads no chi*.
+    Checks whether PREREG s.4's `E spread >= 0.05` is reachable on this class.
+    Writes identifiability_reach.json to outdir.  Reads no chi* measurement.
     """
     cands = candidates()
     Es = np.array([c["E"] for c in cands])
@@ -308,7 +308,7 @@ def selftest():
     print(f"  [{'PASS' if ok else 'FAIL'}] tanh mean-field stats: E={s['E']:.4f} "
           f"(exp 0.4692), CV={s['CV']:.4f} (exp 0.5085)")
 
-    # The confound we are trying to break must actually be present in the naturals.
+    # Check that the confound is present in the natural activations.
     from induced_boundary import ACTIVATIONS
     E, C = [], []
     for name, (p, dp) in ACTIVATIONS.items():

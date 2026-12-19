@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evaluate the pre-registered decision rule of experiments/bias_scaling.py (2026-09-14, review round 5).
+"""Evaluate the pre-registered decision rule of experiments/bias_scaling.py (2026-09-14).
 
 Rule (docstring of bias_scaling.py, fixed before its run): at sigma_b = 0.3 the fitted exponent is near -1
 with a 95% CI excluding -1/2; the mechanism is falsified if that CI contains -1/2 and excludes -1.

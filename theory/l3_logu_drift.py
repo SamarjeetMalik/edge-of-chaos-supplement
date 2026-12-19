@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""L3 repair route, the inequality it needs (2026-09-18, EXPLORATORY): D_F(q,rho) = F*E[log(1-rho'^2) - log(1-rho^2)]
-- F*q*rho^2 >= -C with C bounded in F. Observed min -1.0 (at rho = 0) over F in 64..4096, q in [0.3,3]/sqrt(F),
-rho in [0, 0.9999]. Stationarity of log(1-rho^2) then gives E_pi[q rho^2] <= C/F without the tail bound L3."""
+"""Exploratory (2026-09-18): numerical check of the inequality needed to repair the proof of Lemma L3.
+D_F(q,rho) = F*E[log(1-rho'^2) - log(1-rho^2)] - F*q*rho^2 >= -C with C bounded in F. Observed minimum -1.0 (at rho = 0)
+over F in 64..4096, q in [0.3,3]/sqrt(F), rho in [0, 0.9999]. Stationarity of log(1-rho^2) then gives
+E_pi[q rho^2] <= C/F without the tail bound L3.
+"""
 import numpy as np
 phi=np.tanh; dphi=lambda z: 1/np.cosh(z)**2
 rng=np.random.default_rng(1)

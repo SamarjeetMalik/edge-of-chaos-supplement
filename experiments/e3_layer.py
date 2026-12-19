@@ -113,7 +113,7 @@ def analyze():
     """Registered analysis (see PREREG_e3_layer_universality.md)."""
     import glob
     Gs = graphs(); st = {k: spectrum_stats(A) for k, A in Gs.items()}
-    files = sorted(glob.glob(os.path.join(OUT, "*.json")))   # sorted, and never analyse an empty folder (2026-11-11)
+    files = sorted(glob.glob(os.path.join(OUT, "*.json")))   # sorted for reproducibility; an empty folder is an error
     if not files:
         raise SystemExit(f"no per-seed outputs in {OUT}; they ship with the supplement, or run `e3_layer.py run` first")
     R = [json.load(open(p)) for p in files]

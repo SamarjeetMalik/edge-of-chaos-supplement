@@ -3,7 +3,7 @@
 
 Network: tanh MLP at sigma_b = 0 in the paper's parametrization (A = [[2]], sigma_n = 1/4, so g = sigma_s^2 + 1/4), float64 on CUDA.
 Inputs: MNIST PCA-64 (iclr_out/e1_mnist_pca64.npz, from experiments/e1_depth.py), each paired with x' = x + eps d, d a random
-unit vector orthogonal to x, eps set so that 1 - cos(x, x') = 1e-4 exactly. Both inputs pass through the SAME weights.
+unit vector orthogonal to x, eps set so that 1 - cos(x, x') = 1e-4 exactly. Both inputs pass through the same weights.
 
 Precision. Inside the band the pairs merge by factors like e^-16, below float64's resolution of h' - h. So the difference
 v = h' - h is carried directly: z-differences are linear, and tanh(z + d) - tanh(z) = tanh(d) (1 - tanh(z) tanh(z + d)) is exact
@@ -66,7 +66,7 @@ def field(F, L, gs, draw, device, linear=False):
         z = ss * (h @ Ws) + 0.5 * (h @ Wn); d = ss * (v @ Ws) + 0.5 * (v @ Wn)       # sigma_n A = 1/4 * 2
         if linear:                                                                  # homogeneous: a common rescale is exact
             s = z.flatten(1).norm(dim=1).view(-1, 1, 1); h, v = z / s, d / s
-        else:                                                                       # tanh is NOT homogeneous: never rescale
+        else:                                                                       # tanh is not homogeneous: never rescale
             tz = torch.tanh(z); h, v = tz, torch.tanh(d) * (1 - tz * torch.tanh(z + d))
     return (torch.log(one_minus_c(h, v)) - lc0).cpu().numpy()
 

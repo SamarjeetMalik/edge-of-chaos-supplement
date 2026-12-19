@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Post hoc sensitivity of the width exponent to the range of widths (written 2026-11-13, discussion period; NOT registered).
+"""Post hoc sensitivity of the width exponent to the range of widths (written 2026-11-13; post hoc, not registered).
 
-Question (an outside reader's): is the fitted exponent of the displacement against the width, about -1/2 in the paper, a property of
+Question: is the fitted exponent of the displacement against the width, about -1/2 in the paper, a property of
 the law or of the chosen range of widths?  This script only re-reads the stored analysis theory_out/eg_audit_analysis.json (the pooled
 estimator of E-g) and re-fits the log-log slope on every contiguous range of at least three widths, and on the full range.  It runs no
 network and no chain.
@@ -11,7 +11,7 @@ What is compared
       (L = 640 and L = 160 are reported as well).
   (b) The 24-graph mean of E-g (graphs of the width study; F = 16, 48, 128, 256): the stored means_pooled of the analysis file.
   (c) Two references, fitted over the same ranges: the leading-order law d(F) = 100 (exp(sqrt(3/F) / 2) - 1) (the displacement of the location
-      law, in percent of the linearized boundary on the sigma scale), and the EXACT chain's own stored C_q displacement (the field 'Cq' of
+      law, in percent of the linearized boundary on the sigma scale), and the exact chain's own stored C_q displacement (the field 'Cq' of
       theory_out/eg_chain_crosscheck.json at F = 16, 48, 128, 256, 512, 1024 with L = 160; the F = 2048 point is Cq_disp_pct of
       theory_out/reduced_chain_true_std2048.json).  The exact chain is what the network should follow; the leading-order law is the asymptote.
       Where the exact chain is steeper than the leading-order law, the steepness is pre-asymptotic.

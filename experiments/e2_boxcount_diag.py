@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""E2-box diagnostic (POST HOC, 2026-09-23; the registered verdict FALSIFIED stands). What does W2 contain at S = 512?
-Classifies every cell as clearly positive (> +2SE), clearly negative (< -2SE) or ambiguous, measures the ambiguous band's
-width along sigma_s at each sigma_n row, and estimates the budget S at which that band would shrink to one grid cell
-(the band's width scales with SE, i.e. as S^-1/2)."""
+"""E2 box-counting diagnostic (post hoc, 2026-09-23; the registered verdict FALSIFIED stands): contents of W2 at S = 512.
+Classifies every cell as clearly positive (> +2SE), clearly negative (< -2SE) or ambiguous, measures the width of the
+ambiguous band along sigma_s at each sigma_n row, and estimates the budget S at which that band would shrink to one grid
+cell (the band width scales with SE, i.e. as S^-1/2). Writes theory_out/e2_boxcount_diag.json.
+"""
 import os, sys, math, json, numpy as np
 from multiprocessing import Pool
 from functools import partial

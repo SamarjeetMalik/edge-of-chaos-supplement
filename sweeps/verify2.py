@@ -2,24 +2,20 @@
 """
 Are the crossing / no-crossing determinations statistically significant?
 
-Every binary "crossing / NONE" call so far was made on a single point estimate of
-max chi* with NO error bar -- while the resolvability analysis separately showed
-that 95-97% of the level set is unresolved at one standard error. The values that
-retired the mechanism claim (softsign -0.018 vs arctan +0.017) sit well inside
-that band. So the refutation may be an artifact of insufficient power, not a
-result.
+Earlier crossing calls used a single point estimate of max chi* with no error bar,
+while the resolvability analysis showed 95-97% of the level set unresolved at one
+standard error. The values behind the withdrawal of the mechanism claim (softsign
+-0.018 vs arctan +0.017) lie well inside that band, so that conclusion may reflect
+low power. This script puts bootstrap CIs on max chi* for the cells each claim rests on:
 
-This run puts bootstrap CIs on max chi* for the cells that decided each claim:
-
-  V1  ACTIVATIONS  tanh / sublinear / softsign / arctan / erf at F=6 on the
-                   graph-active ray. If their CIs overlap, the activation
-                   comparison is INCONCLUSIVE and the mechanism claim was
-                   retired on insufficient evidence.
-  V2  WIDTH        F=4 vs F=6. Does the phase-map threshold survive CIs?
-  V3  GRAPHS       three graphs from G1. Are the 17/17 crossings significant,
+  V1  Activations  tanh / sublinear / softsign / arctan / erf / linear at F=6 on
+                   the graph-active ray. Overlapping CIs make the activation
+                   comparison inconclusive.
+  V2  Width        F=4, 6, 8: does the phase-map threshold survive CIs?
+  V3  Graphs       three graphs from G1: are the 17/17 crossings significant,
                    or is max chi* indistinguishable from zero?
 
-A crossing is called SIGNIFICANT only if the CI for max chi* excludes zero.
+A crossing is called significant only if the CI for max chi* excludes zero.
 
 Usage:  python verify2.py --out verify2.json [--procs 72]
 """

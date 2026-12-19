@@ -1,22 +1,19 @@
 #!/usr/bin/env python3
-r"""R17: does the initialization null hold inside AND outside the theory's scope?
+"""Split the initialization comparison by whether the propagation operator is symmetric.
 
-Proposition 1 assumes a SYMMETRIC propagation operator. Of the three architectures
+Proposition 1 assumes a symmetric propagation operator. Of the three architectures
 in the 4512-run grid:
 
     gin   = I + A                        symmetric
     gcn   = D^-1/2 (A+I) D^-1/2          symmetric
-    sage  = I + D^-1 A                   NOT symmetric
+    sage  = I + D^-1 A                   not symmetric
 
-so a third of the grid sits outside the hypothesis of the theory whose
-prescription it tests. The paper has never said so. Splitting the null by
-architecture turns that from an undisclosed gap into a measurement: if the null
-holds on both sides, the result is robust to the scope mismatch; if `sage`
-differs, the symmetry hypothesis reaches into training too.
+so a third of the grid lies outside the hypothesis of the theory whose
+prescription it tests.
 
-Method is the paper's own, so the numbers are comparable: outcome = accuracy
-minus the dataset's majority-class rate, contrasts paired within matched
-(dataset, arch, depth) cells, 10,000-resample bootstrap over cells.
+Method as in the paper: outcome = accuracy minus the dataset's majority-class
+rate, contrasts paired within matched (dataset, arch, depth) cells,
+10,000-resample bootstrap over cells. Writes e11_merge/by_arch_symmetry.json.
 
 Usage:  python experiments/analyze_init_by_arch.py
 """

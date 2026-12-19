@@ -1,26 +1,29 @@
 #!/usr/bin/env python3
-"""Diagnostic (2026-09-16, exploratory): is the bipartite 'magnitude refutation' an estimator effect?
+"""Diagnostic (2026-09-16, exploratory): is the bipartite magnitude refutation in v3 an estimator effect?
 
-The pre-registered v3 comparison put the measured network value (C-hat at L = 2560, first sign change on
-a grid) against the chain's TRUE crossing C_q = 0.92% at F = 512. Those are different objects. For the
-standard branch C-hat sits BELOW C_q; for a bipartite graph chi is flat near the crossing (the -1/F
-alignment cost is absent), so the first-sign-change estimator should be biased the other way. This runs
-the chain through the paper's own estimator so that like is compared with like.
+The pre-registered v3 comparison set the measured network value (C-hat at L = 2560, first sign
+change on a grid) against the chain's true crossing C_q = 0.92% at F = 512. These are different
+quantities. For the standard branch C-hat sits below C_q; for a bipartite graph chi is flat near
+the crossing (the -1/F alignment cost is absent), so the first-sign-change estimator should be
+biased the other way. This script runs the chain through the paper's estimator.
 
-Two tangent blocks share the state: +d (correlation with the state as in the MLP) and -d (correlation
-contracted by beta = (sigma_s^2 - sigma_n^2 d^2)/g = (g - 1/2)/g on the graph-active ray). The estimator
-sees the total tangent norm |v|^2 = t_+ + t_-, exactly as the network's does, and is otherwise identical:
-H0 = ones, random unit tangent, second-half log-norm mean, S fields per group, interpolated first sign
-change on the same grid, same 32 seed groups.
+Two tangent blocks share the state: +d (correlation with the state as in the MLP) and -d
+(correlation contracted by beta = (sigma_s^2 - sigma_n^2 d^2)/g = (g - 1/2)/g on the
+graph-active ray). The estimator sees the total tangent norm |v|^2 = t_+ + t_-, as the network's
+does, and is otherwise identical: H0 = ones, random unit tangent, second-half log-norm mean, S
+fields per group, interpolated first sign change on the same grid, same seed groups (--groups,
+default 16).
 
-Result: under the matched (shared-draw) protocol the chain contains the measured values in BOTH classes,
-while the same underlying chain moves from 1.71% to 4.00% (non-bipartite) purely by changing how noise is
-correlated across grid points. The v3 quantitative rule therefore compared incommensurable objects
-(C-hat against C_q), and its verdict does not bear on the chain's magnitude.
+Result: under the matched (shared-draw) protocol the chain contains the measured values in both
+classes, while the same chain moves from 1.71% to 4.00% (non-bipartite) purely by changing how
+noise is correlated across grid points. The v3 quantitative rule therefore compared
+incommensurable quantities (C-hat against C_q), and its verdict does not bear on the chain's
+magnitude.
 
-THIS IS A DIAGNOSTIC, NOT A RE-TEST, and it was written after seeing the v3 result. The v3 verdicts stand
-as recorded; this says how to read them.
-Usage: python theory/bipartite_estimator.py [--F 512] [--L 2560] [--S 4] [--groups 32]
+This is a diagnostic written after seeing the v3 result, not a re-test. The v3 verdicts stand as
+recorded; this says how to read them.
+
+Usage: python theory/bipartite_estimator.py [--F 512] [--L 2560] [--S 4] [--groups 16]
 """
 import argparse, json, math, os, sys
 import numpy as np

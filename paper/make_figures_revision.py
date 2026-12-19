@@ -1,27 +1,23 @@
 #!/usr/bin/env python3
-"""Revision figures. All four are built from data already on disk -- no compute.
+"""Revision figures, built from data already on disk (no compute).
 
-This module is the sole producer of four of the paper's eleven placed figures, two
-of them in the main text.
+Produces four of the paper's eleven placed figures, two of them in the main text.
 
-  figD_width    R3. Displacement over the finite-width-corrected linear boundary,
-                against width, per activation, with CIs bootstrapped over graphs.
-                Answers the reviewer's finite-width objection directly.  [main text]
-  figE_forest   R4. The initialization null as a forest plot: paired improvement
-                over Kaiming per arm, on BOTH denominators, plus the fraction of
-                informative cells. Makes the negative result readable at a glance.
-  figF_multi    R10. The 2-D geometry on four graphs spanning mu_max.  [main text]
-  figG_alignment  R6. State-tangent alignment against certificate slack.
+  figD_width      Displacement over the finite-width-corrected linear boundary against
+                  width, per activation, with CIs bootstrapped over graphs.  [main text]
+  figE_forest     The initialization null as a forest plot: paired improvement over
+                  Kaiming per arm, on both denominators.
+  figF_multi      The 2-D geometry on four graphs spanning mu_max.  [main text]
+  figG_alignment  State-tangent alignment against certificate slack.
 
-figF_heatmap is the superseded single-graph version of figF_multi (R2, before R10
-widened it to four graphs). It is no longer called and no longer shipped, and its
-cache path is stale -- e2_out holds field2d_BA-n16.npz, not field2d_BA16.npz. Left
-in place as the record of what R10 replaced; do not add it to __main__ without
-fixing that path first, and note that shipping it would put a twelfth PDF in
-paper/figures/ and break the standing staged==placed gate.
+figF_heatmap is the superseded single-graph version of figF_multi. It is not called
+and its output is not shipped. Its cache path is stale (e2_out holds
+field2d_BA-n16.npz, not field2d_BA16.npz); fix that before re-enabling it. Adding its
+PDF to paper/figures/ would also break the check that staged figures equal placed
+figures.
 
-Type 42 (TrueType) throughout: matplotlib's Type 3 default emits /uniXXXX glyph
-names, which renders axis labels as glyph codes and makes text unextractable.
+Fonts are Type 42 (TrueType): matplotlib's Type 3 default emits /uniXXXX glyph names,
+which makes text unextractable.
 
 Usage:  python paper/make_figures_revision.py
 """
@@ -71,7 +67,7 @@ def boot(v, n_boot=10000, seed=0):
 
 # ---------------------------------------------------------------------------
 def figD_width():
-    """R3: displacement vs width. CIs bootstrap over GRAPHS, not seed groups."""
+    """Displacement vs width. CIs bootstrap over graphs, not seed groups."""
     src = os.path.join(_ROOT, "e1_out", "e1_width.json")
     d = json.load(open(src))
     rows, widths, acts = d["rows"], d["widths"], d["acts"]
@@ -106,9 +102,8 @@ def figD_width():
     ax.set_xlabel("width $F$")
     ax.set_ylabel("displacement over exact finite-width\nlinear threshold [%]")
 
-    # Coverage per width, printed as a row ABOVE the axes (review fix 2026-09-13:
-    # inside the axes the F=4 and F=6 counts collided and the legend sat on the
-    # bands). MIN across activations -- the caption says "as few as 10 of 24".
+    # Coverage per width, printed as a row above the axes to avoid collisions. Minimum
+    # across activations (the caption says "as few as 10 of 24").
     n_tot = len({r["graph"] for r in rows})
     trans = ax.get_xaxis_transform()
     for F in widths:
@@ -147,7 +142,7 @@ def _load_init():
 
 
 def figE_forest():
-    """R4: the initialization null, both denominators, plus informative cells."""
+    """The initialization null, both denominators; prints the informative-cell count."""
     rows = _load_init()
     by, floors = defaultdict(list), {}
     for r in rows:
@@ -171,12 +166,9 @@ def figE_forest():
              and (cells is None or (ds, ar, L) in cells)]
         return boot(d), len(d)
 
-    # Cells that can separate the arms at all: not every arm escapes the
-    # majority-class floor and not none does. This is a property of the CELL, not
-    # of an arm -- the old right panel plotted it once per arm, and the loop never
-    # used `arm`, so five identical bars implied a per-arm comparison that does not
-    # exist (review fix 2026-09-13). The panel is removed; the count is printed and
-    # quoted in the caption.
+    # Informative cells: those where some but not all arms escape the majority-class
+    # floor. This is a property of the cell, not of an arm, so it is printed and quoted
+    # in the caption rather than plotted per arm.
     esc = {}
     for k, v in by.items():
         e = np.array(v) - floors[k[0]]
@@ -222,15 +214,14 @@ def figE_forest():
 
 
 def figF_heatmap(res=200, L=160, F=6, S=16):
-    """R2: the 2-D chi* field over (sigma_s, sigma_n), with all three boundaries.
+    """The 2-D chi* field over (sigma_s, sigma_n), with all three boundaries.
+    Superseded by figF_multi.
 
-    Nothing 2-D on this axis pair is stored anywhere in the repo -- every field
-    routine returns the 2-D array and every caller reduces it to a ray before
-    writing -- so this recomputes it. ~3 min at res=200, F=6, N=8, S=16.
+    The 2-D field is read from a cache (about 3 min to compute at res=200, F=6, N=8,
+    S=16).
 
-    The right panel is not decoration. Appendix D reports that requiring
-    |chi*| > SE removes 95-97% of the level set; showing only the raw field would
-    invite exactly the speckle objection the paper otherwise pre-empts.
+    The right panel shows the transition band: Appendix D reports that requiring
+    |chi*| > SE removes 95-97% of the level set.
     """
     sys.path.insert(0, os.path.join(_ROOT, "sweeps"))
     sys.path.insert(0, _ROOT)
@@ -271,13 +262,11 @@ def figF_heatmap(res=200, L=160, F=6, S=16):
                 textcoords="offset points", fontsize=6, rotation=90,
                 va="top", color="#333333")
 
-    # RIGHT PANEL. The honest object is a BAND, not a point. Along this ray the
-    # field is significantly negative up to 1.278 and significantly positive from
-    # 1.413, and oscillates within its own error bar in between -- five sign
-    # changes on a 200-point grid, one on the 240-point grid used elsewhere. So
-    # "the first crossing" is grid-dependent by ~15% while the TRANSITION is not.
-    # Plotting a single crossing here would claim a precision the data lacks;
-    # plotting the band shows the displacement is large and robust regardless.
+    # Right panel: a band, not a point. Along this ray the field is significantly
+    # negative up to 1.278 and significantly positive from 1.413, and oscillates within
+    # its error bar in between (five sign changes on a 200-point grid, one on the
+    # 240-point grid used elsewhere). The first crossing is therefore grid-dependent by
+    # ~15% while the transition band is not.
     col, sec = g[:, j], se[:, j]
     clin = float(np.sqrt(1.0 - 0.25))
     neg = np.where(col < -sec)[0]
@@ -312,17 +301,14 @@ def figF_heatmap(res=200, L=160, F=6, S=16):
 
 
 def figF_multi(graphs=("MUTAG-1", "repo-middle", "BA-n16", "IMDB-BINARY-1")):
-    """R10: is the 2-D geometry general, or was it BA-n16?
+    """The 2-D geometry on four graphs spanning mu_max, with identical axes and
+    overlays. Fields from experiments/make_field2d.py at the paper's ray settings.
 
-    Four graphs spanning mu_max, identical axes and identical overlays. Fields from
-    experiments/make_field2d.py at the paper's own ray settings.
-
-    Each panel reports the TRANSITION BAND, not a first crossing. Measured on all
-    four, the first sign change is grid-dependent -- IMDB-BINARY-1 reads +108.9%
-    on this 200-point grid against G1's +91.6% on 240 points -- because the field
-    oscillates inside its own error bar near the boundary. The band (last
-    significantly-negative to first significantly-positive sigma_s) is stable and
-    is what the data supports.
+    Each panel reports the transition band (last significantly negative to first
+    significantly positive sigma_s), not a first crossing. The first sign change is
+    grid-dependent (IMDB-BINARY-1 reads +108.9% on this 200-point grid against G1's
+    +91.6% on 240 points) because the field oscillates inside its error bar near the
+    boundary.
     """
     # analytic_conic inlined (it is one line) so this does not depend on
     # sweeps being on sys.path.
@@ -352,8 +338,7 @@ def figF_multi(graphs=("MUTAG-1", "repo-middle", "BA-n16", "IMDB-BINARY-1")):
         ax.axhspan(lo_b, hi_b, color="#1b7837", alpha=0.14, lw=0)
         # the graph-active ray, so the band has an anchor
         ax.axvline(0.5 / mu, color="#444444", lw=0.7, ls=":")
-        # Percentages over the finite-width boundary 0.9729, the paper's baseline
-        # (review fix 2026-09-13: these were over the raw 0.8660).
+        # Percentages are over the finite-width boundary 0.9729, the paper's baseline.
         ax.set_title(f"{show.get(name, name)}  $\\mu_{{\\max}}={mu:.2f}$   "
                      f"$+{100*(lo_b/fw6-1):.0f}$ to $+{100*(hi_b/fw6-1):.0f}\\%$",
                      fontsize=7)
@@ -381,11 +366,10 @@ def figF_multi(graphs=("MUTAG-1", "repo-middle", "BA-n16", "IMDB-BINARY-1")):
 
 
 def figG_alignment():
-    """R6: does the state-tangent alignment predict the certificate slack?
+    """State-tangent alignment against certificate slack.
 
-    It does -- which is not what I expected. The alignment spans only ~11% across
-    the 17-graph zoo, so I predicted a null; on the certificate's own 40-graph
-    corpus it spans 35% and the relationship resolves strongly.
+    The alignment spans ~11% across the 17-graph zoo and 35% on the certificate's
+    40-graph corpus, where the relationship with slack resolves strongly.
     """
     al = json.load(open(os.path.join(_ROOT, "theory_out",
                                      "state_tangent_alignment_e8.json")))

@@ -15,7 +15,7 @@ Two sweeps the cached JSONs do not contain:
            should thin it; if the boundary sits inside its own noise floor,
            gating empties it. Width is the knob that should rescue it.
 
-Both reuse the validated pipeline unchanged: tangent_growth_grid from
+Both reuse the existing pipeline unchanged: tangent_growth_grid from
 bias_gated_fractality (shared weights per layer, rescaled per cell) and
 box_count_dimension / sign_boundary from fractal_frontier, whose counter is
 calibrated by `fractal_frontier.py --selftest` against circle/Koch/noise.
@@ -85,10 +85,8 @@ def gated_boundary(g_mean, g_se, z):
 def field_moments(A, ss_grid, sn_grid, L, F, seeds):
     """Mean growth field and its per-cell standard error over `seeds`.
 
-    Accumulates running sums rather than materializing every field: peak memory
-    is O(1) in the number of realizations, not O(S). At res=96 the per-layer
-    working set is already a few MiB per field, and holding 32 of them was
-    enough to exhaust this machine."""
+    Accumulates running sums rather than storing every field, so peak memory is O(1)
+    in the number of realizations, not O(S)."""
     n, s1, s2 = 0, None, None
     for sd in seeds:
         g = tangent_growth_grid(A, ss_grid, sn_grid, 0.0, L, F, seed=sd)

@@ -24,7 +24,7 @@ OUT = os.path.join(ROOT, "iclr_out", "bipartite_rate_v3.jsonl")
 def slope_ci(rows, rng, n=10000):
     """Bootstrap the log-log slope over seed groups.
 
-    DEVIATION from PREREG_bipartite_rate_v3.md, forced and recorded: the pre-registration said the
+    Deviation from PREREG_bipartite_rate_v3.md: the pre-registration said the
     groups would be resampled *jointly* across widths, which presumes every width resolves the same 32
     groups. A narrow grid does not always bracket every group's crossing (28-32 of 32 resolved here), so
     joint resampling is undefined and each width is resampled independently instead. That widens the

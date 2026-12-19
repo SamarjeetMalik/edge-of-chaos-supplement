@@ -1,44 +1,38 @@
 #!/usr/bin/env python3
-"""
-E11 / W7 -- does initializing at the corrected boundary let a deep GNN escape collapse?
+"""E11: does initializing at the corrected boundary let a deep GNN escape collapse?
 
-Pre-registration: experiments/PREREG_init.md, written first. Read s.0 before touching
-this -- it records two defects in the original plan that this runner is built around:
+Pre-registration: experiments/PREREG_init.md (see s.0). Two features of the design:
 
-  1. The plan's `C_ind`-init arm is DEGENERATE. C_ind was refuted at sigma_b = 0
-     (g_crit = nan, C_ind == C_lin), so that arm is literally the C_lin arm. It is
-     replaced by arm 3, the MEASURED-boundary init.
-  2. The planned outcome has ZERO VARIANCE across the planned depth grid. At GIN/MUTAG/
-     L=8 all 8 seeds return exactly the majority-class rate, sd = 0.0000. So the outcome
-     here is ESCAPE FROM THE FLOOR (accuracy minus majority-class rate), not a continuous
-     accuracy comparison, and >= 150 epochs is mandatory -- at 40 epochs even L = 2 sits
-     at the floor and depth is confounded with optimisation.
+  1. A C_ind-init arm would be identical to the C_lin arm, because C_ind == C_lin at
+     sigma_b = 0 (g_crit = nan). It is replaced by the measured-boundary init (arm 3).
+  2. The outcome is escape from the floor (accuracy minus majority-class rate), not a
+     continuous accuracy comparison: at GIN/MUTAG/L=8 all 8 seeds return exactly the
+     majority-class rate (sd = 0.0000). At least 150 epochs is mandatory; at 40 epochs
+     even L = 2 sits at the floor and depth is confounded with optimisation.
 
-THE NULL IS SOMEONE ELSE'S THEOREM. DeZoort & Hanin (arXiv:2306.11668) prove that in
-finite-width vanilla GNNs with a FIXED aggregation operator, oversmoothing is unavoidable
-at large depth REGARDLESS OF INITIALIZATION. If no arm escapes, we replicated a theorem
-rather than found a null, and the paper must say so. That is why arm 6 (residual
-aggregation) is mandatory: it is the condition under which their theorem permits escape.
+Prior result bearing on a null: DeZoort & Hanin (arXiv:2306.11668) prove that in
+finite-width vanilla GNNs with a fixed aggregation operator, oversmoothing is
+unavoidable at large depth regardless of initialization. If no arm escapes, that
+replicates their theorem and must be reported as such. Residual aggregation (arm 6) is
+the condition under which their theorem permits escape.
 
-ARM STATUS.
-  * DeZoort & Hanin (arm 5) is IMPLEMENTED from their eq. (9), read from the paper:
-    weight variance = 2 / (fan-in * lambda_1(P)^2). Their C_W = 2 corresponds to it once
-    P is normalized to lambda_1(P) = 1. SCOPE: ReLU-only derivation, so it is applied
-    here outside its scope and must be reported that way.
-  * Epping et al. (arm 4) is NOW IMPLEMENTED, in theory/epping_gp.py. It was held out
-    while the only options were a constant to copy (there is none -- their threshold is
-    graph-dependent) or a hand-rolled approximation (a fabricated baseline). Their GP
-    recursion is now implemented against their numbered equations and validated: the
-    complete-graph reduction and the eq. (20) eigenvalue route agree to 3e-13, and both
-    reproduce the coefficients in the authors' released code.
-    NOTE FOR ANYONE READING THEIR PAPER ALONGSIDE THIS: the printed complete-graph
-    coefficients (35)-(38) are WRONG -- they violate the identity their own eq. (19)
-    forces, g_a + g_c = h_a + h_c = sigma_w^2, and give critical values up to 46x off.
-    Their released code is correct and is what we follow; the manuscript has typos.
-    Two choices are OURS and are reported as such: the smoothing parameter g = 0.3 (they
-    sweep it and prescribe none), and the row-stochastic-operator scope mismatch against
-    the (A + I) this network trains with -- the same kind of out-of-scope application as
-    arm 5, and it must be reported the same way.
+Baseline arms:
+  * DeZoort & Hanin (arm 5), their eq. (9): weight variance = 2 / (fan-in *
+    lambda_1(P)^2). Their C_W = 2 corresponds to it once P is normalized to
+    lambda_1(P) = 1. Scope: their derivation is ReLU-only, so it is applied here
+    outside its scope and must be reported that way.
+  * Epping et al. (arm 4), in theory/epping_gp.py, implemented against their numbered
+    equations (their threshold is graph-dependent). The complete-graph reduction and
+    the eq. (20) eigenvalue route agree to 3e-13, and both reproduce the coefficients
+    in the authors' released code.
+    Error in the paper: the printed complete-graph coefficients (35)-(38) are wrong.
+    They violate the identity their own eq. (19) forces,
+    g_a + g_c = h_a + h_c = sigma_w^2, and give critical values up to 46x off. The
+    released code is correct and is what is followed here.
+    Two choices are not theirs and are reported as such: the smoothing parameter
+    g = 0.3 (they sweep it and prescribe none), and the mismatch between their
+    row-stochastic operator and the (A + I) this network trains with, an
+    out-of-scope application of the same kind as arm 5.
 
 Usage:
     python experiments/e11_init.py --selftest
@@ -82,11 +76,11 @@ def rho_bar(data, cap=300):
 
     This is the operator GIN applies, and only GIN. GCN applies
     D^-1/2 (A+I) D^-1/2 and SAGE applies I + D^-1 A, so for those two arms the
-    scale is Prop. 1's prescription evaluated on a stand-in operator -- the same
-    kind of out-of-derivation transfer as the DeZoort-Hanin and Epping arms, and
-    reported as such. SAGE is additionally non-symmetric, i.e. outside Prop. 1's
-    hypothesis altogether; eigvalsh below is the symmetric solver and is correct
-    for A+I regardless, since A+I is what it is handed.
+    scale is Prop. 1's prescription evaluated on a stand-in operator, an
+    out-of-derivation transfer like the DeZoort-Hanin and Epping arms, and
+    reported as such. SAGE is also non-symmetric, i.e. outside Prop. 1's
+    hypothesis; eigvalsh is the symmetric solver and is correct for A+I, which is
+    what it is handed.
 
     experiments/analyze_init_by_arch.py splits the pre-registered null along that
     scope boundary: it holds on both sides (symmetric -0.0039 [-0.0099, +0.0025],
@@ -108,25 +102,24 @@ _EPPING_CACHE = {}
 def epping_sw2(data, g=EPPING_G, key=None):
     """Epping et al.'s critical weight variance, averaged over a sample of the dataset.
 
-    Implemented in theory/epping_gp.py against their numbered equations and validated
-    there (their complete-graph reduction and the eq. (20) eigenvalue route agree to
-    3e-13, and both reproduce the authors' released coefficients). This is their
-    criterion, not an approximation of it.
+    Implemented in theory/epping_gp.py against their numbered equations (their
+    complete-graph reduction and the eq. (20) eigenvalue route agree to 3e-13, and
+    both reproduce the authors' released coefficients).
 
-    TWO CHOICES THAT ARE OURS, NOT THEIRS, AND MUST BE REPORTED AS SUCH:
+    Two choices made here, not by the authors, to be reported as such:
 
-      * g. Their operator (6) A = I - (g/d_max)(D - Adj) carries a free smoothing
-        parameter. They sweep it; they do not prescribe one for an arbitrary graph
-        (Cora uses 0.9, the CSBM figure 0.3). We fix g = 0.3 and state it. The
-        criterion is strongly g-dependent -- on the complete graph at N = 20 it runs
-        from 1.99 at g = 0.05 to 636 at g = 0.7 -- so this choice matters.
+      * g. Their operator (6) A = I - (g/d_max)(D - Adj) has a free smoothing
+        parameter. They sweep it and do not prescribe one for an arbitrary graph
+        (Cora uses 0.9, the CSBM figure 0.3). We fix g = 0.3. The criterion depends
+        strongly on g: on the complete graph at N = 20 it runs from 1.99 at
+        g = 0.05 to 636 at g = 0.7.
 
       * Sample and size cap. Eq (20) diagonalises an N^2 x N^2 operator, so it is
         O(N^6); we average over the first EPPING_SAMPLE graphs with N <= EPPING_MAX_N.
-        The paper hits the same wall and falls back to thresholding mu for Cora.
+        The paper hits the same limit and falls back to thresholding mu for Cora.
 
     Returns nan if no graph in the sample is small enough, which the caller must
-    treat as "arm not runnable here" rather than silently substituting a number.
+    treat as "arm not runnable here".
     """
     if key is not None and key in _EPPING_CACHE:
         return _EPPING_CACHE[key]
@@ -150,13 +143,12 @@ def epping_sw2(data, g=EPPING_G, key=None):
 def arm_scale(arm, rb, d, esw2=None):
     """Weight std for each arm. Returns None for 'use the module default' (Kaiming).
 
-    MODELLING ASSUMPTION, stated because it is not an identity: the boundary is measured
-    in the two-weight (sigma_s, sigma_n) parametrisation on the graph-active ray, while
-    the trained network here has a single weight scale against the operator (A + I).
-    The bridge used -- following experiments/edge_of_chaos_init.py -- is
-    sigma_w^2 = regime / rho_bar(A+I)^2. Arm 3 carries the measured displacement through
-    as a factor on sigma_w^2. If a reviewer challenges the bridge, that is fair; report
-    it as an assumption, not as a derivation.
+    Modelling assumption, not an identity: the boundary is measured in the
+    two-weight (sigma_s, sigma_n) parametrisation on the graph-active ray, while the
+    trained network has a single weight scale against the operator (A + I). The
+    bridge, following experiments/edge_of_chaos_init.py, is
+    sigma_w^2 = regime / rho_bar(A+I)^2. Arm 3 carries the measured displacement
+    through as a factor on sigma_w^2.
     """
     if arm == "kaiming":
         return None
@@ -169,28 +161,27 @@ def arm_scale(arm, rb, d, esw2=None):
         # lambda_1(P) the largest eigenvalue of the aggregation operator. Their C_W = 2
         # corresponds to this once P is normalized so lambda_1(P) = 1; they note that
         # dropping the lambda_1(P)^2 term makes activations and gradients grow or decay
-        # like lambda_1(P)^depth. Read from the paper, not guessed.
+        # like lambda_1(P)^depth.
         #
-        # SCOPE CAVEAT, must be reported: their derivation is ReLU-only. For ReLU
+        # Scope caveat, to be reported: their derivation is ReLU-only. For ReLU
         # E[phi'^2] = 1/2 and the factor 2 compensates exactly; for an odd phi with
         # phi'(0) = 1 it does not, so this arm is a ReLU prescription applied outside
         # its derivation, and lands at exactly 2x the C_lin scale here.
         return float(np.sqrt(2.0 / (d * rb ** 2)))
     if arm == "epping":
         # Their eq. (20) threshold, computed per dataset by epping_sw2() from the GP
-        # recursion in theory/epping_gp.py. There is no constant to copy -- the value
-        # depends on the graph -- so the caller must supply it.
+        # recursion in theory/epping_gp.py. The value depends on the graph, so the
+        # caller must supply it.
         #
-        # SCOPE CAVEAT, must be reported alongside the DeZoort-Hanin one: their
-        # derivation assumes a ROW-STOCHASTIC shift operator (their eq. 6), which is
-        # what makes the constant-covariance state an exact fixed point and hence
-        # what makes eq. (20) well posed. The network trained here applies (A + I),
-        # which is not row-stochastic and has spectral radius rb, not 1. We therefore
-        # carry their sigma_w^2 across by the same rho_bar bridge every other arm
-        # uses -- their operator is normalised to radius 1, ours is not. They
-        # explicitly flag that for non-row-stochastic operators "the equilibrium may
-        # look different in detail", so this is their prescription applied outside
-        # its derivation, exactly as arm 5 is.
+        # Scope caveat, to be reported alongside the DeZoort-Hanin one: their
+        # derivation assumes a row-stochastic shift operator (their eq. 6), which
+        # makes the constant-covariance state an exact fixed point and hence makes
+        # eq. (20) well posed. The network trained here applies (A + I), which is not
+        # row-stochastic and has spectral radius rb, not 1. We carry their sigma_w^2
+        # across by the same rho_bar bridge every other arm uses (their operator is
+        # normalised to radius 1, ours is not). They flag that for non-row-stochastic
+        # operators "the equilibrium may look different in detail", so this is their
+        # prescription applied outside its derivation, as arm 5 is.
         if esw2 is None or not np.isfinite(esw2):
             raise ValueError(
                 "epping arm needs its per-dataset sigma_w^2 from epping_sw2(data); "
@@ -208,12 +199,8 @@ class ResidualMPNN(tv.MPNN):
     """MPNN with DeZoort & Hanin's residual aggregation (1-t)I + tP, eq. (13),
     P = symmetric degree-normalized adjacency WITH self-loops.
 
-    Subclassed rather than patched into trained_vignette.MPNN, which is canonical.
-
-    BUG THIS FIXES: the first version of this runner defined residual_operator() but
-    never used it -- `run_cell` built a plain MPNN, so the "residual" arm was the
-    "measured" arm under another name and the two produced byte-identical per-seed
-    accuracies. That would have been reported as 2/4 arms escaping when only 1 did.
+    Subclassed so that trained_vignette.MPNN stays unchanged. run_cell must use this
+    class for the "residual" arm; otherwise that arm duplicates "measured".
     """
     res_t = 0.5
 
@@ -244,7 +231,7 @@ def majority_rate(data):
 
 def effective_rank(H, eps=1e-12):
     """exp(entropy of the normalized singular-value spectrum). PREREG s.5: this is the
-    PRIMARY oversmoothing diagnostic, not Dirichlet energy -- Zhang et al. (ICLR 2026)
+    primary oversmoothing diagnostic, not Dirichlet energy. Zhang et al. (ICLR 2026)
     show energy metrics fail to track oversmoothing in realistic settings."""
     H = np.asarray(H, dtype=np.float64)       # float64: PREREG V3
     s = np.linalg.svd(H, compute_uv=False)
@@ -256,8 +243,8 @@ def effective_rank(H, eps=1e-12):
 
 
 def dirichlet_energy(H, A):
-    """Reported ALONGSIDE effective rank, for comparability with the prior literature
-    only. If the two diagnostics disagree, report the disagreement -- do not pick."""
+    """Reported alongside effective rank, for comparability with the prior literature
+    only. If the two diagnostics disagree, report the disagreement."""
     H = np.asarray(H, dtype=np.float64)
     A = np.asarray(A, dtype=np.float64)
     d = A.sum(1)
@@ -266,12 +253,12 @@ def dirichlet_energy(H, A):
 
 
 def residual_operator(A, t=0.5):
-    """(1 - t) I + t P -- DeZoort & Hanin eq. (13), the condition under which their
-    theorem PERMITS escape from otherwise-unavoidable oversmoothing.
+    """(1 - t) I + t P, DeZoort & Hanin eq. (13), the condition under which their
+    theorem permits escape from otherwise-unavoidable oversmoothing.
 
-    P is the SYMMETRIC degree-normalized adjacency WITH SELF-LOOPS, per their Figure 3
-    caption: P = D^-1/2 (A + I) D^-1/2 with D = diag(rowsum(A + I)). An earlier version
-    of this used the random-walk normalization D^-1 A, which is a different operator.
+    P is the symmetric degree-normalized adjacency with self-loops, per their Figure 3
+    caption: P = D^-1/2 (A + I) D^-1/2 with D = diag(rowsum(A + I)) (not the
+    random-walk normalization D^-1 A).
     """
     n = A.shape[0]
     Ai = A + np.eye(n)
@@ -312,18 +299,14 @@ TU = ["MUTAG", "PTC_MR", "ENZYMES", "PROTEINS", "NCI1", "IMDB-BINARY", "IMDB-MUL
 
 def _job(spec):
     """One (dataset, arch, L, arm, seed) run. Returns a record, or None if the arm
-    refuses to run (e.g. the deliberately-unimplemented Epping arm)."""
+    raises NotImplementedError."""
     ds, arch, L, arm, seed, d, epochs, floor, rb, esw2 = spec
-    # ONE THREAD PER WORKER. PyTorch defaults to ~one intra-op thread per core, so N
-    # worker processes each spawn ~N_cores threads. Launched with 72 workers on a
-    # 223-core shared box this produced a load average of 5939 and completed ZERO cells
-    # in seven minutes -- pure thread thrash, and it degraded the machine for 26 other
-    # users. Parallelism here belongs to the process pool, not to BLAS.
+    # One thread per worker: PyTorch defaults to about one intra-op thread per core,
+    # which oversubscribes the machine when many worker processes run. Parallelism
+    # belongs to the process pool, not to BLAS.
     torch.set_num_threads(1)
-    # Load in the WORKER, memoised per process. Relying on the parent's _CACHE only
-    # works under fork; under Windows spawn the workers start empty and every cell
-    # failed with "'NoneType' object is not iterable". the cluster is Linux, but a runner that
-    # silently depends on the start method is a trap.
+    # Load in the worker, memoised per process. The parent's _CACHE is inherited only
+    # under fork; under spawn the workers start empty.
     data = _CACHE.get(ds)
     if data is None:
         data = tv.load_tu(os.path.join(_ROOT, "_tudata", ds))
@@ -334,10 +317,8 @@ def _job(spec):
         r = run_cell(data, arm, arch, L, d, epochs, seed, rb, esw2)
     except NotImplementedError:
         return None
-    # NOTE: no blanket `except Exception`. PREREG V2 reserves "infeasible" for an arm
-    # whose initialization produces NaN/Inf activations -- a scientific outcome. An
-    # earlier version caught every exception and labelled it infeasible, which turned a
-    # plumbing bug into six fake V2 results. Plumbing errors must crash loudly.
+    # No blanket `except Exception`: PREREG V2 reserves "infeasible" for an arm whose
+    # initialization produces NaN/Inf activations. Other errors must surface.
     return dict(dataset=ds, arch=arch, L=L, arm=arm, seed=seed,
                 acc=r["acc"], infeasible=r["infeasible"], floor=floor)
 
@@ -346,9 +327,8 @@ _CACHE = {}
 
 
 def full(outdir, arms, epochs, depths, archs, datasets, procs):
-    """The pre-registered grid. Checkpoints to JSONL after every cell so a dropped
-    remote session costs one cell, not the run -- the cluster bastion drops ~half of
-    handshakes, so this is not hypothetical."""
+    """The pre-registered grid. Checkpoints to JSONL after every cell, so an
+    interrupted session loses at most one cell."""
     os.makedirs(outdir, exist_ok=True)
     ckpt = os.path.join(outdir, "e11_grid.jsonl")
     done = set()
@@ -369,12 +349,10 @@ def full(outdir, arms, epochs, depths, archs, datasets, procs):
             continue
         data = tv.load_tu(path)
         _CACHE[ds] = data
-        # Epping's threshold is graph-dependent and O(N^6), so it is resolved ONCE
-        # here in the parent -- not per worker -- and only when the arm is asked for.
-        # Datasets whose graphs are all larger than EPPING_MAX_N yield nan, which
-        # means "this arm cannot be computed here", and their epping cells are
-        # dropped explicitly below rather than crashing a worker or, worse, being
-        # silently replaced by some fallback number.
+        # Epping's threshold is graph-dependent and O(N^6), so it is resolved once
+        # here in the parent, and only when the arm is requested. Datasets whose graphs
+        # are all larger than EPPING_MAX_N yield nan ("this arm cannot be computed
+        # here"), and their epping cells are dropped explicitly below.
         esw2 = epping_sw2(data, key=ds) if "epping" in arms else float("nan")
         meta[ds] = dict(floor=majority_rate(data), rho_bar=rho_bar(data), n=len(data),
                         epping_sw2=esw2)
@@ -529,8 +507,8 @@ def selftest():
           f"({scales['measured']:.5f} > {scales['c_lin']:.5f}), ratio "
           f"{scales['measured']/scales['c_lin']:.3f} (expect {MEASURED_DISPLACEMENT})")
 
-    # Epping arm: it must refuse WITHOUT its per-dataset threshold (there is no
-    # constant to fall back on), and produce a positive scale WITH one.
+    # Epping arm: it must refuse without its per-dataset threshold (there is no
+    # constant to fall back on), and produce a positive scale with one.
     try:
         arm_scale("epping", rb, 32, None)
         ok = False

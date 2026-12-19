@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """
-W1 -- locating the obstruction to the quenched bound exactly.
+State-tangent alignment: the obstruction to the quenched bound.
 
-TARGET (reframed 2026-08-15; see paper/theory/quenched_cv_bound.tex):
+Target (see paper/theory/quenched_cv_bound.tex):
 
     chi*_phi  <=  chi*_lin  +  (1/2) log E[phi'(Z)^2]
 
-Remark 3 blames COORDINATE HETEROGENEITY of phi'. That is not the obstruction. The
-structural fact is this:
+Remark 3 attributes the difficulty to coordinate heterogeneity of phi'. The relevant
+fact is instead:
 
-    Conditional on the state H^l and the tangent v^l, the pair (Z^l, u^l) is JOINTLY
-    GAUSSIAN, because both are linear in the same Gaussian weight draw:
+    Conditional on the state H^l and the tangent v^l, the pair (Z^l, u^l) is jointly
+    Gaussian, because both are linear in the same Gaussian weight draw:
 
         Z^l = sigma_s H^l W_s + sigma_n (A H^l) W_n        (pre-activation)
         u^l = sigma_s v^l W_s + sigma_n (A v^l) W_n        (linear tangent increment)
@@ -23,17 +23,14 @@ So the per-step annealed identity
 
         E[ phi'(Z_i)^2 u_i^2 ]  =  E[ phi'(Z_i)^2 ] E[ u_i^2 ]
 
-holds EXACTLY when that covariance vanishes -- i.e. when the tangent is orthogonal to the
-state in the relevant inner product -- and the correction is governed entirely by the
-STATE-TANGENT ALIGNMENT, not by the spread of phi'.
+holds exactly when that covariance vanishes, and the correction is governed by the
+state-tangent alignment, not by the spread of phi'. The alignment is one scalar per
+layer and is measurable along the trajectory. In Proposition 3, D_l is a scalar, so
+the alignment cannot couple to it.
 
-That is a sharper and more useful statement than Remark 3's: it is a single scalar per
-layer, it is directly measurable along the trajectory, and it explains why Proposition 3
-goes through (there D_l is a scalar, so the alignment cannot couple to it at all).
-
-This script establishes the three claims numerically before any of it is written down:
+Checked numerically here:
   A1  (Z, u) is jointly Gaussian conditional on (H, v), with the stated covariance
-  A2  the factorization is EXACT when the covariance is zero
+  A2  the factorization is exact when the covariance is zero
   A3  the measured alignment along a real trajectory at the operating point
 
 Usage:
@@ -131,7 +128,7 @@ def selftest():
           f"(max rel dev {rel:.3f}, 200k draws)")
 
     # ---- A2: exact factorization when the covariance vanishes -----------------------
-    # Build v orthogonal to H in BOTH inner products by projecting out the two directions.
+    # Build v orthogonal to H in both inner products by projecting out the two directions.
     v2 = rng.standard_normal((n, F))
     for _ in range(50):
         AH = A @ H
@@ -143,11 +140,9 @@ def selftest():
     resid = float(np.abs(cov_predicted(H, v2, A, ss, sn, F)).max())
     Z2, u2 = draw_Z_u(H, v2, A, ss, sn, F, rng, 200000)
     Tp2 = (1.0 - np.tanh(Z2) ** 2) ** 2
-    # PER-COORDINATE. The factorization is a statement about each (node, channel)
-    # separately: E[p(Z_ia)^2 u_ia^2] = E[p(Z_ia)^2] E[u_ia^2]. Comparing GLOBAL means
-    # instead conflates it with the across-node covariance of E[p^2] and E[u^2], which
-    # is a different quantity and does not vanish. An earlier version of this check did
-    # exactly that and reported a spurious 7.8% failure.
+    # Per coordinate: the factorization holds for each (node, channel) separately,
+    # E[p(Z_ia)^2 u_ia^2] = E[p(Z_ia)^2] E[u_ia^2]. Comparing global means would mix in
+    # the across-node covariance of E[p^2] and E[u^2], which does not vanish.
     lhs_c = (Tp2 * u2 ** 2).mean(axis=0)
     rhs_c = Tp2.mean(axis=0) * (u2 ** 2).mean(axis=0)
     rel = float(np.abs(lhs_c - rhs_c).max() / np.abs(rhs_c).max())
@@ -156,7 +151,7 @@ def selftest():
     print(f"  [{'PASS' if ok else 'FAIL'}] A2 factorization is exact at zero covariance "
           f"(resid {resid:.2e}, E[p^2 u^2] vs E[p^2]E[u^2] rel dev {rel:.4f})")
 
-    # and it FAILS when the tangent is aligned with the state -- the obstruction, shown
+    # and it fails when the tangent is aligned with the state (the obstruction)
     Z3, u3 = draw_Z_u(H, H.copy(), A, ss, sn, F, rng, 200000)
     Tp3 = (1.0 - np.tanh(Z3) ** 2) ** 2
     rel_al = abs(float((Tp3 * u3 ** 2).mean()) - float(Tp3.mean() * (u3 ** 2).mean())) \
@@ -173,11 +168,8 @@ def selftest():
 def load_corpus(path):
     """(label, A) pairs from an e8-style corpus JSON of graph6 strings.
 
-    Needed because the alignment was measured on graph_zoo()'s 17 graphs while the
-    quenched certificate was measured on the first 40 of e8_corpus.json, and the
-    two naming conventions share not one label -- so the obvious join between
-    alignment and certificate slack is empty. Measuring alignment on the
-    certificate's own corpus is what makes the join possible."""
+    graph_zoo() and e8_corpus.json share no labels, so the alignment must be measured
+    on the certificate's corpus to be joined with the certificate slack."""
     import networkx as nx
     obj = json.load(open(path))
     graphs = obj["graphs"] if isinstance(obj, dict) else obj

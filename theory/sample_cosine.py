@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Input L2 of Appendix A.6, made self-contained (2026-09-16, review round 6).
+"""Input L2 of Appendix A.6, made self-contained (2026-09-16).
 
 The chain's alignment update is the uncentered sample cosine of F i.i.d. pairs
     X_a = phi(sqrt(q) x_a)/sqrt(q) = x_a psi(sqrt(q) x_a),     Y_a = phi'(sqrt(q) x_a) zeta_a,
@@ -16,9 +16,9 @@ This script (i) prints v2, v4 for the Gaussian limit and checks them against Mon
 (ii) does the same for the actual pairs at several (q, rho), (iii) checks v2 -> (1-r^2)(1-2r^2)
 as q -> 0, i.e. the O(q) claim used in the proof.
 
-NOTE the Gaussian fourth-moment coefficient is v4 = 6r^2 - 14r^4 + 8r^6, NOT 6r^2(1-r^2)^2:
-the latter was cited in an earlier draft of the appendix and is wrong (Monte Carlo rejects it at
-15 standard errors at r^2 = 1/2, F = 256). The proof only uses v4 = O(r^2), which both satisfy.
+Note: the Gaussian fourth-moment coefficient is v4 = 6r^2 - 14r^4 + 8r^6, not
+6r^2(1-r^2)^2. The latter is wrong (Monte Carlo rejects it at 15 standard errors at
+r^2 = 1/2, F = 256). The proof only uses v4 = O(r^2), which both satisfy.
 
 Usage: python theory/sample_cosine.py -> theory_out/sample_cosine.json
 """

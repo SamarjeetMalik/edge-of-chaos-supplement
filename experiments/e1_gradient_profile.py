@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Diagnostic for the E1 calibration VOID (2026-09-18, run AFTER the gate result; not pre-registered).
-Per-layer weight-gradient norm at initialization for L0, L1, A0, A1 (common random numbers, 6 seeds).
-Result: the linear gap L1 - L0 is FLAT across layers (a global rescaling that per-arm LR tuning absorbs by
-construction), so the positive control could not show the predicted effect. A0 is flat as well; A1 is not
-(8.0 nats of spread at F=16, 4.4 at F=64)."""
+"""Diagnostic for the VOID E1 calibration (2026-09-18, run after the gate result; not pre-registered).
+Prints the per-layer weight-gradient norm at initialization for L0, L1, A0, A1 (common random numbers, 6 seeds).
+Result: the linear gap L1 - L0 is flat across layers (a global rescaling that per-arm learning-rate tuning absorbs
+by construction), so the positive control could not show the predicted effect. A0 is flat as well; A1 is not
+(8.0 nats of spread at F=16, 4.4 at F=64).
+"""
 import sys, os, numpy as np, torch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import e1_depth as E

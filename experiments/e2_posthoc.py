@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""E2 post hoc (exploratory, NOT registered; written after the registered verdict INCONCLUSIVE, 2026-09-25).
+"""E2 post hoc (exploratory, not registered; written after the registered verdict INCONCLUSIVE, 2026-09-25).
 
 The registered analysis found the hub-dominated families (BA m = 2, 3; power-law cluster; max degree 6-15x the mean) with a flat
 displacement Delta_x ~ 0.35 over F = 16..128, while ER, SBM, WS and geometric graphs shrink. Two artefacts could produce that:

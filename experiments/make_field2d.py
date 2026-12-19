@@ -1,19 +1,14 @@
 #!/usr/bin/env python3
-r"""Compute the 2-D chi* field over (sigma_s, sigma_n) and cache it.
+r"""Compute the 2-D chi* field over (sigma_s, sigma_n) and cache it for plotting.
 
-Nothing 2-D on this axis pair exists anywhere in the project: every field routine
-returns the 2-D array and every caller reduces it to a ray before writing. This
-computes one and saves it, so the figure can be iterated on for free.
+Settings match the paper's ray sweep (sweeps/sweep3.run_ray): ss = linspace(0.02, 3.0, res),
+sn = 0.5/mu_max, L = 160, F = 6, S = 32, seeds range(S). A shorter ss range or a smaller S
+moves the first crossing: at smax=1.8, S=16 on repo-close the first crossing reads 1.7721
+against the paper's 1.6347, because that graph has seven sign changes and the earliest is
+not stable at low budget.
 
-SETTINGS MATCH THE PAPER'S OWN RAY SWEEP (sweeps/sweep3.run_ray):
-ss = linspace(0.02, 3.0, res), sn = 0.5/mu_max, L = 160, F = 6, S = 32, seeds
-range(S). Using a shorter ss range or a smaller S moves the first crossing --
-measured directly: at smax=1.8, S=16 on repo-close the first crossing reads
-1.7721 against the paper's 1.6347, because that graph has seven sign changes and
-the earliest is not stable at low budget.
-
-Default graph is BA-n16, which G1 records with a SINGLE crossing (1.4975), so the
-figure shows an unambiguous boundary rather than the messiest available case.
+The default graph is BA-n16, which G1 records with a single crossing (1.4975), so the figure
+shows an unambiguous boundary.
 
 Usage:  python experiments/make_field2d.py --out e2_out/field2d.npz --procs 16
 """
@@ -34,8 +29,7 @@ for p in (_ROOT, os.path.join(_ROOT, "sweeps")):
     sys.path.insert(0, p)
 
 # linear_boundary imports matplotlib at module level, which is absent from the
-# the cluster venv -- and that venv belongs to another user, so it is not ours to modify.
-# Same stub e1_width.py uses; nothing here draws anything.
+# cluster venv. Stub it (as e1_width.py does); nothing here draws anything.
 if ("matplotlib" not in sys.modules
         and importlib.util.find_spec("matplotlib") is None):
     _m = types.ModuleType("matplotlib"); _m.use = lambda *a, **k: None

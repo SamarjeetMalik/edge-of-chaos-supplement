@@ -1,29 +1,26 @@
 #!/usr/bin/env python3
-"""
-oversmoothing_link.py -- turn open problem (O4) of the project brief into a
-measured criterion, using OUR linear spectral boundary.
+"""Relate oversmoothing to the linear spectral boundary.
 
-The brief flags "formal link to oversmoothing" as open, with a heuristic:
-"sum aggregation exacerbates oversmoothing (factor d_bar^2), mean mitigates
-(factor 2)". Our node-level analysis predicts a SHARP threshold instead:
-per-layer node-distance is amplified by sigma_w^2 * rho(S)^2, where S is the
-aggregation operator. So the critical weight variance for oversmoothing is
+The node-level analysis predicts that per-layer node distance is amplified by
+sigma_w^2 * rho(S)^2, where S is the aggregation operator, so the critical weight
+variance for oversmoothing is
 
     sigma_w^2*  =  1 / rho(S)^2 .
 
 - GCN (sym-normalized): rho(S) = 1            -> critical sigma_w^2 = 1
 - GraphSAGE (mean, +self): rho(S) = 2         -> critical sigma_w^2 = 0.25
-- GIN (sum, A+I): rho(S) = 1 + d_bar (approx)  -> critical sigma_w^2 << 1
+- GIN (sum, A+I): rho(S) = 1 + d_bar (approx) -> critical sigma_w^2 << 1
 
-PREDICTION at a fixed moderate sigma_w^2 in (0.25, 1): GCN oversmooths
-(Dirichlet energy decays across layers), while GIN preserves/amplifies -- the
-OPPOSITE order to the brief's heuristic, matching Oono-Suzuki / Cai-Wang.
+Prediction at a fixed moderate sigma_w^2 in (0.25, 1): GCN oversmooths (Dirichlet
+energy decays across layers), while GIN preserves or amplifies it. This is the
+opposite order to the heuristic "sum aggregation exacerbates oversmoothing
+(factor d_bar^2), mean mitigates (factor 2)", and matches Oono-Suzuki / Cai-Wang.
 
-We measure the normalized Dirichlet energy E_l = sum_{(u,v) in E} ||h_u - h_v||^2
-(node features, random-init net, tanh) across layers, per architecture, averaged
-over graphs and seeds. Self-contained (numpy + networkx).
+Measures the Dirichlet energy E_l = sum_{(u,v) in E} ||h_u - h_v||^2 (node
+features, random-init tanh net), as the ratio E_L/E_0, per architecture over
+graphs and seeds. Uses numpy and networkx.
 
-    python oversmoothing_link.py --tudir _tudata/MUTAG --seeds 42,7,13,21
+Usage:  python oversmoothing_link.py --tudir _tudata/MUTAG --seeds 42,7,13,21
 """
 import argparse
 import os

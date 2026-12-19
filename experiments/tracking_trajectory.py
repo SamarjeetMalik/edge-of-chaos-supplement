@@ -1,18 +1,16 @@
 #!/usr/bin/env python3
-"""
-tracking_trajectory.py -- how distance-tracking evolves DURING training.
+"""Track how distance-tracking evolves during training.
 
-Reviewer (an earlier review): "Why should initialization theory predict trained
-representations?" This measures the answer directly: at several training
-checkpoints (epoch 0 = init, ..., final) we recompute the Spearman |rho| between
-the network's representation distance and each graph distance, on a held pool.
+At several training checkpoints (epoch 0 = init through the final epoch),
+recomputes the Spearman |rho| between the network's representation distance and
+each graph distance on a held pool. This tests whether initialization theory
+carries over to trained representations.
 
-If spectral already leads at epoch 0 and stays ahead through training, the
-init-time spectral geometry demonstrably carries over to the trained network --
-consistent with the aggregation operator S being fixed by the graph, not the
-weights (only sigma moves under training, not S's spectrum).
+If spectral leads at epoch 0 and stays ahead through training, the init-time
+spectral geometry carries over to the trained network, consistent with the
+aggregation operator S being fixed by the graph rather than the weights.
 
-    python tracking_trajectory.py --tudir _tudata/MUTAG --seeds 42,7,13
+Usage:  python tracking_trajectory.py --tudir _tudata/MUTAG --seeds 42,7,13
 """
 import argparse
 import os

@@ -1,51 +1,35 @@
 #!/usr/bin/env python3
-r"""R1 -- does the measured displacement survive growing (F, L, S)?
+r"""R1: does the measured displacement survive growing (F, L, S)?
 
-THE QUESTION. The paper measures Chat_{L,S}, the finite-(L,S) sign-change set; the
-mathematically natural target is C_q. A reviewer can therefore ask whether the
-41-93% displacement is asymptotic or an artifact of finite (L, S, F). This runner
-answers it by measuring
+The paper measures the finite-(L,S) sign-change set, while the natural target is C_q. This
+runner tests whether the 41-93% displacement is asymptotic or an artifact of finite
+(L, S, F) by measuring
 
     Delta(F, L, S) = (sigma_s* - sigma_s_lin*(F)) / sigma_s_lin*(F)
 
-on the graph-active ray, where sigma_s_lin*(F) = sqrt((1 + 0.5632/F)^2 - 0.25) is
-the finite-width-corrected linear boundary (the C1/E6 law, Appendix E). If Delta
-is flat in L and S at fixed F, the displacement is not a finite-(L,S) artifact.
+on the graph-active ray, where sigma_s_lin*(F) = sqrt((1 + 0.5632/F)^2 - 0.25) is the
+finite-width-corrected linear boundary (the C1/E6 law, Appendix E). If Delta is flat in L
+and S at fixed F, the displacement is not a finite-(L,S) artifact.
 
-WHAT IS ALREADY KNOWN, AND NOT RE-DERIVED HERE:
-  * F axis  -- experiments/e1_width.py, F = 4..256 at (L=160, S=8).
-  * L axis  -- sweeps/sweep3.py G4, L = 20..640 at S=32, ONE graph,
-               tanh only, no CIs. It already shows the crossing flat from L ~ 80
-               with the displacement PLATEAUING, not decaying (F=6 +105%,
-               F=32 +33% at L=640). This runner must reproduce that slice.
-  * S axis  -- NOTHING. Every S-sweep in the repo (sweep E3, control)
-               measures the BOX DIMENSION of the 2-D level set, not a crossing
-               location. That is the actual gap.
+Existing measurements, not repeated here:
+  * F axis: experiments/e1_width.py, F = 4..256 at (L=160, S=8).
+  * L axis: sweeps/sweep3.py G4, L = 20..640 at S=32, one graph, tanh only, no CIs. The
+    crossing is flat from L ~ 80 with the displacement plateauing (F=6 +105%, F=32 +33% at
+    L=640). This runner must reproduce that slice.
+  * S axis: none for crossing location (the S-sweeps in sweep E3 and control measure the
+    box dimension of the 2-D level set).
 
-FOUR THINGS THIS RUNNER DOES DIFFERENTLY FROM e1_width.py. Each is a real
-defect that would otherwise corrupt the answer at exactly the corner we care about:
+Differences from e1_width.py:
 
-  1. INTERPOLATED CROSSINGS. e1_width's `crossings()` is midpoint bisection at
-     grid resolution: +/-0.0136 in sigma_s, i.e. +/-1.57% of C_lin. Negligible
-     against a 41-93% displacement, but +/-23% of the +6.8% residual at F=256 --
-     the very corner a convergence study lives in. We use
-     linear_boundary.boundary_curve, which linearly interpolates the zero.
-
-  2. A RESOLVABILITY GATE ON S. RUN_ON_FOX.md s.4 records 14 crossings at S=8 and
-     ZERO at S=64 on one ray: at low S, speckle manufactures spurious early sign
-     changes. An ungated S-sweep would measure the speckle decaying and report it
-     as convergence. A grid point may contribute a boundary only if
-     |chi*| > Z_GATE * SE, and BOTH points bracketing the sign change must pass.
-
-  3. COVERAGE IS REPORTED, NOT DROPPED. e1_width's `boot()` silently discards
-     non-finite entries, which is what censors F=4 (10/24 graphs) and F=6 (21/24)
-     there. Every cell here records how many of the 8 seed groups produced a
-     resolved crossing, and no mean is quoted without it.
-
-  4. RUNNING-SUM ACCUMULATION. Mean and SE come from streaming sums (O(1) in S)
-     rather than np.mean(pool.map(...)) (O(S)); figure_data.py records exhausting
-     a machine by holding 32 fields at once. This also yields the per-cell SE that
-     gate (2) needs, for free.
+  1. Interpolated crossings. Midpoint bisection at grid resolution is +/-0.0136 in sigma_s
+     (+/-1.57% of C_lin), which is +/-23% of the +6.8% residual at F=256. Crossings here are
+     linearly interpolated.
+  2. A resolvability gate on S (see gated_crossing). At low S, noise produces spurious early
+     sign changes: RUN_ON_FOX.md s.4 records 14 crossings at S=8 and none at S=64 on one ray.
+  3. Coverage is reported. e1_width's boot() drops non-finite entries, which censors F=4
+     (10/24 graphs) and F=6 (21/24). Every cell here records how many of the 8 seed groups
+     produced a resolved crossing.
+  4. Mean and SE are accumulated as running sums, so memory is O(1) in S.
 
 Usage:
     python experiments/r1_convergence.py --selftest
@@ -72,7 +56,7 @@ for p in (_ROOT, _HERE, os.path.join(_ROOT, "sweeps")):
 from e1_width import growth_field_act, q0            # noqa: E402
 from linear_boundary import boundary_curve               # noqa: E402
 
-SEEDS = [42, 7, 13, 21, 37, 55, 71, 89]     # 8 seed groups, house protocol
+SEEDS = [42, 7, 13, 21, 37, 55, 71, 89]     # 8 seed groups, the project's standard set
 WIDTHS = [4, 6, 8, 16, 32, 64, 128, 256]
 DEPTHS = [40, 160, 640]
 BUDGETS = [8, 32, 128]
@@ -108,28 +92,17 @@ def group_field(A, ss, sn, L, F, act, base, S):
 
 
 def gated_crossing(mean, se, ss, sn, z=Z_GATE):
-    """First interpolated upward zero of a sign change that is RESOLVED.
+    """First interpolated upward zero of a resolved sign change.
 
-    WHAT "RESOLVED" MUST MEAN HERE, AND WHY THE OBVIOUS TEST IS WRONG.
-    Appendix D gates level-set PIXELS on |chi*| > z*SE, which is the right test
-    when counting how many cells may contribute to a 2-D boundary. Applying that
-    same test to the two points bracketing a 1-D crossing rejects by
-    construction: the crossing is precisely where chi* = 0, so points beside it
-    are small whether or not the sign change is real. Measured on a cycle graph
-    at F=16, the field step between adjacent grid points sits at 0.4-1.8 SE and
-    -- decisively -- does NOT grow with S (ratio 1.11 / 1.80 / 0.83 at
-    S = 8 / 32 / 128), so that gate rejects every crossing at every budget and
-    would report a spurious "never resolves".
+    Appendix D gates level-set pixels on |chi*| > z*SE. That test cannot be applied to the two
+    points bracketing a 1-D crossing, because chi* = 0 there: on a cycle graph at F=16 the
+    field step between adjacent grid points is 0.4-1.8 SE and does not grow with S (ratio
+    1.11 / 1.80 / 0.83 at S = 8 / 32 / 128), so it rejects every crossing at every budget.
 
-    The scientific claim a crossing makes is that the field goes from negative to
-    positive. So we test exactly that: there must be a point below the zero that
-    is significantly NEGATIVE (mean < -z*SE) and a point above it that is
-    significantly POSITIVE (mean > +z*SE). Speckle -- a sign flip inside the
-    noise band, which is what manufactures the 14-crossings-at-S=8 artifact --
-    fails this, because neither side ever clears its own error bar.
+    Instead, require a point below the zero with mean < -z*SE and a point above it with
+    mean > +z*SE. A sign flip inside the noise band fails this.
 
-    Returns nan when no such sign change exists. That nan is a MEASUREMENT
-    OUTCOME, counted in coverage, not an error.
+    Returns nan when no such sign change exists; nan is counted in coverage.
     """
     col, sec = mean[:, 0], se[:, 0]
     for i in range(1, len(ss)):
@@ -179,8 +152,8 @@ def pick_graphs(corpus, k=4, n_cap=50):
     """k graphs spanning mu_max, capped in N so the cost stays predictable.
 
     Deterministic: filter to N <= n_cap, sort by mu_max, take k evenly spaced.
-    Cost is ~linear in N (the kernel is memory-bound below F ~ 100), so the cap
-    is a compute decision, not a scientific one, and is reported as such."""
+    Cost is ~linear in N (the kernel is memory-bound below F ~ 100). The cap is a
+    compute limit, not a scientific choice."""
     ok = [g for g in corpus if g["n"] <= n_cap]
     ok.sort(key=lambda g: g["mu_max"])
     idx = np.linspace(0, len(ok) - 1, k).round().astype(int)
@@ -306,10 +279,9 @@ def selftest():
     chk(not np.isfinite(gated_crossing(synth, noisy_se, ss, np.array([0.0]))),
         "gate rejects a sign change buried in its own SE (pure speckle)")
 
-    # ...but it must NOT reject merely because the field is small AT the zero.
-    # This is the failure mode that made the first implementation reject every
-    # crossing at every budget: SE comparable to the local step, yet the field is
-    # unambiguously negative below and positive above.
+    # It must not reject merely because the field is small at the zero: here the
+    # SE is comparable to the local step, but the field is clearly negative below
+    # and positive above.
     step_se = np.full_like(synth, float(np.abs(np.diff(ss)).max()))
     got3 = gated_crossing(synth, step_se, ss, np.array([0.0]))
     chk(np.isfinite(got3) and abs(got3 - true_x) < 1e-9,

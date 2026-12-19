@@ -4,8 +4,7 @@ enzymes_diagnostic.py -- diagnose the ENZYMES effres-tracking outlier (0.360).
 
 Across the 7 trained-vignette datasets, correlate the effective-resistance tracking
 score with candidate drivers: trained accuracy, mean Laplacian spectral gap, mean
-diameter, and the spread (CV) of pairwise effective-resistance distances. Reports
-whichever driver (if any) the data supports.
+diameter, and the spread (CV) of pairwise effective-resistance distances.
 
     python enzymes_diagnostic.py     # prints a table + the best correlate
 """

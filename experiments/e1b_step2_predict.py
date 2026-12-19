@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""E1b step 2a (EXPLORATORY, 2026-09-19): log-normal-sum model of the C_q batch-gradient slope.
-Model: per input b, X_b(n) = log||delta_b||^2 at distance n from the output is Gaussian with mean -mu*n and
+"""E1b step 2a (exploratory): log-normal-sum model of the C_q batch-gradient slope.
+
+For input b, X_b(n) = log||delta_b||^2 at distance n from the output is taken as Gaussian with mean -mu*n and
 variance v*n, independent across b; the batch profile is 1/2 log sum_b exp(X_b), fitted over layers >= L/8.
-  parameter-free: mu = 0 (chi* = 0), v = psi'(F/2) = Var log(chi^2_F/F)   ->  0.021 / 0.010 / 0.005
-  with the measured typical drift                                         ->  0.019 / 0.007 / 0.003
-  measured (e1b_decompose / e1b_step2_measure)                            ->  0.031 / 0.005 / 0.0015
-VERDICT ON THE MODEL: the mechanism is right (order of magnitude, and it fits once fed the network's measured
-moments: 0.022 / 0.0055 / 0.0017), but from theory alone it misses by 1.5-3.5x with the wrong F-scaling. The
-missing ingredient: inputs share weights, so per-layer increments correlate at +0.51..+0.59 across inputs,
-and the nonlinearity inflates the single-trajectory variance. Step 2b: a two-replica chain."""
+At F = 16 / 32 / 64:
+  parameter-free (mu = 0 since chi* = 0, v = psi'(F/2) = Var log(chi^2_F/F))   0.021 / 0.010 / 0.005
+  with the measured typical drift                                              0.019 / 0.007 / 0.003
+  measured (e1b_decompose / e1b_step2_measure)                                 0.031 / 0.005 / 0.0015
+
+The mechanism gives the right order of magnitude, and fits when given the network's measured moments
+(0.022 / 0.0055 / 0.0017). From theory alone it misses by 1.5-3.5x with the wrong F-scaling: inputs share weights,
+so per-layer increments correlate at +0.51 to +0.59 across inputs, and the nonlinearity inflates the
+single-trajectory variance. Step 2b addresses this with a two-replica chain.
+"""
 import numpy as np
 from scipy.special import polygamma
 rng = np.random.default_rng(0); B = 128

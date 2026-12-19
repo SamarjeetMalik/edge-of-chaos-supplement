@@ -1,29 +1,23 @@
 #!/usr/bin/env python3
 """
-Third-round sweep. Fixes a design flaw and tests the L/F hypothesis.
+Third-round sweep: 1-D sweeps on a ray where the graph participates, and an (L, F) map.
 
-THE FLAW. Every 1-D experiment so far swept sigma_s at sigma_n = 0. But at
-sigma_n = 0 the recursion is Z = sigma_s H W_s: the graph term is multiplied by
-zero and the graph is ABSENT. Those sweeps measure a width-F MLP, not a
-message-passing network. The tell was in sweep2 F3: max chi* agreed to four
-decimals across raw / self-loop / random-walk / symmetric-normalized operators,
-which is impossible if the operator mattered.
+Earlier 1-D experiments swept sigma_s at sigma_n = 0. There the recursion is Z = sigma_s H W_s,
+so the graph term vanishes and they measure a width-F MLP, not a message-passing network (in
+sweep2 F3, max chi* agreed to four decimals across raw / self-loop / random-walk /
+symmetric-normalized operators). The earlier 17-graph, width-threshold, operator, activation
+and depth results are therefore graph-free; only the 2-D control (F1) involved the graph.
 
-So the "17 graphs", width-threshold, operator, activation and depth results are
-all graph-free. Only the 2-D control (F1) genuinely involved the graph.
+Here sigma_n is half the conic's sigma_n-intercept, sigma_n = 0.5 / mu_max(A). The conic then
+predicts a crossing at sigma_s = sqrt(1 - 0.25) = 0.8660 for every graph, so any measured
+spread is a graph effect.
 
-THE FIX. Repeat the key sweeps along a ray where the graph participates:
-sigma_n = HALF the conic's sigma_n-intercept, i.e. sigma_n = 0.5 / mu_max(A).
-There the conic predicts a crossing at sigma_s = sqrt(1 - 0.25) = 0.8660 for
-EVERY graph, so the prediction is still graph-independent while the dynamics are
-not -- any measured spread is a real graph effect.
-
-  G1  GRAPHS      the 17-graph sweep, redone on the graph-active ray.
-  G2  OPERATORS   raw / self-loop / random-walk / symmetric-normalized, same ray.
-  G3  ACTIVATIONS the activation family, same ray, with phi' diagnostics.
-  G4  PHASE MAP   crossing / no-crossing over (L, F), to test whether the
-                  obstruction is organized by width alone or by L/F. Reported as
-                  a raw binary map; no scaling law is fitted.
+  G1  graphs      the 17-graph sweep on the graph-active ray.
+  G2  operators   raw / self-loop / random-walk / symmetric-normalized, same ray.
+  G3  activations the activation family, same ray, with phi' diagnostics.
+  G4  phase map   crossing / no crossing over (L, F), to test whether the obstruction is
+                  organized by width alone or by L/F. Reported as a binary map; no scaling
+                  law is fitted.
 
 Usage:  python sweep3.py --out sweep3.json [--procs 72] [--only G1,G4]
 """
@@ -52,8 +46,7 @@ CONIC = float(np.sqrt(1.0 - RAY ** 2))
 
 
 def phi_diagnostics(name):
-    """phi'(0), sup|phi'|, and the decay of phi' at large |x| -- the properties
-    that actually matter, rather than the bounded/unbounded taxonomy."""
+    """phi'(0), sup|phi'|, the size of phi' at large |x|, and oddness."""
     x = np.linspace(-40, 40, 20001)
     _, d = act(name, x)
     tail = np.abs(d[np.abs(x) > 20]).max()

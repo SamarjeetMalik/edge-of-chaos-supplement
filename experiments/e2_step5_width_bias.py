@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""E2 step 5 (2026-09-19): does the first-sign-change estimator bias the width study behind the F^-1/2 rate?
+"""E2 step 5: does the first-sign-change estimator bias the width study behind the F^-1/2 rate?
+
 For the MLP the exact chain implements the paper's estimator (theory/reduced_chain.paper_field, crn=True:
 H0 = ones, random unit tangent, second-half log-norm average, draws shared across grid points). At the width
-study's own cells (tanh, L = 2560, 64-point grid [0.97, hi] x C_lin(F)) it compares:
+study's own cells (tanh, L = 2560, 64-point grid [0.97, hi] x C_lin(F)) this compares
   PAPER     8 groups of S = 8 (realizations 0..63), first sign change per group, then the group mean
   POOLED    all 256 realizations averaged, then the first sign change (checked for a single sign change)
-and counts sign changes per group. The difference PAPER - POOLED is the noise-trigger bias of the estimator,
-isolated from its finite-depth bias, which both share."""
+and counts sign changes per group. PAPER - POOLED is the noise-trigger bias of the estimator, isolated from the
+finite-depth bias that both share.
+
+Output: theory_out/e2_step5_width_bias.json
+"""
 import os, sys, json, math, numpy as np
 from multiprocessing import Pool
 from functools import partial

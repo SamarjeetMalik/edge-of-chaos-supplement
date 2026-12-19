@@ -29,7 +29,7 @@ GF.ACTS.update({
     "erf": (lambda Z, t: t.erf(math.sqrt(math.pi) * Z / 2.0), lambda Z, t, H: t.exp(-math.pi * Z * Z / 4.0)),
     "arctan": (lambda Z, t: t.atan(Z), lambda Z, t, H: 1.0 / (1.0 + Z * Z)),
     "sublinear": (lambda Z, t: Z * (1.0 + Z ** 2) ** -0.25, lambda Z, t, H: (1.0 + Z ** 2) ** -1.25 * (1.0 + 0.5 * Z ** 2)),
-    "linear": (lambda Z, t: Z, lambda Z, t, H: t.ones_like(Z)),         # arm C's linear control (missing in the first run)
+    "linear": (lambda Z, t: Z, lambda Z, t, H: t.ones_like(Z)),         # arm C's linear control (not present in the first run)
 })
 SEEDS8 = [42, 7, 13, 21, 37, 55, 71, 89]
 SEEDS32 = SEEDS8 + [97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223]

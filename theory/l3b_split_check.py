@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Why the SPLIT form of L3b fails (2026-09-18). Splitting the drift into a population term
-log((1-r^2)/u) and a sampling term E log(1-rhohat^2) - log(1-r^2) needs the sampling term >= -C/F.
-It is not: at rho = 1 the e-randomness vanishes (Y = D x), N = ||P_Xperp Y||^2 stops concentrating, and
-F*(log E N - E log N) grows (8.8, 15.2, 23.6 at F = 64, 256, 1024). The DENOMINATOR step is fine (0.4-1.1).
-L3b must therefore be proved in combined form; see paper/PROOF_AUDIT.md."""
+"""Why the split form of L3b fails (2026-09-18). Splitting the drift into a population term log((1-r^2)/u) and a
+sampling term E log(1-rhohat^2) - log(1-r^2) needs the sampling term >= -C/F. That does not hold: at rho = 1 the
+e-randomness vanishes (Y = D x), N = ||P_Xperp Y||^2 stops concentrating, and F*(log E N - E log N) grows
+(8.8, 15.2, 23.6 at F = 64, 256, 1024). The denominator step is bounded (0.4-1.1). L3b must therefore be proved in
+combined form; see paper/PROOF_AUDIT.md.
+"""
 import numpy as np
 phi=np.tanh; dphi=lambda z: 1/np.cosh(z)**2
 rng=np.random.default_rng(3)

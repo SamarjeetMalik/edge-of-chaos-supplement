@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Mean-field closure prediction for the finite-width crossing (2026-09-14, review round 4).
+"""Mean-field closure prediction for the finite-width crossing (2026-09-14).
 
 G(g) = g * m(q*(g)), m(q) = E phi'(sqrt(q) xi)^2, q* the nontrivial fixed point of
 q = g E phi(sqrt(q) xi)^2 (sigma_b = 0). Proposition 3: G(1) = 1 and G > 1 above.
 Claim checked here: G'(1) = 0 (double root), G(g) - 1 ~ c_phi (g - 1)^2.
-Closure prediction (NOT a theorem): the crossing sits where the mean-field tangent gain meets
+Closure prediction (not a theorem): the crossing sits where the mean-field tangent gain meets
 the exact finite-width linear threshold,
         G(g_F) = exp(log(F/2) - digamma(F/2)) = 1 + 1/F + O(F^-2),
 so g_F - 1 ~ (c_phi F)^(-1/2) and the ray displacement ~ (g_F - 1) / (2 * 3/4).
@@ -31,7 +31,7 @@ ACT = {
 
 def gauss_mean(h, q, act):
     """E h(sqrt(q) xi). Gauss-Hermite for smooth activations; adaptive quadrature split at the kink for softsign, whose
-    |x| term makes a fixed Hermite rule converge too slowly near g = 1, where q* ~ (g - 1)^2 (fixed 2026-09-24, R-f)."""
+    |x| term makes a fixed Hermite rule converge too slowly near g = 1, where q* ~ (g - 1)^2."""
     if act != "softsign":
         return float((W * h(math.sqrt(q) * X)).sum())
     from scipy.integrate import quad

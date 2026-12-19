@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
 """
-P1-b (headline / open problem O1): does D'Inverno's finite-width FRACTAL FRONTIER
-survive on graphs, and how does the distance class reshape it?
+Does D'Inverno's finite-width fractal frontier survive on graphs, and how does the
+choice of graph distance reshape it?
 
 The ordered/chaotic boundary of a random MPNN is the chi*=0 locus where the
 layer-wise output divergence switches from contracting (ordered, chi*<1) to
-expanding (chaotic, chi*>1). This boundary is distance-INDEPENDENT (a property of
+expanding (chaotic, chi*>1). This boundary is distance-independent (a property of
 the raw dynamics). We:
   1. estimate its box-counting (Minkowski) dimension at increasing resolution /
-     zoom levels -- a stable D>1 across >=5 levels = the fractal frontier survives;
-  2. overlay the distance-dependent alpha=1 amplification contours for a MATCHED
-     (1-WL) vs an OVER-DISCRIMINATIVE (effective-resistance) distance, showing the
-     distance re-labels which side of the same fractal a point sits on.
+     zoom levels; a stable D>1 across >=5 levels means the fractal frontier survives;
+  2. overlay the distance-dependent alpha=1 amplification contours for a matched
+     (1-WL) and an over-discriminative (effective-resistance) distance, showing how
+     the distance changes which side of the boundary a point is assigned to.
 
-Correctness first: `--selftest` validates the box-counter on known curves
-(circle D=1, Koch D=log4/log3~=1.262, filled noise D~=2) BEFORE any network run.
+`--selftest` validates the box-counter on known curves (circle D=1,
+Koch D=log4/log3~=1.262, filled noise D~=2); run it before any network run.
 
 Modes:
   python fractal_frontier.py --selftest            # validate the estimator
@@ -26,9 +26,9 @@ import argparse, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 import networkx as nx
-try:                                  # figures are optional: on a headless/mpl-free
-    import matplotlib                 # env (the cluster venv) we still compute + print the
-    matplotlib.use("Agg")             # box-counting dimension D (the scientific result)
+try:                                  # figures are optional: without matplotlib
+    import matplotlib                 # (the cluster venv) we still compute and print the
+    matplotlib.use("Agg")             # box-counting dimension D
     import matplotlib.pyplot as plt   # and save raw arrays to .npz; only the PNGs are skipped.
     try:
         plt.style.use("seaborn-v0_8-whitegrid")
@@ -184,13 +184,13 @@ def compute_fields(pairs, sw_vals, sb_vals, L, d, S, gen, chunk=128,
                    independent=False):
     """chi* growth field g[i,j] and per-pair readout divergence raw[i,j,k].
 
-    CRITICAL for the fractal measurement: by default the SAME standard-normal
-    weights (one set per realization s=0..S-1) are RESCALED per cell by
-    (sigma_w, sigma_b), so g is a continuous deterministic function of the plane
-    and its zero-boundary is a genuine finite-WIDTH curve. Averaging S such
-    realizations reduces realization variance without destroying that boundary.
-    `independent=True` draws fresh weights per cell (the NOISE NULL: adjacent
-    cells uncorrelated -> boundary is sampling noise -> box-dim ~ 2)."""
+    By default the same standard-normal weights (one set per realization
+    s=0..S-1) are rescaled per cell by (sigma_w, sigma_b), so g is a continuous
+    deterministic function of the plane and its zero boundary is a finite-width
+    curve. This matters for the dimension measurement. Averaging S realizations
+    reduces realization variance without destroying the boundary.
+    `independent=True` draws fresh weights per cell (the noise null: adjacent
+    cells uncorrelated, so the boundary is sampling noise with box-dim ~ 2)."""
     import torch
     from ip_final_complete import init_features, graph_to_torch, _sample_W, _sample_b
     dev = ipc_DEVICE()
@@ -221,7 +221,7 @@ def compute_fields(pairs, sw_vals, sb_vals, L, d, S, gen, chunk=128,
             if independent:
                 W = [_sample_W(B, d, sw_b, gen) for _ in range(L)]
                 bb = [_sample_b(B, d, sb_b, gen).view(B, 1, d) for _ in range(L)]
-            else:  # SHARED weights, rescaled per cell (the fractal-faithful path)
+            else:  # shared weights, rescaled per cell
                 W = [Wstd[l].repeat(nc, 1, 1) * sw_b for l in range(L)]
                 bb = [bstd[l].repeat(nc, 1, 1) * sb_b for l in range(L)]
             Wt = [w.transpose(1, 2) for w in W]
@@ -288,7 +288,7 @@ def run_window(pairs, dists, sw_vals, sb_vals, L, d, S, gen, res_note="",
 
 def make_figure(res_out, outdir, tag):
     o = res_out
-    if plt is None:                    # headless/mpl-free (the cluster): save raw arrays so the
+    if plt is None:                    # no matplotlib: save raw arrays so the
         np.savez_compressed(           # figure can be regenerated locally; skip the PNG.
             os.path.join(outdir, f"fractal_frontier_{tag}.npz"),
             g=o["g"], sw=o["sw"], sb=o["sb"], chi_boundary=o["chi_boundary"])
@@ -337,7 +337,7 @@ def run_mpnn(smoke, seed, outdir):
     print(f"=== fractal frontier seed={seed} outdir={outdir} ===")
     if smoke:
         res, npairs, S, L, d, zooms = 40, 8, 4, 24, 32, 1
-    else:  # the cluster high-res: deep net (clean chi* Lyapunov estimate) + scale range
+    else:  # cluster high-res: deep net (chi* Lyapunov estimate) and a wide scale range
         res, npairs, S, L, d, zooms = 260, 16, 24, 64, 48, 5
     rng = seed_everything(seed)
     gen = torch.Generator(device=ipc_DEVICE()); gen.manual_seed(seed)
@@ -352,7 +352,7 @@ def run_mpnn(smoke, seed, outdir):
     print(f"=== fractal frontier ({'SMOKE' if smoke else 'FULL'}): "
           f"res={res} pairs={npairs} S={S} L={L} zooms={zooms} ===")
 
-    # NOISE NULL: independent per-cell draws -> boundary is sampling noise.
+    # Noise null: independent per-cell draws -> boundary is sampling noise.
     gen_null = torch.Generator(device=ipc_DEVICE()); gen_null.manual_seed(seed + 1)
     on = run_window(pairs, dists, np.linspace(0.05, 3.0, res),
                     np.linspace(0.05, 3.0, res), L, d, S, gen_null,

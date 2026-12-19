@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""E-c post hoc (2026-09-24): the ReLU F = 16 gap. The exact law says every layer's tangent growth is i.i.d. (g/F) chi^2_N,
+"""E-c post hoc (2026-09-24): the ReLU F = 16 gap from the exact value. The exact law says every layer's tangent growth is i.i.d. (g/F) chi^2_N,
 N ~ Bin(F, 1/2), whatever the state and alignment, so a Benettin average has no transient and the pooled root is unbiased.
 This reruns the F = 16 MLP (sigma_n = 1/4, sigma_b = 0, L = 640, second-half average, as in ec_relu.py) with 1024 fields in numpy,
 compares the field with the exact 2chi pointwise, and measures the spread of 64-field pooled roots (E-c's size) across disjoint

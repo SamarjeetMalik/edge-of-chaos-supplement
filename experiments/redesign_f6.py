@@ -1,27 +1,25 @@
 #!/usr/bin/env python3
-"""
-W4 redesign -- build Family I directly at F = 6 with 512 seeds.
+"""Build Family I directly at F = 6 with 512 seeds.
 
 Required by experiments/PREREG_identifiability_amendment2.md:
-  * mean field is the WRONG design law at F = 6 (its bias is shape-dependent, and the
-    member ordering by E[phi'^2] reshuffles between graphs);
-  * the +-0.5% tolerance is BELOW the resolution of a 64-seed estimate (per-seed sd of
-    E[phi'^2] is 5.19% of mean => SE = 0.649% at n = 64).  n >= 431 is needed; we use 512.
+  * mean field is the wrong design law at F = 6 (its bias is shape-dependent, and the member ordering by
+    E[phi'^2] changes between graphs);
+  * the +-0.5% tolerance is below the resolution of a 64-seed estimate (per-seed sd of E[phi'^2] is 5.19% of the
+    mean, so SE = 0.649% at n = 64). n >= 431 is needed; 512 is used.
 
-Tolerances are UNCHANGED.  Only the design law and the seed budget change.
+Tolerances are unchanged; only the design law and the seed budget change.
 
 Two stages:
-  --screen  mean-field pre-filter to a manageable pool, then measure E and CV at F = 6
-            with S = 512 on the design graph.
-  --select  choose 5 members with matched MEASURED E and maximal CV spread, then verify
-            V1/V2 on all four graphs at S = 512.
+  --screen  mean-field pre-filter to a manageable pool, then measure E and CV at F = 6 with S = 512 on the
+            design graph.
+  --select  choose 5 members with matched measured E and maximal CV spread, then verify V1/V2 on all four graphs
+            at S = 512.
 
 Neither stage reads chi*.
 
-SPEED.  A single-cell run wastes the batch dimension of growth_field_mix.  Here the batch
-indexes INDEPENDENT REALIZATIONS instead -- fresh weights per batch element -- which is
-the same estimator with a different RNG stream, ~100x faster.  `--validate` checks it
-against the canonical per-seed path before it is used for anything.
+For speed, the batch dimension indexes independent realizations (fresh weights per batch element). This is the
+same estimator as growth_field_mix with a different RNG stream, about 100x faster than single-cell runs.
+--validate checks it against the per-seed path and should be run first.
 
 Usage:
     python experiments/redesign_f6.py --validate
@@ -115,9 +113,9 @@ def validate(F, L):
 def screen(pool_n, S, F, L, outdir):
     """Mean-field pre-filter, then measure E and CV at F = 6 with S seeds."""
     cands = candidates()
-    # Keep a wide E band (mean field only orders, it does not transfer) and spread the
-    # pool evenly over mean-field CV, which DOES transfer -- Stage A showed CV moving
-    # ~170% while E moved ~4%.
+    # Keep a wide E band (mean field only orders E; the values do not transfer) and
+    # spread the pool evenly over mean-field CV, which does transfer: in Stage A, CV
+    # moved by about 170% while E moved by about 4%.
     cands.sort(key=lambda c: c["CV"])
     idx = np.linspace(0, len(cands) - 1, pool_n).round().astype(int)
     pool = [cands[i] for i in sorted(set(idx))]

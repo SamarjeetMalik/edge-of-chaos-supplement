@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""T-c diagnostic (2026-09-24): which term of the sigma_b > 0 expansion 2 chi* = log G + a/F carries the ~1% miss at sigma_b = 0.6?
+"""Diagnostic: which term of the sigma_b > 0 expansion 2 chi* = log G + a/F carries the ~1% miss at sigma_b = 0.6?
 
 Exact per-step decomposition on the chain (theory/reduced_chain.step). With m(q, rho) := E[B/F | q, rho] = S(q) - rho^2 q K(q)
 (exact: zeta = rho x + sqrt(1 - rho^2) e), at g = g_mf where log(g S(q*)) = 0,

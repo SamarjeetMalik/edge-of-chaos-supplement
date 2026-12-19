@@ -1,26 +1,18 @@
 #!/usr/bin/env python3
 """
-Is the zero-bias conic control SALVAGEABLE?
+Control: does the zero-bias conic become measurable with a small initialization?
 
-verify.py Q4 found that with a small initialization (H0 = 1e-3 * N(0,1))
-the sigma_n=0 sign change REAPPEARS at sigma_s = 1.0907 -- essentially exactly
-the linear/analytic value and the C1 finite-width prediction 1 + 0.5632/6 =
-1.0939. With the repo's all-ones init it never appears at all.
+In verify.py Q4, with a small initialization (H0 = 1e-3 * N(0,1)) the sigma_n=0 sign change
+reappears at sigma_s = 1.0907, close to the linear value and to the C1 finite-width prediction
+1 + 0.5632/6 = 1.0939. With the all-ones initialization it does not appear.
 
-Reading: the conic is derived by linearizing at the origin. all-ones init
-drives the state straight into saturation, so the orbit never visits the regime
-the linearization describes and the measured locus is a different object. A
-small init keeps the orbit near the origin long enough for the linearization to
-be the governing dynamics.
+Interpretation to be tested: the conic is derived by linearizing at the origin, while the
+all-ones initialization drives the state into saturation, so the orbit never visits the
+linearized regime. A small initialization keeps it near the origin. If so, the box-counting
+dimension D of the measured chi*=0 locus should approach the analytic D = 1.073; under the
+all-ones initialization it plateaued at 1.40-1.58 (noise null: 1.744).
 
-If that reading is right, the 2-D box-counting control should now WORK: the
-measured D of the chi*=0 locus under small init should converge toward the
-analytic D = 1.073, which it never did under all-ones init (it plateaued at
-1.40-1.58, closer to the 1.744 noise null than to truth).
-
-This script runs the exact convergence_check.py protocol under both
-initializations, side by side, so the difference is attributable to the init
-and nothing else.
+The script runs the convergence_check.py protocol under both initializations side by side.
 
 Usage:  python control.py --out control.json [--procs 64]
 """
@@ -31,7 +23,7 @@ from multiprocessing import Pool
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-# offline box, see verify. Guard on sys.modules first: once the stub is
+# No matplotlib on the offline machine (see verify.py). Check sys.modules first: once the stub is
 # installed its __spec__ is None, and find_spec() raises ValueError on that.
 if ("matplotlib" not in sys.modules
         and importlib.util.find_spec("matplotlib") is None):

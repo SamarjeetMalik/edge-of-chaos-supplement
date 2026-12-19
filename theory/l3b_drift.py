@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Check of Lemma L3b (2026-09-18): F*(E log(1-rhohat^2) - log u - (K/S) q rho^2) >= -C.
-Observed worst value about -1 over F = 32..4096, q in [0.3,3]/sqrt(F), rho up to 0.9999. The single
-outlier (-5.06 at F=4096, rho=0.5, n=500) is Monte Carlo noise: -0.44 +/- 0.50 with 18000 samples."""
+"""Check of Lemma L3b: F*(E log(1-rhohat^2) - log u - (K/S) q rho^2) >= -C.
+
+Observed worst value about -1 over F = 32..4096, q in [0.3, 3]/sqrt(F), rho up to 0.9999. The single outlier
+(-5.06 at F=4096, rho=0.5, n=500) is Monte Carlo noise: -0.44 +/- 0.50 with 18000 samples.
+"""
 import numpy as np
 phi=np.tanh; dphi=lambda z: 1/np.cosh(z)**2
 xs,ws=np.polynomial.hermite_e.hermegauss(240); ws=ws/ws.sum()

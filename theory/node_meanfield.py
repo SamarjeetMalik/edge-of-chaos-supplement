@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Node-resolved infinite-width mean field for a message-passing network (2026-09-14).
+"""Node-resolved infinite-width mean field for a message-passing network.
 
-The paper's C_ind (Proposition 3) uses a SCALAR state variance with gain g = s^2 + mu^2 n^2,
-which is the exact infinite-width limit only when the state is node-uniform (regular graphs,
-MLPs). For an irregular graph the F -> infinity limit is node-resolved:
+The paper's C_ind (Proposition 3) uses a scalar state variance with gain g = s^2 + mu^2 n^2, which is the exact
+infinite-width limit only when the state is node-uniform (regular graphs, MLPs). For an irregular graph the
+F -> infinity limit is node-resolved:
   pre-activation covariance  Sigma = s^2 K + n^2 A K A      (n x n)
   state covariance           K'_ij = E[phi(z_i) phi(z_j)],  (z_i, z_j) ~ N(0, Sigma_{ij block})
   tangent covariance map     T(C)_ij = E[phi'(z_i) phi'(z_j)] * (s^2 C + n^2 A C A)_ij
-(tangent uncorrelated with the state, the standard mean-field assumption). The mean-field
-exponent is 1/2 log lambda_max(T) at the fixed point K*. This script finds the sigma_s where it
-crosses zero on the graph-active ray and compares it with C_lin (0.8660).
-Question: does node-resolved mean field ALREADY predict a displacement on irregular graphs?
+(tangent uncorrelated with the state, the standard mean-field assumption). The mean-field exponent is
+1/2 log lambda_max(T) at the fixed point K*. This script finds the sigma_s where it crosses zero on the
+graph-active ray and compares it with C_lin (0.8660), to see whether node-resolved mean field already predicts a
+displacement on irregular graphs.
 
 Usage: python theory/node_meanfield.py -> theory_out/node_meanfield.json
 """

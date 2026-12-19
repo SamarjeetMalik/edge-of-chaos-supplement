@@ -1,35 +1,25 @@
 #!/usr/bin/env python3
 """
 Information Propagation in Message-Passing Graph Neural Networks:
-COMPLETE FINAL reproduction script.
+reproduction script.
 
-All 5 MPNN variants (GIN, GraphSAGE, GAT, GESN, DEQ-GNN), 5 graph distances
-(1-WL, spectral, heat-kernel, WL-kernel, GED-proxy), 24x24 (sigma_w^2, sigma_b^2)
-grid, L=24, exact-GED spot-check, and 5 figures:
+All 5 MPNN variants (GIN, GraphSAGE, GAT, GESN, DEQ-GNN), 5 graph distances (1-WL, spectral, heat-kernel,
+WL-kernel, GED-proxy), a 24x24 (sigma_w^2, sigma_b^2) grid, L=24, an exact-GED spot-check, and 5 figures:
 
-  figure1_phase_diagrams.png       raw distance + 5 amplification heatmaps (GIN)
-  figure2_layerwise_curves.png     layer-wise ||z1-z2|| in 3 regimes (log-y)
-  figure3_layerwise_normalized.png layer-wise ||z1-z2||/d_WL with critical line
-  figure4_cross_architecture.png   1-WL amplification for all 5 architectures
-  figure5_amplification_scatter.png NEW: alpha vs d_G scatter, 3 regimes x 5
-                                   distances, critical line alpha=1 (the
-                                   corrected version of the peer's raw-distance
-                                   scatter)
+  figure1_phase_diagrams.png         raw distance + 5 amplification heatmaps (GIN)
+  figure2_layerwise_curves.png       layer-wise ||z1-z2|| in 3 regimes (log-y)
+  figure3_layerwise_normalized.png   layer-wise ||z1-z2||/d_WL with critical line
+  figure4_cross_architecture.png     1-WL amplification for all 5 architectures
+  figure5_amplification_scatter.png  alpha vs d_G scatter, 3 regimes x 5 distances, critical line alpha=1
 
-Fixes over the previous (truncated) version:
-  * Seeding is now actually reproducible: python `random`, numpy, torch are all
-    seeded AND every networkx generator receives an explicit derived seed
-    (previously ER/BA graphs silently used the unseeded `random` module).
-  * The graph pool (edge lists) is saved inside all_results.npz, so figures can
-    be regenerated later from cache with exact pair consistency (--figs-only).
-  * Console output is ASCII-only (the old GED spot-check printed a Greek rho,
-    which crashes cp1252 Windows consoles).
-  * Weights are sampled directly on-device as one batched standard-normal block
-    per (pair, layer) and scaled per grid cell, so the whole 24x24 grid for one
-    pair advances in a single batched matmul per layer (~500x fewer Python
-    iterations than the per-sample loop; everything under torch.no_grad()).
-  * Amplification colorbars are centered at log10(alpha)=0 (the critical value)
-    when the data straddles it.
+Implementation notes:
+  * Python `random`, numpy and torch are seeded, and every networkx generator receives an explicit derived seed.
+  * The graph pool (edge lists) is saved in all_results.npz, so figures can be regenerated from cache with the same
+    pairs (--figs-only).
+  * Console output is ASCII only, for cp1252 Windows consoles.
+  * Weights are sampled on-device as one batched standard-normal block per (pair, layer) and scaled per grid cell,
+    so the whole grid for one pair advances in one batched matmul per layer.
+  * Amplification colorbars are centred at log10(alpha)=0 (the critical value) when the data straddle it.
 
 Usage:
   python ip_final_complete.py                     # full run (GPU if available)
@@ -49,12 +39,12 @@ import sys
 import time
 
 try:                                  # matplotlib is only needed for the figures;
-    import matplotlib                 # keep it optional so the reusable functions
-    matplotlib.use("Agg")             # (distances, forwards, pools) import fine in a
-    import matplotlib.pyplot as plt   # headless/mpl-free env (e.g. the cluster venv).
+    import matplotlib                 # it is optional so that the reusable functions
+    matplotlib.use("Agg")             # (distances, forwards, pools) import in an
+    import matplotlib.pyplot as plt   # environment without it (e.g. the cluster venv).
     from matplotlib.colors import TwoSlopeNorm
-except ImportError:                   # figure functions will fail if called, but the
-    plt = None                        # experiment runners never call them.
+except ImportError:                   # Figure functions fail if called; the
+    plt = None                        # experiment runners do not call them.
     TwoSlopeNorm = None
 import networkx as nx
 import numpy as np
@@ -82,15 +72,14 @@ QUICK = dict(L=24, d=32, N_pairs=8, grid=6, n_weight_samples=4)
 SIGMA_MIN, SIGMA_MAX = 0.05, 3.0
 N_VALUES = [12, 14, 16, 18, 20]
 HEAT_TIMES = [1.0, 2.0, 5.0, 10.0]
-INIT_MODE = 'degree'      # 'degree' = structural node features (CORRECT).
-                          # 'const'  = the original constant features, which are
-                          #            GRAPH-BLIND for every mean-aggregating
-                          #            variant (SAGE/GAT/GESN/DEQ). See
-                          #            init_features() and graph_sensitivity_check().
-FEATURE_EPS = 0.01        # only used when INIT_MODE='const' (legacy workaround)
-                          # graph-dependent initial-feature offset (see note in
-                          # init_features: breaks the regular-graph symmetry so
-                          # Prop 4.2's almost-sure separation is visible)
+INIT_MODE = 'degree'      # 'degree': structural node features.
+                          # 'const': constant features, under which every
+                          #          mean-aggregating variant (SAGE/GAT/GESN/DEQ)
+                          #          is graph-blind. See init_features() and
+                          #          graph_sensitivity_check().
+FEATURE_EPS = 0.01        # only used when INIT_MODE='const' (legacy):
+                          # graph-dependent initial-feature offset that breaks the
+                          # regular-graph symmetry (Prop 4.2); see init_features()
 GESN_MAX_ITER = 100
 GESN_TOL = 1e-6
 CELL_CHUNK = 256          # grid cells propagated per batched forward pass
@@ -106,7 +95,7 @@ DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
 # =============================================================================
-# Seeding (fix #1: previously ER/BA used the *unseeded* `random` module)
+# Seeding
 # =============================================================================
 def seed_everything(seed):
     random.seed(seed)
@@ -334,31 +323,21 @@ def graph_to_torch(G):
 
 
 def init_features(B, n, d, graph_id, A=None):
-    """Node features.
+    """Initial node features, shape (B, n, d).
 
-    INIT_MODE='degree' (default): normalised degree in channel 0, a constant in
-    channel 1. This is the standard featureless-graph encoding and it is what
-    makes the mean-aggregation variants able to see the graph at all.
+    INIT_MODE='degree' (default): normalised degree in channel 0 and a constant in channel 1, the standard encoding
+    for featureless graphs. Mean-aggregation variants need it to see the graph at all.
 
-    INIT_MODE='const' reproduces the ORIGINAL behaviour, which is BROKEN for
-    every mean-aggregating variant. The original docstring blamed "regular
-    graphs", but the problem is universal, not a regular-graph corner case:
+    INIT_MODE='const' is the legacy behaviour, which is broken for every mean-aggregating variant, on all graphs and
+    not only regular ones. For node-constant features h, mean aggregation is the identity,
+        (A_norm @ h)[v] = sum_u A_norm[v,u] * h = h,
+    so the adjacency matrix cancels algebraically. This affects GraphSAGE (A@H/deg), GAT (softmax rows sum to 1),
+    GESN and DEQ. GIN is exempt only because it uses sum aggregation, where (A@h)[v] = deg(v)*h carries degree.
 
-        for node-CONSTANT features h, mean aggregation is the IDENTITY
-            (A_norm @ h)[v] = sum_u A_norm[v,u] * h = h * 1 = h
-        so the adjacency matrix cancels ALGEBRAICALLY and the graph never
-        enters the computation.
-
-    That affects GraphSAGE (A@H/deg), GAT (softmax rows sum to 1 => a weighted
-    mean), GESN and DEQ. GIN is exempt ONLY because it uses SUM aggregation
-    (H + A@H), where (A@h)[v] = deg(v)*h does carry degree.
-
-    FEATURE_EPS was a workaround, not a fix: giving graph 0 features 1.0 and
-    graph 1 features 1.01 makes ||z1-z2|| measure the propagation of an
-    arbitrary 0.01 LABEL OFFSET (plus |n1-n2| via the sum readout) rather than
-    any topology. Measured on the numpy port: two non-isomorphic 14-node graphs
-    (24 vs 34 edges) gave ||z1-z2|| = 2e-14, and ||z1-z2|| = 4.24*|n1-n2|
-    exactly (Spearman 0.966). See graph_sensitivity_check() below.
+    FEATURE_EPS does not fix this: with features 1.0 on graph 0 and 1.01 on graph 1, ||z1-z2|| measures the
+    propagation of an arbitrary 0.01 label offset (plus |n1-n2| through the sum readout), not topology. On the numpy
+    port, two non-isomorphic 14-node graphs (24 vs 34 edges) gave ||z1-z2|| = 2e-14, and ||z1-z2|| = 4.24*|n1-n2|
+    (Spearman 0.966). See graph_sensitivity_check().
     """
     H = torch.zeros(B, n, d, device=DEVICE)
     if INIT_MODE == "degree" and A is not None:
@@ -372,30 +351,26 @@ def init_features(B, n, d, graph_id, A=None):
 
 
 def graph_sensitivity_check(L=6, verbose=True, tol=1e-3):
-    # tol note: this pipeline is float32, whose noise floor after ~6 layers is
-    # ~1e-5..1e-6. A GRAPH-BLIND variant lands there (measured: SAGE 1.3e-5,
-    # GAT 2.2e-6 with const init); a variant that genuinely sees structure lands
-    # at >=1e-2 (measured: GIN 7e+1, SAGE 3.9, GAT 8.7e-2 with degree init).
-    # 1e-3 sits in the ~4-order-of-magnitude gap between the two populations.
-    # (The float64 numpy port separates at 2e-14 vs 1e0, so its tol is 1e-9 --
-    #  do NOT copy that threshold here, it would call float32 noise "signal".)
-    """Assert every variant can distinguish two NON-ISOMORPHIC graphs of EQUAL
-    size. Equal size is essential: it zeroes the |n1-n2| channel, so passing
-    requires actually seeing topology.
+    # tol: this pipeline is float32, with a noise floor of about 1e-5..1e-6 after
+    # about 6 layers. A graph-blind variant lands there (measured with const init:
+    # SAGE 1.3e-5, GAT 2.2e-6); a variant that sees structure gives >= 1e-2
+    # (measured with degree init: GIN 7e+1, SAGE 3.9, GAT 8.7e-2). 1e-3 lies
+    # between the two. The float64 numpy port separates at 2e-14 vs 1e0 and uses
+    # tol 1e-9, which would count float32 noise as signal here.
+    """Check that every variant distinguishes two non-isomorphic graphs of equal
+    size. Equal size removes the |n1-n2| channel, so passing requires seeing
+    topology.
 
-    Returns {variant: distance}. Any variant at ~0 is GRAPH-BLIND and every
-    number it produces downstream is meaningless."""
+    Returns {variant: distance}. A variant near 0 is graph-blind and its
+    downstream numbers are meaningless."""
     global FEATURE_EPS
     g1 = nx.erdos_renyi_graph(14, 0.25, seed=11)
     g2 = nx.erdos_renyi_graph(14, 0.50, seed=12)
     assert len(g1) == len(g2) and not nx.is_isomorphic(g1, g2)
     A1, n1 = graph_to_torch(g1)
     A2, n2 = graph_to_torch(g2)
-    # FEATURE_EPS must be 0 for this test to mean anything. It hands graph 0
-    # features 1.0 and graph 1 features 1.01, so the two graphs differ by an
-    # arbitrary LABEL OFFSET even when the model is completely graph-blind --
-    # which makes a blind model score > 0 and silently pass. Zero it, so the
-    # ONLY thing that can separate the two graphs is their topology.
+    # Zero FEATURE_EPS during the test: the label offset between the two graphs
+    # would otherwise let a graph-blind model score > 0 and pass.
     _eps_save = FEATURE_EPS
     FEATURE_EPS = 0.0
     gen = torch.Generator(device=DEVICE); gen.manual_seed(0)
@@ -477,7 +452,7 @@ def forward_feedforward(variant, A1, n1, A2, n2, L, d, std_w, std_b, gen):
 def forward_fixed_point(A1, n1, A2, n2, d, std_w, std_b, gen,
                         max_iter=GESN_MAX_ITER, tol=GESN_TOL):
     """GESN (Eq. 7). DEQ-GNN (Eq. 8) is the same map at random initialization
-    (trained weights would differ; documented in the brief, Lemma 5.5)."""
+    (trained weights would differ; Lemma 5.5)."""
     B = std_w.shape[0]
     W = _sample_W(B, d, std_w, gen)
     U = _sample_W(B, d, std_w, gen)
@@ -733,12 +708,10 @@ def figure4_cross_architecture(results, variants, sigma_w, sigma_b, outdir):
 
 def figure5_amplification_scatter(results, distances, cells, sigma_w, sigma_b,
                                   outdir, variant="GIN"):
-    """NEW: the *correct* scatter plot (peer rebuttal).
+    """Scatter of amplification alpha = raw/d_G against d_G over all finite-distance pairs, one panel per regime (row)
+    and distance (column), with the critical line alpha = 1.
 
-    Per regime (row) and distance (column): amplification alpha = raw/d_G vs
-    d_G over all finite-distance pairs, with the critical line alpha = 1.
-    Annotations: Pearson r of (d_G, raw ||z1-z2||) -- comparable to the peer's
-    single-cell raw-distance correlation -- and Spearman rho of (d_G, alpha).
+    Each panel is annotated with the Pearson r of (d_G, raw ||z1-z2||) and the Spearman rho of (d_G, alpha).
     """
     raw_grid = results[f"{variant}_raw"]
     n_rows, n_cols = len(cells), len(DIST_NAMES)

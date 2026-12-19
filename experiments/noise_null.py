@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Recompute the structureless noise null used in Appendix D (review fix 2026-09-13).
+"""Recompute the structureless noise null used in Appendix D.
 
-The paper quotes D = 1.744 for "a structureless null of independent per-cell draws". The
-constant is hard-coded in the plotting scripts; this recomputes it with the reference
-protocol (log_paper/bias_gated_fractality.measure, as used by convergence_check.py, independent=True: fresh weights per cell)
-on the Appendix D graph and window: pair-close, F = 6, 96x96 grid, sigma_s in [0.02, 1.8],
-sigma_n in [0, 1.6/mu_max].
+The paper quotes D = 1.744 for a structureless null of independent per-cell draws, a constant that is hard-coded
+in the plotting scripts. This recomputes it with the reference protocol (log_paper/bias_gated_fractality.measure,
+as used by convergence_check.py, with independent=True: fresh weights per cell) on the Appendix D graph and window:
+pair-close, F = 6, 96x96 grid, sigma_s in [0.02, 1.8], sigma_n in [0, 1.6/mu_max].
 
 Usage:  python experiments/noise_null.py [--L 160] [--seeds 8]   -> iclr_out/noise_null.json
 """

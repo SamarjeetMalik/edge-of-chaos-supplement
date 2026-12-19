@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Empirical width exponent of the displacement (review fix, 2026-09-13).
+"""Empirical width exponent of the displacement.
 
-The paper said the displacement "decays like 1/F". Fit log(mean displacement) against
+Fit log(mean displacement) against
 log F over the widths at which every graph resolves (F >= 16), against the
 finite-width-corrected ray boundary sqrt((1 + 0.5632/F)^2 - 1/4). CI: 10,000 bootstrap
 resamples over graphs (whole graphs resampled, all widths kept together), fixed RNG.

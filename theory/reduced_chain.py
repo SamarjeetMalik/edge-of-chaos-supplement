@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Exact finite-width reduction of the MLP tangent exponent to a two-state Markov chain
-(2026-09-14, review round 5).
+(2026-09-14).
 
 Model (n = 1, A = [[2]], sigma_n = 1/4, so g = sigma_s^2 + 1/4; identical in law to the top block of a
 d-regular graph with node-uniform input). With post-activation y and tangent w at layer l, the next

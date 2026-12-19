@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Does the displacement persist at realistic widths? (review fix 2026-09-13)
+"""Does the displacement persist at larger widths?
 
-From e1_out/e1_width.json (L=160, S=8), over the finite-width-corrected ray boundary
-sqrt((1 + 0.5632/F)^2 - 1/4): per width F in {48, 128, 256} and per activation, the mean
-displacement with a 10,000-resample bootstrap CI over graphs, on all 24 graphs and on the 10
-TU benchmark graphs; plus, per graph, whether its own seed-group CI on the crossing lies
-entirely above the boundary.
+Reads e1_out/e1_width.json (L = 160, S = 8) and measures displacement over the finite-width-corrected ray boundary
+sqrt((1 + 0.5632/F)^2 - 1/4). For each width F in {48, 128, 256} and activation it reports the mean displacement
+with a 10,000-resample bootstrap CI over graphs, on all 24 graphs and on the 10 TU benchmark graphs, and counts the
+graphs whose own seed-group CI on the crossing lies entirely above the boundary.
 
 Usage:  python experiments/wide_width.py   -> iclr_out/wide_width.json
 """

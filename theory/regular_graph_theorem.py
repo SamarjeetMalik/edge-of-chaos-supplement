@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Numerical checks for the regular-graph / MLP theorem (2026-09-14, review round 4).
+"""Numerical checks for the regular-graph / MLP theorem.
 
 Theorem (claimed): phi odd, bounded, |phi'| <= phi'(0) = 1, phi'^2 non-increasing in |x|;
 A d-regular (or n = 1), H0 node-uniform, sigma_b >= 0. Then a.s.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""L3a: in what sense is the constant K/S sharp? (2026-09-25; pure Python, no numpy).
+"""In what sense is the constant K/S of lemma L3a sharp? (2026-09-25; pure Python, no numpy).
 
 The check in theory/l3a_contraction.py takes the minimum over rho of the slack (1 - r^2) - u(1 + (K/S) q rho^2), which is 0 at
 rho = 0 by construction, so it shows only that the bound never fails. This script measures the slack relative to the term the

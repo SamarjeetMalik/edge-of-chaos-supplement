@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Competing width laws for the displacement (2026-09-14, review round 4).
+"""Competing width laws for the displacement (2026-09-14).
 
 Data: e1_out/e1_width.json (24 graphs, L=160, S=8, F in {16,48,128,256}) on the exact
 finite-width baseline; r1_out (L=640, S=128, F in {16,32,64,128,256}, 4 graphs).

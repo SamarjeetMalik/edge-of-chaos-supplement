@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""E2 step 2 (EXPLORATORY, 2026-09-19): what does the box-counting appendix's S = 1024 level set consist of?
-Averaged chi field over the appendix's exact window (graph 'close', F = 6, L = 160, 96 x 96, sigma_s in
-[0.02, 1.8], sigma_n in [0, 1.6/mu]), 1024 realizations with a per-cell SE. The level set is extracted with the
-appendix's own sign_boundary and box_count_dimension. Each boundary pixel is then classified: RESOLVED if some
-4-neighbour has the opposite sign with both cells more than 2 SE from zero, otherwise UNRESOLVED (noise in a
-near-zero band). Pixels are also located by g = sigma_s^2 + mu^2 sigma_n^2 against C_lin (g = 1) and
-C_lin(F) (g = g_lin(6))."""
+"""E2 step 2 (exploratory, 2026-09-19): composition of the S = 1024 level set in the box-counting appendix.
+Averages the chi field over the appendix's window (graph 'close', F = 6, L = 160, 96 x 96, sigma_s in
+[0.02, 1.8], sigma_n in [0, 1.6/mu]) with 1024 realizations and a per-cell SE. The level set is extracted with the
+appendix's sign_boundary and box_count_dimension. Each boundary pixel is classified as resolved if some
+4-neighbour has the opposite sign with both cells more than 2 SE from zero, otherwise unresolved (noise in a
+near-zero band). Pixels are also located by g = sigma_s^2 + mu^2 sigma_n^2 relative to C_lin (g = 1) and
+C_lin(F) (g = g_lin(6)).
+"""
 import os, sys, json, math, numpy as np
 from scipy.special import digamma
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

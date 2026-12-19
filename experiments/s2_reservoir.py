@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""S2 Stage A (EXPLORATORY, not registered; approved as a pilot 2026-09-25): does a deep random message-passing reservoir with a
-trained linear readout work best near the finite-width crossing C_q(F), rather than at the linearized/mean-field edge?
+"""S2 Stage A (exploratory pilot, not registered): does a deep random message-passing reservoir with a trained linear
+readout work best near the finite-width crossing C_q(F), rather than at the linearized (mean-field) edge?
 
-Reservoir: H^{l+1} = phi(sigma_s H^l W_s^l + sigma_n (A/mu_max(G)) H^l W_n^l), sigma_n = 1/2, sigma_s^2 = g - 1/4 (the paper's
-graph-active ray), sigma_b = 0, node-uniform input H^0 = 1, fresh Gaussian weights per layer, shared by all graphs and all gains within a
-seed (common random numbers). Features: mean-pool of H^L, standardized across graphs. Readout: ridge regression on one-hot labels,
-10-fold stratified CV with lambda chosen by inner 5-fold CV. Gains g = g_lin(F) exp(s sqrt(3/F)), s in [-1, 4].
-Arms: tanh (test), linear (control 1: phi = id with per-layer renormalization; no crossing, but the operator mix still changes with g),
-shuffle (control 2: tanh on degree-preserving rewired graphs).
+Reservoir: H^{l+1} = phi(sigma_s H^l W_s^l + sigma_n (A/mu_max(G)) H^l W_n^l), sigma_n = 1/2, sigma_s^2 = g - 1/4
+(the paper's graph-active ray), sigma_b = 0, node-uniform input H^0 = 1, fresh Gaussian weights per layer, shared by
+all graphs and all gains within a seed (common random numbers).
+Features: mean-pool of H^L, standardized across graphs.
+Readout: ridge regression on one-hot labels, 10-fold stratified CV with lambda chosen by inner 5-fold CV.
+Gains: g = g_lin(F) exp(s sqrt(3/F)), s in [-1, 4].
+Arms: tanh (test); linear (control 1: phi = id with per-layer renormalization; no crossing, but the operator mix
+still changes with g); shuffle (control 2: tanh on degree-preserving rewired graphs).
+
 Usage: python experiments/s2_reservoir.py time | run [--procs 180] [--quick] | summary
 """
 import json, math, os, sys

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """E-d: an independent reimplementation of the paper's key crossings (written 2026-09-24 from the paper's equations only).
 
-Independence. Imports none of the paper's simulation code (gpu_field, verify, e1_width, reduced_chain). Different estimator:
+Independence. It imports none of the paper's simulation code (gpu_field, verify, e1_width, reduced_chain). Different estimator:
 Benettin-style long-depth exponent (tangent renormalized every layer, burn-in discarded), common random numbers across a fine
 bracket of gains, and a root of the realization-averaged exponent located by linear interpolation between bracket points (not a
 first sign change on a coarse grid). Different weight coupling for the MLP: W = sqrt(g/F) Z with Z shared across g (the paper uses

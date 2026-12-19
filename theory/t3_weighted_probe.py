@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""T3 scoping probe (EXPLORATORY, 2026-09-23). Conjecture qad bounds the quenched exponent on irregular graphs by
+"""Scoping probe for T3 (exploratory, 2026-09-23). Conjecture qad bounds the quenched exponent on irregular graphs by
     chi*_phi <= chi*_lin + 1/2 log m_bar,   m_bar = UNIFORM node average of E[phi'(Z)^2]   (the certificate's form).
 The one-step gain is a weighted average of phi'^2 with weights u_ia^2/||u||^2, i.e. weighted by WHERE THE TANGENT IS.
 Candidate sharper forms, with m_i = late-layer E[phi'(Z_i.)^2] at node i:

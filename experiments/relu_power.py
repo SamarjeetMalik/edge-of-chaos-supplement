@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Registered POWER FOLLOW-UP of the ReLU check at F = 1024 (pre-registration: experiments/PREREG_relu_power.md).
+"""Registered power follow-up of the ReLU check at F = 1024 (pre-registration: experiments/PREREG_relu_power.md).
 Identical estimator and rule to experiments/relu_confirm.py; only the sample size and the seeds change: 200 fresh seeds x 63000 layers
 (3.5x the first run's 3.6M layers). Usage: python experiments/relu_power.py run [--procs 200] | analyze"""
 import json, math, os, sys

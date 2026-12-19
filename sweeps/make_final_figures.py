@@ -3,8 +3,9 @@
 Final figures, from the graph-active-ray sweeps.
 
   fig10_displacement  measured crossing vs the linearized conic across 17 graphs
-  fig11_activations   max chi* by activation with bootstrap CIs -- the
-                      differences are real, and no derivative statistic orders them
+  fig11_activations   max chi* by activation with bootstrap CIs; the
+                      differences are resolved, and no derivative statistic
+                      orders them
   fig12_phasemap      crossing / no-crossing over (L, F): width-only, depth-independent
 
 Usage:  python make_final_figures.py
@@ -24,8 +25,7 @@ V2 = json.load(open(os.path.join(_HERE, "data", "verify2.json")))
 C_MEAS, C_TRUTH, C_NULL = "#0072B2", "#D55E00", "#666666"
 C_POS, C_NEG = "#009E73", "#CC79A7"
 
-# Display names (review fix 2026-09-13): "repo-*" was internal jargon. The three are
-# graph a of the frozen effective-resistance-stratified benchmark pairs
+# Display names for the "repo-*" keys. The three are graph a of the frozen effective-resistance-stratified benchmark pairs
 # (linear_boundary.REPO_PAIRS). Data files keep the original keys.
 DISPLAY = {"repo-close": "pair-close", "repo-middle": "pair-mid", "repo-far": "pair-far"}
 
@@ -40,8 +40,8 @@ plt.rcParams.update({
     "figure.dpi": 200, "savefig.bbox": "tight",
     # Type 42 = TrueType. Matplotlib defaults to Type 3, which embeds glyphs
     # under /uniXXXX names: the text is then neither extractable nor searchable
-    # and renders as broken glyph codes in some viewers. Six figures shipped that
-    # way (fig1-fig6). Many venues also disallow Type 3 at camera-ready.
+    # and renders as broken glyph codes in some viewers. Many venues also
+    # disallow Type 3 at camera-ready.
     "pdf.fonttype": 42, "ps.fonttype": 42,
 })
 
@@ -53,13 +53,13 @@ def fig10_displacement():
     x = np.arange(len(rows))
     meas = [r["tanh_crossings"][0] for r in rows]
     lin = [r["linear_crossings"][0] if r["linear_crossings"] else np.nan for r in rows]
-    # 2026-09-19: the S=32 first sign change fired early on noise in 11/17 graphs (E2). Converged crossings,
-    # S doubled until the averaged field changes sign exactly once, from theory_out/e2_step4_converged.json.
+    # The S=32 first sign change is triggered early by noise in 11/17 graphs (E2). Converged crossings
+    # (S doubled until the averaged field changes sign exactly once) are from theory_out/e2_step4_converged.json.
     CONV = json.load(open(os.path.join(os.path.dirname(_HERE), "theory_out", "e2_step4_converged.json")))
     conv = [CONV[r["graph"]]["crossing"] for r in rows]
 
-    # 4.4in wide: at 0.72\linewidth in the paper this prints near native size (the
-    # 6.4in version shrank 8pt text to ~5pt once the legend moved above the axes).
+    # 4.4in wide: at 0.72\linewidth in the paper this prints near native size, so
+    # 8pt text stays legible.
     fig, ax = plt.subplots(figsize=(4.4, 2.2))
     # The finite-width law corrects the conic RADIUS (boundary_extensions.py:139,
     # "RHS gain sigma_crit(F)^2"), so on the graph-active ray (mu^2 sn^2 = 1/4) the
@@ -80,7 +80,7 @@ def fig10_displacement():
     ax.set_ylabel(r"crossing $\sigma_{\mathrm{s}}^\star$")
     ax.set_ylim(0.75, 1.95)
     ax.set_xlim(-0.6, len(rows) - 0.4)
-    # Legend ABOVE the axes: inside, it sat on the PROTEINS-0 marker at 1.67.
+    # Legend above the axes: inside, it covers the PROTEINS-0 marker at 1.67.
     ax.legend(frameon=False, ncol=2, loc="lower left", bbox_to_anchor=(0.0, 1.0),
               handlelength=1.6, columnspacing=1.2, borderaxespad=0.1, fontsize=6.5)
     ax.tick_params(axis="x", labelsize=6)
@@ -104,8 +104,8 @@ def fig11_activations():
     cols = [C_POS if r[n]["significant"] else C_NEG for n in names]
     # Derivative tail phi'(20). The stored tanh value is 0.0 because it was computed as
     # 1 - tanh(20)^2, which underflows in float64; the true value is
-    # sech^2(20) = 4e^{-40}/(1+e^{-40})^2 = 1.7e-17 (review fix 2026-09-13). The other
-    # four stored values are correct to the digits printed.
+    # sech^2(20) = 4e^{-40}/(1+e^{-40})^2 = 1.7e-17. The other four stored values
+    # are correct to the digits printed.
     g3 = {row["activation"]: row["phi_prime_tail"] for row in S3["G3"]["rows"]}
     x20 = 20.0
     tails = {n: g3[n] for n in names}
@@ -124,7 +124,7 @@ def fig11_activations():
     ax.set_xticks(x); ax.set_xticklabels(names)
     ax.set_ylabel(r"$\max\ \chi^\star$ over $\sigma_{\mathrm{s}}$  ($F=6$)")
     ax.set_ylim(-0.040, 0.082)
-    # Key text in the upper RIGHT: the upper left sat under the erf bar and error bar.
+    # Key text upper right: the upper left is under the erf bar and error bar.
     ax.text(0.98, 0.96, "green: CI lies above 0", transform=ax.transAxes,
             fontsize=6.5, va="top", ha="right", color=C_POS)
     ax.text(0.98, 0.87, r"below each bar: tail $\phi'(20)$", transform=ax.transAxes,

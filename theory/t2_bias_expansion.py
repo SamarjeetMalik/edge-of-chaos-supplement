@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""T2/E3 (2026-09-19): the O(1/F) coefficient of the exponent at sigma_b > 0 (simple root), from the exact chain.
+"""The O(1/F) coefficient of the exponent at sigma_b > 0 (simple root), from the exact chain.
 
 Expansion (derived in the step function of theory/reduced_chain.py): 2 chi* = log G(g) + a(g)/F + o(1/F), where
 G(g) = g S(q*) is the mean-field gain at the fixed point q* = g P(q*) + sigma_b^2, and a = a_samp + a_align + a_state:
@@ -54,8 +54,8 @@ def chain_2chi(g, sb, F, L=400000, burn=2000, seeds=(1, 2, 3, 4)):
                         x=rng.standard_normal((1, F)), e=rng.standard_normal((1, F)))
             if l >= burn:
                 acc += math.log(g * r["B"][0] / F)            # 2 chi by definition: E log ||w'||^2/||w||^2, NO control
-                # (2026-09-19: an earlier version subtracted log(S_zeta/F) as a 'zero-mean control'. It is not zero-mean:
-                #  its mean is 2 gamma_F ~ -1/F, which shifted F*2chi by ~ +1. Only log(S_zeta/S_x) is zero-mean.)
+                # log(S_zeta/F) is not a zero-mean control variate: its mean is 2 gamma_F ~ -1/F, which would shift
+                # F*2chi by about +1. Only log(S_zeta/S_x) is zero-mean.
             q, rho = r["q"], r["rho"]
         vals.append(acc / L)
     v = np.array(vals); return float(v.mean()), float(v.std(ddof=1) / math.sqrt(len(v)))

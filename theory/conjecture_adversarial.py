@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Adversarial search for violations of Conjecture 1 on irregular graphs (2026-09-14).
 
-Conjecture 1: chi_phi <= chi_lin(F) + 1/2 log mbar, with chi_lin(F) now EXACT
+Conjecture 1: chi_phi <= chi_lin(F) + 1/2 log mbar, with chi_lin(F) exact
 (1/2 log g + 1/2(digamma(F/2) - log(F/2)), proved for every symmetric A) and mbar the realized
 node- and channel-averaged phi'(Z)^2. Proved for n = 1 and regular graphs with uniform input;
 this probes where it is not proved: hub-dominated and heterogeneous graphs, very small F

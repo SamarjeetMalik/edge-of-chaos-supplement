@@ -1,22 +1,14 @@
 #!/usr/bin/env python3
 """
-ogb_molpcba_tracking.py -- second large-scale GRAPH-level benchmark.
+ogb_molpcba_tracking.py -- second large-scale graph-level benchmark (ogbg-molpcba).
 
-WHY molpcba AND NOT ogbn-arxiv / ogbn-products
-----------------------------------------------
-Reviewers suggested ogbn-arxiv or ogbn-products. Those belong to OGB's
-*nodeproppred* family: each is a SINGLE graph used for node classification
-(arxiv: 1 graph, 169,343 nodes; products: 1 graph, 2.4M nodes).
+The analysis correlates a graph distance d_G(G1,G2) with the trained representation distance
+||z(G1)-z(G2)|| over pairs of graphs, so it needs a graph-level (ogbg-*) dataset. The OGB
+node-level datasets (ogbn-arxiv: 1 graph, 169,343 nodes; ogbn-products: 1 graph, 2.4M nodes)
+have a single graph and therefore no pairs. ogbg-molpcba has 437,929 graphs, about 10x the
+41,127 of ogbg-molhiv. Only the first --cap graphs are parsed.
 
-Our methodology measures, for PAIRS of graphs (G1,G2), the correlation between a
-graph distance d_G(G1,G2) and the trained representation distance ||z(G1)-z(G2)||.
-With a single graph there are no pairs, so d_G is undefined and the analysis simply
-cannot be run -- this is a property of the task level, not a gap in our evaluation.
-
-The correct way to scale up is a larger GRAPH-level (ogbg-*) benchmark. We therefore
-add ogbg-molpcba: 437,929 graphs, ~10x the 41,127 of ogbg-molhiv already reported.
-
-    python ogb_molpcba_tracking.py --seeds 42,7,13
+    python experiments/ogb_molpcba_tracking.py --seeds 42,7,13
 """
 import argparse
 import gzip
@@ -93,7 +85,7 @@ def load(cap=600, min_nodes=10, seed=20260713):
         cc = max(nx.connected_components(G), key=len)
         H = nx.convert_node_labels_to_integers(G.subgraph(cc).copy())
         if H.number_of_nodes() >= min_nodes and gi < len(labs) and labs[gi] is not None:
-            out.append((H, labs[gi]))   # real molpcba task-0 label, so we can TRAIN
+            out.append((H, labs[gi]))   # molpcba task-0 label, used for training
     rng = np.random.default_rng(seed)
     rng.shuffle(out)
     return out, len(nnodes)
@@ -121,7 +113,7 @@ def main():
     for s in [int(x) for x in a.seeds.split(",")]:
         torch.manual_seed(s)
         m = tv.MPNN(32, 5, ncls, arch="gin").to(tv.DEVICE)
-        _, _, acc = tv.train(m, data[:a.n_train], 32, a.epochs)   # TRAINED, as molhiv
+        _, _, acc = tv.train(m, data[:a.n_train], 32, a.epochs)   # trained, as for molhiv
         rhos = tv.phase_analysis(m, pool, 32)
         accs.append(acc)
         for k in allr:

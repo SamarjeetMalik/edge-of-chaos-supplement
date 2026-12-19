@@ -43,8 +43,8 @@ RC = {
     "figure.dpi": 200, "savefig.bbox": "tight",
     # Type 42 = TrueType. Matplotlib defaults to Type 3, which embeds glyphs
     # under /uniXXXX names: the text is then neither extractable nor searchable
-    # and renders as broken glyph codes in some viewers. Six figures shipped that
-    # way (fig1-fig6). Many venues also disallow Type 3 at camera-ready.
+    # and renders as broken glyph codes in some viewers. Many venues also
+    # disallow Type 3 at camera-ready.
     "pdf.fonttype": 42, "ps.fonttype": 42,
 }
 plt.rcParams.update(RC)
@@ -93,10 +93,7 @@ def fig1_conic(d):
 def fig2_speckle(d):
     """Pixels and components vs S, against the analytic values.
 
-    Review fix 2026-09-13: the left panel carried a single y tick (10^3), the S=1
-    markers were half-clipped at the top edge, and a grid style differed from every
-    other figure. Now: labelled ticks spanning the data and the analytic line, 15%
-    log-padding top and bottom, no grid.
+    Ticks span the data and the analytic line, with log padding above and below so that end markers are not clipped.
     """
     from matplotlib.ticker import FixedLocator, NullLocator, FuncFormatter
     # an imported module (linear_boundary) switches the global style at import

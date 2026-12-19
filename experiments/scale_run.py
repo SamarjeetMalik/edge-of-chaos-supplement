@@ -1,33 +1,32 @@
 #!/usr/bin/env python3
-"""R30: the scale run. Registered in experiments/PREREG_scale.md on 2026-08-31.
+"""Scale run at larger graph size. Registered in experiments/PREREG_scale.md on 2026-08-31.
 
-Two corners are genuinely empty rather than merely unreported: F = 64 exists nowhere
-above n = 32, and nothing at all exists above n = 97. This fills both.
+Two settings had no data: F = 64 above n = 32, and any width above n = 97.
 
-CONFIRMATION, NOT DISCOVERY. analyze_by_size.py already showed from data on disk that
+This run is confirmatory. analyze_by_size.py had already shown, from existing data, that
 the displacement does not shrink with graph size over the range the corpus covers
 (n >= 48 gives +30.0% at F=16 and +6.7% at F=256, against +30.6% and +6.8% pooled).
-S1-S3 are registered before this ran; S2 failing low is a real scope limit on the
-headline and gets reported as one.
+Predictions S1-S3 were registered before this ran; a low-side failure of S2 is a scope
+limit on the main result and is to be reported as one.
 
-CPU, NOT GPU, and the reason is scientific. The Q0 gate asserts bit-identical agreement
-with the reference implementation (max|delta| = 0.000e+00). GPU BLAS uses a different
-reduction order, so the gate would degrade to "agrees to ~1e-12", and that wording is
-load-bearing in body.tex, appendix.tex and aidisclosure.tex. float32 was never a
-candidate: this project has measured chi^L-amplified float32 error of 2.4 against a
-float64 truth of 1e-9, three separate times.
+The run uses CPUs. The Q0 gate asserts bit-identical agreement with the reference
+implementation (max|delta| = 0.000e+00), and the paper states this. GPU BLAS uses a
+different reduction order, so on a GPU the gate would only hold to about 1e-12. float32
+was not used: this project has measured chi^L-amplified float32 error of 2.4 against a
+float64 truth of 1e-9 on three occasions.
 
-NOTHING IS PORTED. The estimator, the field and the reference are imported verbatim from
-the attached sources. A hand-copy risks an ulp of drift, and an ulp voids Q0.
+The estimator, the field and the reference are imported unchanged from the attached
+sources; nothing is ported, since a one-ulp difference would void Q0.
 
-PROVENANCE OF THIS FILE AND OF iclr_out/scale_run/cells.jsonl (added 2026-11-11).
-Everything above this paragraph is the registered run script's own header, unchanged.
+Provenance of this file and of iclr_out/scale_run/cells.jsonl (added 2026-11-11).
+The text above is the registered run script's header, since condensed.
 The first hosted session (84-cell grid) finished 4 cells in its 12 h limit; the
 amendment of 2026-09-02 then reduced the grid to the 28 cells below. That reduced grid
 was first run to completion on 2026-11-09, on 8 CPU cores, and the 28 records in
 iclr_out/scale_run/cells.jsonl are the output of that run, unedited. The submitted
 version of the paper did not report it.
-This file differs from the script that produced those records in three places only:
+Apart from comments and docstrings, this file differs from the script that produced
+those records in three places only:
   (1) _find_src() reads the sources from this directory tree instead of searching a
       mounted source bundle;
   (2) the output directory is $SCALE_OUT (default iclr_out/scale_run_rerun, so a rerun
@@ -50,8 +49,8 @@ import os
 import sys
 import time
 
-# Threads pinned BEFORE numpy loads. The hosted session gave ~4 vCPU and oversubscription
-# hurts more there than on a 32-core box; every worker is single-threaded by design.
+# Pin threads before numpy loads. The hosted session had about 4 vCPU; every worker is
+# single-threaded to avoid oversubscription.
 for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
            "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
     os.environ[_v] = "1"
@@ -81,25 +80,24 @@ OUT = os.environ.get("SCALE_OUT", os.path.join(os.path.dirname(SRC), "iclr_out",
 os.makedirs(OUT, exist_ok=True)
 CKPT = os.path.join(OUT, "cells.jsonl")
 
-# NARROWED 2026-09-02, recorded in PREREG_scale_amendment.md BEFORE this run.
-# The 84-cell grid completed 4 cells in a 12 h session. F = 64 is the corner the
-# registration exists for: S1 is a claim at F = 64, S2 predicts the large-n band at
-# F = 64, and S3 does not depend on width. F = 128 and F = 256 were supporting
-# breadth and are already reported on n >= 48 (+10.1% and +6.7%).
+# Grid narrowed on 2026-09-02, recorded in PREREG_scale_amendment.md before this run,
+# after the 84-cell grid completed only 4 cells in a 12 h session. S1 is a claim at
+# F = 64, S2 predicts the large-n band at F = 64, and S3 does not depend on width.
+# F = 128 and F = 256 are already reported on n >= 48 (+10.1% and +6.7%).
 WIDTHS = [64]
 ACTS = ["tanh", "erf"]
-L, S = 160, 32                   # registered; S = 32 is not negotiable down
+L, S = 160, 32                   # registered; S is not to be reduced
 N_LO, N_HI = 48, 97              # the corpus band
-N_BIG_LO, N_BIG_HI = 100, 200    # the band that has never been measured
+N_BIG_LO, N_BIG_HI = 100, 200    # no earlier measurements in this range
 PROCS = max(1, int(os.environ.get("SCALE_PROCS", os.cpu_count() or 4)))
 
 
 def synthetic():
     """Six families at n in [100, 200], generated in-script so no dataset is needed.
 
-    star and wheel are the S3 CONTROL, not filler: the registration predicts they lose
-    the crossing while trees, BA, WS and ER retain it, because what removes a crossing
-    is degree concentration and not size.
+    star and wheel are the S3 control: the registration predicts they lose the crossing
+    while trees, BA, WS and ER retain it, because degree concentration, not size,
+    removes a crossing.
     """
     out = []
     mk = [("ba-n120-m3", nx.barabasi_albert_graph(120, 3, seed=42)),
@@ -124,7 +122,7 @@ def synthetic():
 def main():
     t0 = time.time()
 
-    # ---- Q0 first. If this is not exactly zero, no number below is usable. -------
+    # ---- Q0: bit-identity with the reference. A nonzero value voids the run. ------
     A0 = nx.to_numpy_array(nx.cycle_graph(8))
     dev = q0(A0, 6)
     print("Q0 bit-identity vs reference: %.3e  -> %s" % (dev, "PASS" if dev == 0.0 else "FAIL"),
@@ -164,10 +162,9 @@ def main():
                 if (g["graph"], act, F) in done:
                     continue
                 specs.append((g["g6"], g["graph"], g["mu_max"], act, F, L, S))
-    # SHORTEST first, changed 2026-09-02. Longest-first is right for a grid that
-    # completes and wrong for one that is truncated: it spent an entire session on the
-    # four most expensive cells and returned 4 of 84. Cheapest first means a second
-    # truncation costs the expensive tail rather than the whole grid.
+    # Cheapest cells first (changed 2026-09-02 from longest-first, under which a
+    # truncated session returned only 4 of 84 cells), so truncation loses only the
+    # most expensive cells.
     specs.sort(key=lambda s: len(s[0]) * s[4])
     print("\n%d cells to run on %d procs, L=%d S=%d, seeds=%d\n"
           % (len(specs), PROCS, L, S, len(SEEDS)), flush=True)

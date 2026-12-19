@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 atlas_arch_init.py -- at-initialization propagation/spectral-distance correlation
-on the n=6 atlas, across GIN / GraphSAGE / GCN (reviewer: don't report GCN alone).
+on the n=6 atlas, for several message-passing architectures (see the arch tuple in main()).
 
 For each architecture, a random net's pairwise output separation ||z(G1)-z(G2)||
 (8 weight draws, representative regime) is Spearman-correlated with the spectral

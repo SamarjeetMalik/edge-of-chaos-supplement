@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact mean-field identity behind Proposition 3 and the double root (2026-09-14, review round 5).
+"""Exact mean-field identity behind Proposition 3 and the double root (2026-09-14).
 
 With psi(x) = phi(x)/x and X ~ N(0, q), Stein's lemma E[X h(X)] = q E[h'(X)] applied to h = X psi^2 gives
         q E[phi'(X)^2] - E[phi(X)^2] = q E[X^2 psi'(X)^2]            (identity I)

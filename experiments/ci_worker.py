@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ci_worker.py -- one the cluster GPU worker for the across-seed tracking CIs.
+ci_worker.py -- cluster GPU worker for the across-seed tracking CIs.
 
 Env: WID (worker index), NW (num workers), GPU (cuda index). Each worker takes
 jobs[WID::NW] from the seed x dataset x arch grid, retrains, and appends the

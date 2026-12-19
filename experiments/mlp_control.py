@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""MLP control for the width sweep (2026-09-14, review round 4).
+"""MLP control for the width sweep (2026-09-14).
 
-Question: is the finite-width displacement a graph effect, or does a width-F MLP with
-the same gain show it too? A single node with A = [[2]] on the graph-active ray
-(sigma_n = 1/(2*2)) is an MLP with gain g = sigma_s^2 + 1/4, i.e. the same gain family as
-every graph on the ray. For a d-regular graph with node-uniform input the forward pass is
-exactly this MLP (Proposition in paper), so this also stands for all regular graphs.
+Tests whether a width-F MLP with the same gain shows the finite-width displacement seen on
+graphs. A single node with A = [[2]] on the graph-active ray (sigma_n = 1/(2*2)) is an MLP
+with gain g = sigma_s^2 + 1/4, the same gain family as every graph on the ray. For a
+d-regular graph with node-uniform input the forward pass is exactly this MLP (Proposition in
+the paper), so this also covers all regular graphs.
 
 Protocol copied from experiments/e1_width.py so the numbers are comparable:
 grid sigma_s = linspace(0.3, 3.0, 100), L = 160, 8 seed groups x S = 8, first sign change
 of each group's averaged curve, bootstrap over groups; displacement over the finite-width
-boundary, reported against BOTH the interpolation 1+0.5632/F and the exact digamma law.
+boundary, reported against both the interpolation 1+0.5632/F and the exact digamma law.
 
 Usage: python experiments/mlp_control.py  -> iclr_out/mlp_control.json
 """
@@ -37,9 +37,9 @@ def fw_exact(F):
 def main():
     A = np.array([[2.0]]); sn = np.array([0.25]); ss = np.linspace(0.3, 3.0, 100)
     out = {"protocol": "e1_width: res=100 on [0.3,3], L=160, 8 groups x S=8", "rows": []}
-    # 2026-11-11: this loop used to read ("tanh", "linear"). growth_field_act has never had a linear branch, so the script
-    # raised ValueError after printing the tanh rows and never wrote its output file. The tanh rows are what the paper uses
-    # (no crossing at F = 4, 6). The linear control for this protocol is in scaling_study.py. Only the tanh arm is run here.
+    # Only the tanh arm is run: growth_field_act has no linear branch (a "linear" entry here, removed 2026-11-11, raised
+    # ValueError before the output file was written). The paper uses the tanh rows (no crossing at F = 4, 6). The linear
+    # control for this protocol is in scaling_study.py.
     for act in ("tanh",):
         for F in WIDTHS:
             per = []

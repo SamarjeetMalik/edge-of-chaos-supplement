@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Why Figure 1's first crossings fall outside Figure 2's transition bands (review 2026-09-13).
+"""Why Figure 1's first crossings fall outside Figure 2's transition bands.
 
 Both use L=160, F=6, S=32, seeds range(32). Three facts, each checked here:
   1. The 1-D ray sweep is reproduced exactly by sweeps/verify.growth_field.

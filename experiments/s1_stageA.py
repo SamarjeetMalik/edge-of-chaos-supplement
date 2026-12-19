@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""S1 Stage A (EXPLORATORY, PLAN_2028_SCORE.md): which statistic computed AT INITIALIZATION predicts where S-e2's training collapses?
+"""S1 Stage A (exploratory): which statistic computed AT INITIALIZATION predicts where S-e2's training collapses?
 
 The networks are exactly S-e2's: se_train.build_split(F, L = 4F, seed, g), with g = se2_sweep.gain(F, s) on se2_sweep.S_GRID
 (15 gains, s = nu sqrt(F/3) in [-0.5, 3]), the 8 evaluation seeds se_train.SEEDS, and MNIST PCA-64 from se_train.data. No

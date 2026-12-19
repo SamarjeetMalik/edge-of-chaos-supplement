@@ -1,20 +1,15 @@
 #!/usr/bin/env python3
-r"""R6: does the state-tangent alignment predict the certificate slack?
+r"""Does the state-tangent alignment predict the certificate slack?
 
 The alignment is the obstruction to the per-step factorization that would prove
-Conjecture 1. If it also PREDICTS how much slack a cell has, it is a mechanism;
-if it does not, it is a structural obstruction that happens not to vary usefully.
-Either answer is worth reporting; the review asked for the scatter either way.
+Conjecture 1. This script tests whether it also predicts how much slack a cell has.
 
-The join was previously impossible: alignment was measured on graph_zoo()'s 17
-graphs and the certificate on the first 40 of e8_corpus.json, and the two label
-sets share nothing. theory/state_tangent_alignment.py now takes --corpus, so both
-sit on the same graphs.
+Both quantities must be measured on the same graphs: run
+theory/state_tangent_alignment.py with --corpus on the certificate's corpus.
 
-Note the shapes differ: alignment is per-GRAPH, slack is per-(graph, activation),
-so each alignment value is broadcast across 5 cells. Correlations are reported
-both per-cell and per-graph (slack averaged within a graph) because the per-cell
-version has an inflated n.
+Alignment is per graph and slack is per (graph, activation), so each alignment value is
+broadcast across 5 cells. Correlations are reported per cell and per graph (slack
+averaged within a graph), because the per-cell n is inflated.
 
 Usage:  python experiments/analyze_alignment_slack.py
 """
@@ -77,7 +72,7 @@ def main():
     print(f"per-graph (n={len(g)}): corr(alignment, mean slack) = {r_graph:+.3f} "
           f"[{lo2:+.3f}, {hi2:+.3f}]")
 
-    # mu_max is the known confound: slack already correlates with it at -0.401.
+    # mu_max is a known confound: slack already correlates with it at -0.401.
     r_mu = float(np.corrcoef(mu, y)[0, 1])
     r_am = float(np.corrcoef(x, mu)[0, 1])
     print(f"\nconfound check: corr(mu_max, slack) = {r_mu:+.3f}, "

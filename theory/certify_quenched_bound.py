@@ -1,34 +1,24 @@
 #!/usr/bin/env python3
-"""
-W1 -- the numerical certificate for the quenched bound, now shipped as a CONJECTURE.
+"""Numerical certificate for the conjectured quenched bound
 
-DECISION RECORD. `PLAN_iclr2027.md` W1 set a pre-registered fallback: "If no proof lands:
-demote to a conjecture with a numerical certificate -- the bound stated, verified to hold
-on 40/40 graphs x 5 activations with CIs, and labelled a conjecture in the theorem
-environment. Under no circumstance does an unproved statement ship as a theorem."
-Decision date was Sep 1. **Taken 2026-08-15**, on the evidence below and in
-`theory/state_tangent_alignment.py`:
+        chi*_phi  <=  chi*_lin  +  (1/2) log E[phi'(Z)^2].
 
-  * The target is the eps = 0 form, STRONGER than Remark 3's conjecture:
-        chi*_phi  <=  chi*_lin  +  (1/2) log E[phi'(Z)^2]
-  * The obstruction is now located exactly -- the STATE-TANGENT ALIGNMENT
-    Cov(Z_ia, u_ia) = (1/F)[ss^2 <H_i,v_i> + sn^2 <(AH)_i,(Av)_i>] -- and it is NOT
-    small: corpus mean 0.269, worst case 0.844. A factorization proof must carry it as a
-    leading-order term, which is research, not a fallback.
+The bound is stated as a conjecture, not a theorem, because it is unproved. PLAN_iclr2027.md (W1) fixed this
+fallback in advance: without a proof, state the bound as a conjecture with a numerical certificate (verified on
+40 graphs x 5 activations with CIs). The decision was taken on 2026-08-15.
 
-So: conjecture + certificate. This script IS the certificate.
+This is the eps = 0 form, stronger than the conjecture of Remark 3. The obstruction to a proof is the
+state-tangent alignment (theory/state_tangent_alignment.py),
+    Cov(Z_ia, u_ia) = (1/F)[ss^2 <H_i,v_i> + sn^2 <(AH)_i,(Av)_i>],
+which is not small (corpus mean 0.269, worst case 0.844), so a factorization proof would have to carry it at
+leading order.
 
-WHAT IS CERTIFIED, per (graph, activation) cell:
-
-        slack  :=  chi*_phi - chi*_lin - (1/2) log E[phi'(Z)^2]   <=  0
-
-with chi*_lin the identity activation measured on the SAME graph at the SAME operating
-point, E[phi'(Z)^2] measured under the MEASURED late-layer state law (not mean field --
-mean field is biased at F = 6), 8 seed-groups, and a 95% bootstrap CI on the slack.
-
-A cell CERTIFIES iff the CI upper bound is < 0. Cells whose CI straddles 0 are reported
-as unresolved, NOT as violations, and cells with a CI entirely above 0 are violations and
-would refute the conjecture.
+For each (graph, activation) cell the certified quantity is
+        slack := chi*_phi - chi*_lin - (1/2) log E[phi'(Z)^2]  <=  0,
+with chi*_lin measured with the identity activation on the same graph at the same operating point, and
+E[phi'(Z)^2] measured under the late-layer state law (not mean field, which is biased at F = 6), over 8 seed
+groups with a 95% bootstrap CI on the slack. A cell certifies iff the CI upper bound is < 0. A CI straddling 0 is
+reported as unresolved; a CI entirely above 0 is a violation and would refute the conjecture.
 
 Usage:
     python theory/certify_quenched_bound.py --selftest
@@ -73,13 +63,13 @@ SIGMA_S, F_DEF, L_DEF, S_DEF = 1.5, 6, 160, 8
 def field_and_state(A, ss, sn, L, F, seed, act):
     """chi* and the late-layer E[phi'(Z)^2] at a single cell.
 
-    Structurally identical to sweeps/verify.growth_field so that act='tanh'
-    reproduces the validated reference bit-for-bit -- asserted by q0().
+    Structurally identical to sweeps/verify.growth_field, so that act='tanh' reproduces the validated reference
+    bit for bit (checked by q0()).
     """
-    # The operation ORDER and array SHAPES mirror growth_field / tangent_growth_grid
-    # exactly -- a batch axis of length 1 and the same einsum signatures. Using the
-    # obvious `H @ Ws` instead takes a different BLAS path and differs in the last ulp
-    # (2.8e-17), which fails the house rule that Q0 be BIT-identical, not merely close.
+    # Operation order and array shapes mirror growth_field / tangent_growth_grid: a
+    # batch axis of length 1 and the same einsum signatures. `H @ Ws` takes a
+    # different BLAS path and differs in the last ulp (2.8e-17), which would break
+    # the bit-identity check in q0().
     phi, dphi = ACTIVATIONS[act]
     n = A.shape[0]
     rng = np.random.default_rng(seed)

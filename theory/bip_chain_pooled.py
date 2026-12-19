@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Post hoc (2026-09-24): the bipartite exact-chain C_q, pooled.
 
-The paper's bipartite chain displacements (1.67, 0.92, 0.42% at F = 256, 512, 1024; 0.22% at 2048) average per-seed FIRST sign
-changes over 8 seeds (reduced_chain.true_mode --bip). E-f showed that estimator is biased low on flat fields, and the bipartite
-field is flat (Theorem 3(i): 2F chi = F nu^2/3 + o(1) across the window). This reruns the same chain with the same grid, L and
-burn-in: the first 8 seeds are true_mode's, so the per-seed statistic reproduces the stored values, and 24 more give 32. It
-reports both the per-seed mean (as printed) and the pooled crossing (mean field first) with a bootstrap over seeds.
+The paper's bipartite chain displacements (1.67, 0.92, 0.42% at F = 256, 512, 1024; 0.22% at 2048) average per-seed first
+sign changes over 8 seeds (reduced_chain.true_mode --bip). The E-f audit showed that estimator is biased low on flat fields,
+and the bipartite field is flat (Theorem 3(i): 2F chi = F nu^2/3 + o(1) across the window). This reruns the same chain with
+the same grid, L and burn-in: the first 8 seeds are true_mode's, so the per-seed statistic reproduces the stored values, and
+24 more give 32. Reports both the per-seed mean (as printed) and the pooled crossing (mean field first) with a bootstrap
+over seeds.
 Usage: python theory/bip_chain_pooled.py [--procs 32]  -> theory_out/bip_chain_pooled.json
 """
 import json, math, os, sys

@@ -1,29 +1,21 @@
 #!/usr/bin/env python3
-"""
-E8 corpus staging -- select >= 40 graphs that can actually separate pi from mu_max.
+"""Select a graph corpus (at least 40 graphs) that can separate pi from mu_max.
 
-WHY THIS EXISTS.  The 17-graph pilot (theory/RESULT_spread.md) returned
-corr(pi, mu_max) = -0.884, just inside the 0.9 threshold at which
-experiments/PREREG_spread.md section 8 declares the test void.  The cause is algebraic,
-not accidental:
+The 17-graph pilot (theory/RESULT_spread.md) gave corr(pi, mu_max) = -0.884, just inside the 0.9 threshold at
+which experiments/PREREG_spread.md section 8 declares the test void. The cause is algebraic:
 
     pi = ||A||_F^2 / (n mu_max^2) = 2m / (n mu_max^2) = dbar / mu_max^2 = r / mu_max
 
-with  r := dbar / mu_max  in (0, 1],  r = 1 iff the graph is regular
-(mu_max >= dbar always, by Perron-Frobenius / Rayleigh on the all-ones vector).
+with r := dbar / mu_max in (0, 1], and r = 1 iff the graph is regular (mu_max >= dbar, by the Rayleigh quotient of
+the all-ones vector). So pi is 1/mu_max modulated by r. On the pilot corpus r spans only [0.698, 0.964] (all 17
+graphs are near-regular), so pi and 1/mu_max cannot be told apart.
 
-So pi is NOT a free variable: it is 1/mu_max modulated by r.  On the existing corpus
-r spans only [0.698, 0.964] -- every one of the 17 graphs is near-regular -- so pi is
-little more than a reparametrization of 1/mu_max and the two cannot be told apart.
+The corpus therefore has to span r, not just the spectral radius. Hub-dominated graphs (stars, double stars,
+lollipops, barbells, high-m preferential attachment) push r well below 0.5; regular graphs (cycles, random
+d-regular, complete, hypercube, circulant) have r = 1. The selection is stratified over (mu_max bin) x (r bin), so
+the two are crossed by construction. No crossing measurement is read by this script.
 
-**The lever is r.**  E8 must span the regularity ratio, not just the spectral radius.
-Hub-dominated graphs (stars, double stars, lollipops, barbells, high-m preferential
-attachment) push r well below 0.5; regular graphs (cycles, random d-regular, complete,
-hypercube, circulant) pin it at exactly 1.  Crossing r against mu_max makes the design
-factorial instead of confounded.
-
-The selection below is stratified over (mu_max bin) x (r bin) -- crossed by construction,
-not by search over outcomes.  No crossing measurement is read by this script.
+Output: <out>/e8_corpus.json
 
 Usage:
     python experiments/e8_corpus.py --stage [--target 48] [--out e8_out]
@@ -45,7 +37,7 @@ sys.path.insert(0, os.path.join(_ROOT, "theory"))
 from kronecker_spread import graph_zoo, spectral_functionals  # noqa: E402
 
 TUDATA = os.path.join(_ROOT, "_tudata")
-N_LO, N_HI = 8, 100          # plan: corpus widened to n ~ 100
+N_LO, N_HI = 8, 100          # node-count range of the corpus
 SEED = 7
 
 
@@ -66,7 +58,7 @@ def _ok(G):
 
 
 def synthetic_pool():
-    """Families chosen to SPAN r, which is the axis the existing corpus lacks."""
+    """Synthetic families chosen to span r, the axis the pilot corpus lacks."""
     out = []
 
     def add(lab, G):
@@ -121,7 +113,7 @@ def synthetic_pool():
 
 
 def _double_star(a, b):
-    """Two hubs joined by an edge, with a and b leaves respectively -- small r."""
+    """Two hubs joined by an edge, with a and b leaves respectively (small r)."""
     G = nx.Graph()
     G.add_edge(0, 1)
     for i in range(a):
@@ -263,7 +255,7 @@ def selftest():
     print("=== e8_corpus selftest ===")
     fails = []
 
-    # The identity the whole design rests on.
+    # pi == r / mu_max, the identity the design relies on.
     worst_id, worst_r = 0.0, 0.0
     for lab, A in synthetic_pool()[:40]:
         p = props(A)

@@ -2,30 +2,26 @@
 """
 sde_euler_maruyama.py -- validation harness for the infinite-depth SDE (C7).
 
-The proposal's differentiator (C7) is a graph-diffusion SDE limit of the residual
-MPNN recursion. This script is the SIMULATION half: it Euler-Maruyama-integrates
-the DIFFERENCE dynamics of two nearby signals and measures the top-Lyapunov
-exponent lambda(sigma_self^2, sigma_neighbor^2). The order/chaos boundary is the
-lambda = 0 locus, and the SDE limit must reproduce the analytically-derived
-linear/zero-bias boundary (see linear_boundary.py):
+C7 is a graph-diffusion SDE limit of the residual MPNN recursion. This script is the
+simulation half: it Euler-Maruyama-integrates the difference dynamics of two nearby
+signals and measures the top Lyapunov exponent lambda(sigma_self^2, sigma_neighbor^2).
+The order/chaos boundary is the lambda = 0 locus, and the SDE limit must reproduce the
+analytically derived linear/zero-bias boundary (see linear_boundary.py):
 
         sigma_self^2 + mu_max(A)^2 * sigma_neighbor^2 = 1        (sigma'(0)=1)
 
-where mu_max(A) is the top adjacency eigenvalue. Recovering this ellipse from the
-continuous-depth simulation -- and its L-independence as the step dt=T/L shrinks
--- is the empirical check that the discrete recursion converges to the SDE.
+where mu_max(A) is the top adjacency eigenvalue.
 
 Model (difference dynamics at the origin fixed point, no bias, sigma'(0)=1),
-matching linear_boundary.py's NON-residual map:
+matching linear_boundary.py's non-residual map:
     DeltaH^{l+1} = sigma_self * DeltaH W_self + sigma_neighbor * A DeltaH W_neigh
-with W ~ N(0, 1/d). This is the Euler step (dt=1) of the difference SDE; the
-per-step Lyapunov exponent is mean_l log(||DeltaH^{l+1}|| / ||DeltaH^l||) over
-weight realisations. lambda>0 chaotic, lambda<0 ordered, and lambda=0 sits on
-the analytic ellipse above. (The shrinking-dt continuous-limit refinement --
-weights ~ N(0,.*dt), dt=T/L -> 0 -- is the cluster-side experiment that tests
-L-independence of the renormalised boundary; not needed for this boundary check.)
+with W ~ N(0, 1/d). This is the Euler step (dt=1) of the difference SDE; the per-step
+Lyapunov exponent is mean_l log(||DeltaH^{l+1}|| / ||DeltaH^l||) over weight
+realisations. lambda>0 is chaotic, lambda<0 ordered. The shrinking-dt continuous-limit
+refinement (weights ~ N(0,.*dt), dt=T/L -> 0), which tests L-independence of the
+renormalised boundary, is a separate experiment and is not done here.
 
-Repo idiom:
+Usage:
     python sde_euler_maruyama.py --selftest        # boundary sign matches analytic
     python sde_euler_maruyama.py --smoke           # small L-sweep on C8
     python sde_euler_maruyama.py --full --gpu 0    # fine boundary on several graphs

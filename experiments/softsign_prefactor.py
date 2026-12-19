@@ -1,30 +1,30 @@
 #!/usr/bin/env python3
-"""Pre-registered test of the kappa_p prefactor: softsign vs tanh on the full MLP (2026-09-14, review round 5).
+"""Pre-registered test of the kappa_p prefactor: softsign vs tanh on the full MLP.
 
-Written and committed BEFORE running, and before the softsign magnitudes of the existing width corpus
+Written and committed before running, and before the softsign magnitudes of the existing width corpus
 (e1_out/e1_width.json) were looked at.
 
-Theory. The exact mean-field identity (theory/mf_identity.py) gives G(g) - 1 = kappa_p (g - 1)^2 (1 + o(1))
-with kappa_2 = 1/3 for tanh (psi = 1 - x^2/3 + ...) and kappa_1 = pi/32 for softsign (psi = 1 - |x| + ...).
-The critical-window derivation gives log g_x - log g_lin(F) = (kappa_p F)^(-1/2) (1 + o(1)) for both, so the
-displacement ratio softsign/tanh tends to sqrt(kappa_2 / kappa_1) = sqrt(32 / (3 pi)) = 1.843. The exact
-reduced chain (theory/reduced_chain.py, true stationary exponent) gives C_q displacements over C_lin(F) of
+Theory. The exact mean-field identity (theory/mf_identity.py) gives G(g) - 1 = kappa_p (g - 1)^2 (1 + o(1)) with
+kappa_2 = 1/3 for tanh (psi = 1 - x^2/3 + ...) and kappa_1 = pi/32 for softsign (psi = 1 - |x| + ...). The
+critical-window derivation gives log g_x - log g_lin(F) = (kappa_p F)^(-1/2) (1 + o(1)) for both, so the
+displacement ratio softsign/tanh tends to sqrt(kappa_2 / kappa_1) = sqrt(32 / (3 pi)) = 1.843. The exact reduced
+chain (theory/reduced_chain.py, true stationary exponent) gives C_q displacements over C_lin(F) of
     softsign 20.95 / 14.14 / 9.81 %  and  tanh 11.39 / 7.65 / 5.32 %  at F = 128 / 256 / 512,
 ratios 1.84 / 1.85 / 1.84 (theory_out/reduced_chain_true_e2pred.json, reduced_chain_true_softsign.json).
-A reading in which the displacement is a generic finite-width effect of similar size for any saturating odd
-activation predicts a ratio near 1.
+If the displacement were a generic finite-width effect of similar size for any saturating odd activation, the
+ratio would be near 1.
 
 Design. MLP (A = [[2]], sigma_n = 1/4), softsign, sigma_b = 0, F in {128, 256, 512, 1024}, L = 2560, S = 8,
-8 seed groups (SEEDS), 64-point grid [0.97, hi] x exact baseline with hi = 1.45 / 1.35 / 1.3 / 1.25, the
-estimator of experiments/scaling_study.py. The tanh comparison is the existing L = 2560 row of
-iclr_out/scaling_mlp.jsonl at the same F (same estimator, S, seeds).
+8 seed groups (SEEDS), 64-point grid [0.97, hi] x exact baseline with hi = 1.45 / 1.35 / 1.3 / 1.25, the estimator
+of experiments/scaling_study.py. The tanh comparison is the existing L = 2560 row of iclr_out/scaling_mlp.jsonl at
+the same F (same estimator, S, seeds).
 
-DECISION RULE. Ratio R_F = softsign displacement / tanh displacement, 95% CI by independent bootstrap of the
+Decision rule. Ratio R_F = softsign displacement / tanh displacement, 95% CI by independent bootstrap of the
 8 groups of each activation (10,000 resamples).
-  SUPPORTED   if at F = 256 and at F = 512 the CI contains 1.84 and excludes 1.3;
-  FALSIFIED   if at F = 256 or at F = 512 the CI lies entirely outside [1.47, 2.21] (1.84 +/- 20%);
-  otherwise INCONCLUSIVE. F = 128 and F = 1024 are secondary, reported without a separate verdict.
-Also reported: each softsign value against its chain C_q prediction.
+  SUPPORTED    if at F = 256 and at F = 512 the CI contains 1.84 and excludes 1.3;
+  FALSIFIED    if at F = 256 or at F = 512 the CI lies entirely outside [1.47, 2.21] (1.84 +/- 20%);
+  INCONCLUSIVE otherwise. F = 128 and F = 1024 are secondary, reported without a separate verdict.
+Each softsign value is also reported against its chain C_q prediction.
 
 Usage: python experiments/softsign_prefactor.py -> iclr_out/softsign_prefactor.jsonl, then --analyze
 """

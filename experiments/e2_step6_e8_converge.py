@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """E2 step 6 (2026-09-19): converge the 65-graph E8 corpus crossings and re-run E8's OWN regression on them.
-POST HOC by construction: the E8 pre-registered verdict (FAIL, R^2 = 0.179 for r against a 0.60 gate) stands
+Post hoc by construction: the E8 pre-registered verdict (FAIL, R^2 = 0.179 for r against a 0.60 gate) stands
 whatever this finds. The question is only whether noise-biased targets drove it.
 
 Estimator: e8_spread._one (growth_field, sat = 1, H0 = ones, sigma_b = 0), graph-active ray

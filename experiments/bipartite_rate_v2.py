@@ -24,11 +24,12 @@ OUT = os.path.join(ROOT, "iclr_out", "bipartite_rate_v2.jsonl")
 def slope_ci(rows, rng, n=10000):
     """Bootstrap the log-log slope over seed groups.
 
-    DEVIATION from PREREG_bipartite_rate_v2.md, forced and recorded: the pre-registration said the
-    groups would be resampled *jointly* across widths, which presumes every width resolves the same 32
-    groups. A narrow grid does not always bracket every group's crossing (28-32 of 32 resolved here), so
-    joint resampling is undefined and each width is resampled independently instead. That widens the
-    interval slightly; it does not move the point estimate."""
+    Deviation from PREREG_bipartite_rate_v2.md: the pre-registration specified resampling the groups
+    jointly across widths, which presumes every width resolves the same 32 groups. A narrow grid does
+    not always bracket every group's crossing (28-32 of 32 resolved here), so joint resampling is
+    undefined and each width is resampled independently. This widens the interval slightly and does
+    not move the point estimate.
+    """
     Fs = np.array(sorted(rows)); base = np.log(Fs)
     cols = [np.asarray(rows[F], float) for F in Fs]
     pt = np.polyfit(base, np.log([c.mean() for c in cols]), 1)[0]

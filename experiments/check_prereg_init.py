@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
-r"""Evaluate PREREG_init.md's void conditions against the executed grid.
+r"""Evaluate the void conditions of PREREG_init.md against the executed grid.
 
-The pre-registration fixes three void conditions and names RESULT_init.md as the
-destination. That file was never written, so V1 and V2 were never evaluated on the
-data. This script evaluates them, and checks the one other thing the prereg implies
-but nobody checked: whether the standalone primary run agrees with the full grid on
-the cell they share.
+The pre-registration fixes three void conditions and names RESULT_init.md as the destination. That file was not
+written, so V1 and V2 had not been evaluated on the data. This script evaluates them, and also checks whether the
+standalone primary run agrees with the full grid on the cell they share.
 
 V1: "If the majority-class floor is not reproduced on a dataset (i.e. the default-init
     baseline trains above it at L = 8 with 150 epochs), that dataset's primary cell is
@@ -13,7 +11,9 @@ V1: "If the majority-class floor is not reproduced on a dataset (i.e. the defaul
 V2: "If any arm's initialization scale produces NaN/Inf activations, that arm is
     reported as numerically infeasible at that depth, not as a null."
 
-Bootstrap matches e11_init.py's: 10,000 resamples over the values in the cell.
+The bootstrap matches e11_init.py: 10,000 resamples over the values in the cell.
+
+Inputs: e11_merge/*.jsonl, e11_out/e11_primary.json. Output: printed report.
 
 Usage:  python experiments/check_prereg_init.py
 """
@@ -89,9 +89,8 @@ def main():
         print("    e11_out/e11_primary.json absent -- skipping")
     else:
         prim = json.load(open(p))
-        # rows carry an `accs` array aligned to the top-level `seeds` list, not
-        # per-seed records. Reading it as per-seed records silently yields an
-        # empty join, which looks like agreement.
+        # Rows carry an `accs` array aligned to the top-level `seeds` list, not
+        # per-seed records; reading them as per-seed records yields an empty join.
         pseeds = prim["seeds"]
         pmap = {}
         for r in prim["rows"]:
@@ -111,8 +110,8 @@ def main():
             print(f"    (showing {min(5, len(diff))} of {len(diff)}); "
                   f"e11_primary.json mtime "
                   f"{__import__('datetime').date.fromtimestamp(os.path.getmtime(p))}")
-        # The disagreement decides V1: the two sources give different answers
-        # for the same pre-registered cell.
+        # V1 is evaluated on both sources, which give different answers for the
+        # same pre-registered cell.
         pk = [pmap[k] - prim["floor"] for k in pmap if k[0] == "kaiming"]
         gk = [gmap[k] - 0.6648936170212766 for k in gmap if k[0] == "kaiming"]
         for lab, v in (("primary run", pk), ("full grid ", gk)):

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """E-g cross-check (exploratory, planned in PREREG_eg_width_audit.md's companion plan): the MLP width-study cells run through the
-EXACT two-state chain with the paper's estimator (theory/reduced_chain.paper_field, crn=True), 8 groups x 8 realizations, grid as
+exact two-state chain with the paper's estimator (theory/reduced_chain.paper_field, crn=True), 8 groups x 8 realizations, grid as
 stored. Paper-style (mean of per-group first crossings) against pooled (crossing of the mean field). If the chain shows the same
 paper-style shortfall as the network, the shortfall is the estimator's, not a network-vs-chain difference.
 Usage: python experiments/eg_chain_crosscheck.py [--procs 48]   -> theory_out/eg_chain_crosscheck.json"""

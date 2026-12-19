@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Rebuttal workstream A (2026-11-07): DIAGNOSTIC for Lemma [cont] / Corollary [exists]. It is not evidence of continuity or uniqueness.
+"""Diagnostic for Lemma [cont] / Corollary [exists]. It is not evidence of continuity or uniqueness.
 
-Exact (q, rho) chain at sigma_b = 0 (tanh). 2F chi*_F(g) on a fine grid s = nu sqrt(F) in [0.4, 2.4]. The seeds are the same at
-every g (common random numbers), so the plotted field is a smooth function of g whenever the chain's stationary law is. Reports
-the field, its standard error over chains, and every sign change of the chain-mean field.
+Exact (q, rho) chain at sigma_b = 0 (tanh): 2F chi*_F(g) on a grid s = nu sqrt(F) in [0.4, 2.4]. The seeds are the
+same at every g (common random numbers), so the field is a smooth function of g whenever the chain's stationary law
+is. Reports the field, its standard error over chains, and every sign change of the chain-mean field.
 
-  python theory/continuity_grid.py            F = 64, 256 (~10 min)
+Usage:
+  python theory/continuity_grid.py            F = 64, 256 (about 10 min)
   python theory/continuity_grid.py --big      adds F = 1024
 Output: theory_out/continuity_grid.json
 """

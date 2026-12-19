@@ -2,12 +2,12 @@
 """T3 trade-off (2026-09-23). One linear step from tangent v (n x F): u = s_s v W_s + s_n (A v) W_n, W ~ N(0, 1/F).
 Given v, the columns of u are iid N(0, C), C = (s_s^2 v v^T + s_n^2 A v v^T A)/F, so
     D(v) := E log(||u||^2/||v||^2) = log R(v) + Pen(spec C),   R = s_s^2 + s_n^2 ||Av||^2/||v||^2 <= g.
-CLAIM (proved in app:irregular): if log(g/s2^2) >= 2/(F-2), s2^2 = s_s^2 + s_n^2 mu2^2 (mu2 = second-largest |eig A|),
+Claim (proved in app:irregular): if log(g/s2^2) >= 2/(F-2), s2^2 = s_s^2 + s_n^2 mu2^2 (mu2 = second-largest |eig A|),
 then D(v) <= log g + 2 gamma_F = 2 chi_lin(F) for EVERY v; the intermediate bound is
     D(v) <= log R + 2 gamma_F + 2 b/(F-2),   b = share of tr C off the top eigenvector.
 (a) checks D(v) (Monte Carlo) against the intermediate bound and against 2 chi_lin, on random v of varying spread;
 (b) gives the bipartite counterexample, where the gap condition fails.
-(c) NONLINEAR RATIO STEP (the remaining gap): along tanh trajectories, is the time average of ||v'||^2/||u||^2
+(c) nonlinear ratio step (the remaining gap): along tanh trajectories, is the time average of ||v'||^2/||u||^2
     below the time average of m_w (the tangent-weighted mean of E phi'^2 at the conditional variances)?"""
 import os, sys, math, json, numpy as np, networkx as nx
 from scipy.special import digamma

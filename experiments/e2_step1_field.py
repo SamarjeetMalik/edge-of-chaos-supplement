@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""E2 step 1 (EXPLORATORY, 2026-09-19, theory first): where is the zero set of the chi* field in the
-box-counting appendix's own setting? Graph 'close' (mu_max = 4.478), F = 6, L = 160, sigma_b = 0, the paper's
-estimator (log_paper/bias_gated_fractality.tangent_growth_grid). Sweep g along the graph-active ray
-sigma_n = 1/(2 mu) (so g = sigma_s^2 + 1/4) and report the averaged chi field with its SE. Reference loci:
-C_lin (g = 1, the appendix's analytic target), C_lin(F) (g = g_lin(6) = e^{-2 gamma_F}, Theorem 1)."""
+"""E2 step 1 (exploratory): location of the zero set of the chi* field in the box-counting appendix's setting.
+
+Graph 'close' (mu_max = 4.478), F = 6, L = 160, sigma_b = 0, the paper's estimator
+(log_paper/bias_gated_fractality.tangent_growth_grid). Sweeps g along the graph-active ray sigma_n = 1/(2 mu)
+(so g = sigma_s^2 + 1/4) and reports the averaged chi field with its SE. Reference loci: C_lin (g = 1, the
+appendix's analytic target) and C_lin(F) (g = g_lin(6) = e^{-2 gamma_F}, Theorem 1).
+
+Output: theory_out/e2_step1_field.json
+"""
 import os, sys, json, math, numpy as np
 from scipy.special import digamma
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

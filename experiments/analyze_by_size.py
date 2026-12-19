@@ -1,28 +1,21 @@
 #!/usr/bin/env python3
-r"""R23: does the displacement shrink with GRAPH SIZE? (No.)
+r"""Does the displacement shrink with graph size? (No, over the range covered here.)
 
-Both external reviews of the manuscript led with the same objection: the headline
-is measured at F = 6 on 17 graphs of n = 8-37, which is a toy regime, so why
-should anyone believe it describes networks people train?
+e1_width.json stores `graph` but no node count; joining it against e8_corpus.json
+recovers n, and the width sweep covers graphs up to n = 97.
 
-The answer is already on disk and has never been reported, because e1_width.json
-carries no node count. It stores `graph` but not `n`, so every write-up that read
-it was blind to the fact that the width sweep already covers graphs up to n = 97.
-Joining it against e8_corpus.json recovers the node counts and the question
-answers itself with zero new compute.
+Two slices:
 
-Two independent slices:
-
-  WIDTH SWEEP  e1_out/e1_width.json  x  e8_out/e8_corpus.json
+  Width sweep   e1_out/e1_width.json  x  e8_out/e8_corpus.json
     displacement vs F, for the large-graph subset against the full corpus,
-    over the finite-width-corrected boundary sqrt((1+0.5632/F)^2 - 1/4).
+    over the finite-width-corrected linear boundary.
 
-  F = 6 CORPUS  e8_out/e8_spread.json
-    the widened 65-graph corpus, displacement vs n at fixed width.
+  F = 6 corpus  e8_out/e8_spread.json
+    the 65-graph corpus, displacement vs n at fixed width.
 
-Coverage is reported per cell throughout: `groups` is the number of seed groups
-that produced a crossing, and a mean over fewer than 8 is censored and upward
-biased, because graphs too weak to cross are dropped rather than counted low.
+Coverage is reported per cell: `groups` is the number of seed groups that produced a
+crossing. A mean over fewer than 8 is censored and upward biased, because graphs too
+weak to cross are dropped rather than counted low.
 
 Usage:  python experiments/analyze_by_size.py
 """
@@ -92,7 +85,7 @@ def width_sweep(nodes):
         print(f"    {'subset':<22}{'graphs':>7}" + "".join(f"{('F='+str(F)):>12}" for F in widths))
         for label, keep in (("all", None), (f"n >= 38", 38), (f"n >= {BIG}", BIG)):
             line = ""
-            # graphs IN THE SUBSET, not cells surviving at the first width -- at
+            # graphs in the subset, not cells surviving at the first width -- at
             # F = 4 most graphs have no crossing at all, so counting there
             # understates the subset by more than half.
             ngr = len({g for (a, f, g) in cell
@@ -127,10 +120,10 @@ def f6_corpus(nodes):
     p = os.path.join(_ROOT, "e8_out", "e8_spread.json")
     d = json.load(open(p))
     rows = d if isinstance(d, list) else d.get("rows", [])
-    # Quote against the finite-width-corrected boundary, as the paper now does
-    # throughout. sigma_crit(F) corrects the conic RADIUS (boundary_extensions.py:139,
-    # "RHS gain sigma_crit(F)^2"), so on the ray it is sqrt(sigma_crit^2 - 1/4);
-    # multiplying the raw ray crossing by (1 + a/F) is a different operation.
+    # Quote against the finite-width-corrected boundary. sigma_crit(F) corrects the conic
+    # radius (boundary_extensions.py:139, "RHS gain sigma_crit(F)^2"), so on the ray it is
+    # sqrt(sigma_crit^2 - 1/4); multiplying the raw ray crossing by (1 + a/F) is a
+    # different operation.
     clin = fw_boundary(6)
     big = [r for r in rows if int(r.get("n", 0)) >= 38 and np.isfinite(r.get("crossing", np.nan))]
     big.sort(key=lambda r: -int(r["n"]))

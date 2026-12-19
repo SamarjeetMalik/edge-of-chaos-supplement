@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 2 (ReLU, a simple root), redrawn 2026-11-08 in the house matplotlib style so that it matches Figures 1 and 3.
+"""Figure 2 (ReLU, a simple root), redrawn 2026-11-08 in matplotlib to match the style of Figures 1 and 3.
 
 The data are copied verbatim from the pgfplots coordinates the submitted version drew inline in body.tex (commit 9678b3a), which in
 turn come from experiments/relu_edge.py and the registered ReLU runs (RESULT_relu_confirm.md, RESULT_relu_power.md). Nothing is

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""E1b step 2b-i (EXPLORATORY, 2026-09-19): precise measurement of the C_q batch-gradient slope and of the
-log-normal-sum model's ingredients, 32 seeds per width (step 2a used 4 and over-read the result).
+"""E1b step 2b-i (exploratory, 2026-09-19): precise measurement of the C_q batch-gradient slope and of the
+log-normal-sum model's ingredients, 32 seeds per width (step 2a used 4).
 Per seed: batch slope of 1/2 log||G_l||^2 over layers >= L/8; across-input variance rate of X_b = log||delta_b||^2;
 typical drift of mean_b X_b; mean cross-input correlation of per-layer increments. Reports mean +/- SE over seeds
 and the parameter-free model (drift 0, variance psi'(F/2)) with its own Monte-Carlo SE."""

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-edge_of_chaos_init.py -- turn the theory into a METHOD.
+edge_of_chaos_init.py -- test initialization at the linear spectral boundary.
 
 The linear spectral boundary (Eq. 8) says a sum-aggregation GNN sits at the
 edge of chaos when sigma_w^2 * rho(A+I)^2 = 1, i.e. the critical weight variance

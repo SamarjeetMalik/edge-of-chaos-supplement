@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Numerical test of the predicted form of the alignment tail (2026-09-16, review round 6).
+"""Numerical test of the predicted form of the alignment tail (2026-09-16).
 
 Hypothesis (A) of Theorem thm:window asks E_pi[q 1{rho^2 >= 1/2}] = o(1/F). The proof route works in
-u = 1 - rho^2, where the corner rho^2 = 1 is REPELLING: one step gives E[log(u'/u)] ~ 2 lambda(q) + 1/F > 0
+u = 1 - rho^2, where the corner rho^2 = 1 is repelling: one step gives E[log(u'/u)] ~ 2 lambda(q) + 1/F > 0
 with Var(log(u'/u)) ~ c/F, so log u is a random walk with upward drift mu ~ F^{-1/2} and step variance
 ~1/F, confined to log u <= 0. Its stationary tail is exponential with rate 2 mu / sigma^2 ~ sqrt(F), so
     pi(rho^2 >= 1/2) = pi(u <= 1/2)  <=  C exp(-c sqrt(F)),
 which is o(F^{-k}) for every k and therefore implies (A) with room to spare.
 
 This script measures pi(u <= 1/2) directly at small widths, where the event is observable, and fits
-log pi against sqrt(F). A straight line supports the route; curvature or a much heavier tail kills it.
+log pi against sqrt(F). A straight line supports the route; curvature or a much heavier tail would rule it out.
 Chain: the (q, rho) chain of theory/reduced_chain.py at the predicted crossing of each width.
 
 Usage: python theory/alignment_tail.py -> theory_out/alignment_tail.json

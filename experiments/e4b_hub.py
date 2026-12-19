@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """E4b: the hub-graph residual at F = 512 with converged depth (pre-registration: experiments/PREREG_e4b_hub_residual.md).
 Differences from E4 (e4_hub.py), all fixed before running:
-  * NEW graph instances: generator seeds (21, 22, 23), same families and sizes (18 hub graphs + 6 ER controls);
+  * new graph instances: generator seeds (21, 22, 23), same families and sizes (18 hub graphs + 6 ER controls);
   * F in {256, 512} only, at L = 3200 (burn-in L/4), 32 fields per cell;
   * depth check: L = 6400 at F = 512 on one graph per family (4 graphs), within 10% of L = 3200 on ALL four, else depth-limited.
 Estimator, s-grid, pooled crossing, ratio and bootstrap are E4's, unchanged.

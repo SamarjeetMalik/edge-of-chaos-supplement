@@ -1,26 +1,26 @@
 #!/usr/bin/env python3
-"""
-E10 -- the identifiability measurement.  Does CV[phi'] move chi* at fixed E[phi'^2]?
+"""E10: does CV[phi'] move chi* at fixed E[phi'^2]?
 
 Family I (experiments/identifiability.py --design) holds E[phi'^2] fixed to +-0.5% while
-CV[phi'] spans 0.174..0.395.  This measures chi* across it.
+CV[phi'] spans 0.174..0.395. This script measures chi* across it.
 
-Pre-registration: experiments/PREREG_identifiability.md + _amendment.md.  Read both.
-Family II is INFEASIBLE (max reachable E-spread at matched CV = 0.0341 < 0.05 required);
-this script does not attempt it.
+Pre-registration: experiments/PREREG_identifiability.md and _amendment.md.
+Family II is infeasible (maximum reachable E-spread at matched CV = 0.0341, below the
+required 0.05) and is not attempted.
 
-GATE ORDER IS LOAD-BEARING.  Family I was designed under mean field, which is biased at
-F = 6 (E low ~0.045, CV high ~0.06).  Stage A therefore re-measures E[phi'^2] and CV from
-the MEASURED state law and re-checks V1/V2 there.  **If V1 fails, the family is void and
-this script exits WITHOUT computing chi*** -- the matching is the whole experiment, and a
-chi* number from an unmatched family is worse than no number.
+Family I was designed under mean field, which is biased at F = 6 (E low by about 0.045, CV
+high by about 0.06). Stage A therefore re-measures E[phi'^2] and CV from the measured state
+law and re-checks V1/V2 there. If either check fails, the family is void and chi* is not
+computed.
 
-Widening beyond report s.7.1: Table 5 is one operating point on ONE graph.  This runs the
-same operating point on four graphs spanning the regularity ratio r = dbar/mu_max.
+The pre-registered design uses one operating point (Table 5 of the report) on one graph.
+This script runs that operating point on four graphs spanning the regularity ratio
+r = dbar/mu_max.
 
-the cluster notes: no internet (graphs are graph6-embedded), no matplotlib (stubbed below, guarding
-on sys.modules first -- a stub's __spec__ is None and find_spec raises ValueError on it),
-no SLURM (use CUDA_VISIBLE_DEVICES + tmux), NAS at 95-96% (du precheck, JSON summary only).
+Cluster notes: no internet (graphs are embedded as graph6), no matplotlib (stubbed below,
+checking sys.modules first because a stub's __spec__ is None and find_spec raises ValueError
+on it), no SLURM (use CUDA_VISIBLE_DEVICES and tmux), NAS at 95-96% (disk-space precheck,
+JSON summary only).
 
 Usage on the cluster:
     source $ENV_ROOT/env.sh
@@ -49,7 +49,7 @@ sys.path.insert(0, _ROOT)
 sys.path.insert(0, os.path.join(_ROOT, "sweeps"))
 sys.path.insert(0, os.path.join(_ROOT, "log_paper"))   # the reference implementation
 
-# Stub matplotlib BEFORE importing linear_boundary / bias_gated_fractality, which import
+# Stub matplotlib before importing linear_boundary / bias_gated_fractality, which import
 # it at module scope for plotting helpers we never call.  Guard on sys.modules first.
 if ("matplotlib" not in sys.modules
         and importlib.util.find_spec("matplotlib") is None):
@@ -92,9 +92,9 @@ def graph_bank():
 
 
 # =============================================================================
-# the field, with a mixture-activation hook.  Structurally identical to
+# Growth field with a mixture-activation hook. Structurally identical to
 # sweeps/verify.growth_field so that a=[1], b=[1] reproduces the
-# validated tanh path bit-for-bit -- asserted in Q0b.
+# validated tanh path bit-for-bit (asserted in Q0b).
 # =============================================================================
 def growth_field_mix(A, ss_grid, sn_grid, L, F, seed, a, b, collect_state=False):
     """Top tangent Lyapunov exponent for phi(x) = sum_k a_k b_k tanh(x/b_k).
@@ -187,8 +187,10 @@ def q0(A, F, verbose=True):
 
 
 def stage_a(pool, bank, members, F, L, seeds_state, out):
-    """Re-measure E[phi'^2] and CV at F = 6 from the MEASURED state law, then re-check
-    V1 and V2 there.  Returns (ok, records).  chi* is NOT computed here."""
+    """Re-measure E[phi'^2] and CV at F from the measured state law and re-check V1 and V2.
+
+    Returns (ok, records). chi* is not computed here.
+    """
     print("\n=== STAGE A: re-verify the matching at F = 6 (PREREG s.3) ===", flush=True)
     print("    mean-field design targets are biased at F = 6; the gate is measured here.",
           flush=True)
@@ -323,7 +325,7 @@ def selftest():
     print(f"         (graph is {GRAPHS[0][0]}, Table 5 used its own graph -- a few % is "
           f"expected)")
 
-    # sigma_n on the graph-active ray, never zero (trap P1).
+    # sigma_n on the graph-active ray, never zero.
     ok = float(sn[0]) > 0 and abs(float(sn[0]) * mu - 0.5) < 1e-12
     fails.append(not ok)
     print(f"  [{'PASS' if ok else 'FAIL'}] graph-active ray: sigma_n * mu_max = "

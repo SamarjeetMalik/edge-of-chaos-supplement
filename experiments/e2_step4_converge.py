@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""E2 step 4 (2026-09-19): converge the F = 6 corpus crossings. The rule is fixed BEFORE running:
+"""E2 step 4 (2026-09-19): converge the F = 6 corpus crossings. Rule, fixed before running:
   double S from 512 (realizations 0..S-1, so every run extends the previous one) until the averaged field has
-  EXACTLY ONE sign change on the ray, capped at S = 4096. The crossing is that sign change, linearly
+  exactly one sign change on the ray, capped at S = 4096. The crossing is that sign change, linearly
   interpolated between the two grid points. The first grid point more than +2 SE above zero is reported beside it.
 The 11 graphs with a single sign change at S = 512 (step 3) are settled there by the same rule; only the other
-6 are rerun. Same estimator and ray as sweep3 G1 (sigma_n = 0.5/mu, sigma_s = linspace(0.02, 3, 240),
-L = 160, F = 6)."""
+6 require more realizations. Same estimator and ray as sweep3 G1 (sigma_n = 0.5/mu,
+sigma_s = linspace(0.02, 3, 240), L = 160, F = 6).
+"""
 import os, sys, json, math, numpy as np
 from multiprocessing import Pool
 from functools import partial

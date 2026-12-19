@@ -1,4 +1,4 @@
-# From Double Root to Square Root: The Finite-Width Edge of Chaos
+# From Double Root to Square Root: The Finite-Width Edge of Chaos in MLPs and Uniform-Input Regular Graphs
 
 Samarjeet Malik, ICLR 2027.
 
@@ -18,7 +18,7 @@ For the code, start with the first three files below; you do not need to open th
 |---|---|---|
 | `theory/` | proof checks and exact-model computations (`verify_proofs.py` is the check suite) | 56 |
 | `experiments/` | measurement runners, their protocols (`PREREG_*.md`) and result notes (`RESULT_*.md`) | 172 |
-| `theory_out/` | outputs of both, mostly one JSON file per seed, graph and width, so that pooled numbers can be recomputed | 2467 |
+| `theory_out/` | outputs of both, mostly one JSON file per seed, graph and width, so that pooled numbers can be recomputed; indexed in `theory_out/README.md` | 2467 |
 | `iclr_out/` | outputs of the full-network width and graph runs | 135 |
 | `e1_out/ e2_out/ e8_out/ e11_merge/ r1_out/ w4_out/` | outputs of individual studies | 18 |
 | `sweeps/` | earlier sweeps and their figure scripts | 19 |
@@ -28,9 +28,18 @@ For the code, start with the first three files below; you do not need to open th
 The large number of JSON files is the raw per-run output. You do not need to read them: each analysis command in `REPRODUCTION.md`
 reads the ones it needs.
 
+## Code comments edited after the time-stamped record
+
+Comments and docstrings in the Python files were later rewritten for readability. No code changed: each file parses to the same syntax tree once docstrings are set aside. The hashes in `TIMESTAMPS/` refer to the original files, which are kept at the tag `timestamped-record`. To verify the record:
+
+```
+git checkout timestamped-record
+bash TIMESTAMPS/verify.sh
+```
+
 ## Corrections made after the time-stamped record
 
-The original files are left unchanged so that `TIMESTAMPS/verify.sh` still checks them. Newer versions are in `corrections/`:
+The original files are left unchanged. Newer versions are in `corrections/`:
 
 - `README.txt`: the original gives the submission title and calls `REPRODUCTION.md` "Appendix M of the paper".
 - `degenerate_crossing.json`: the original predates a fix to the softsign quadrature in `theory/degenerate_crossing.py` (it gives c_phi = 5.58 for softsign; the current code gives 0.101).

@@ -59,7 +59,7 @@ if __name__ == "__main__" and "--centred" not in sys.argv:
 
 
 def centred(a):
-    """The centred comparison step. Given x, y = w o zeta ~ N(rho w o x, u W^2). Split y = y_s shat + y_perp; given (x, y_s),
+    """Centred comparison step. Given x, y = w o zeta ~ N(rho w o x, u W^2). Split y = y_s shat + y_perp; given (x, y_s),
     y_perp ~ N(m(y_s), u Sigma0). Replace y_perp by Z = sqrt(u) Z0, Z0 ~ N(0, Sigma0) independent of y_s:
     u~' = u|Z0|^2 / (y_s^2 + u|Z0|^2) is stochastically below u' (Anderson, conditionally on (x, y_s)).
     Returns F E log(u~'/u), its prediction, F Var log(u~'/u), and F log E[(u/u~')^{theta/2}] at theta = 0.5 against

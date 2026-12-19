@@ -1,27 +1,26 @@
 #!/usr/bin/env python3
 """
-E8 / W3 -- the merge's deciding gate.
+E8: does a spectral functional beyond mu_max explain the per-graph spread in the measured
+crossing?
 
-Does a spectral functional beyond mu_max explain the per-graph spread in the measured
-crossing?  On the graph-active ray C_lin predicts 0.8660 for EVERY graph by construction,
-yet the 17 published crossings spread 1.223-1.672 (sd 0.131) and correlate with mu_max
-only at r = 0.29.  START_HERE s.5.4: "Nothing in the current theory explains that spread."
+On the graph-active ray C_lin predicts 0.8660 for every graph by construction, but the 17
+published crossings spread over 1.223-1.672 (sd 0.131) and correlate with mu_max only at
+r = 0.29.
 
-Pre-registration: experiments/PREREG_spread.md and PREREG_spread_amendment.md, both
-written BEFORE any fit.  Read them first.  In summary:
+Pre-registration: experiments/PREREG_spread.md and PREREG_spread_amendment.md, both written
+before any fit. In summary:
 
-  * ORIGINAL primary predictor  pi = ||A||_F^2 / (n mu_max^2).
-  * AMENDMENT 1: pi = r / mu_max with r = dbar/mu_max <= 1, so pi CONTAINS 1/mu_max and
-    can never be decorrelated from it (floor measured at -0.673).  The correctly
-    conditioned predictor is therefore **r**, which the staged corpus drives to
-    corr(r, mu_max) = +0.037.  Both are reported; r is primary after amendment.
-  * Signed prediction, both: NEGATIVE slope of sigma_s,crit^2.  A positive slope refutes
-    the mechanism regardless of R^2.
-  * Gate: R^2 >= 0.60 with the correct sign => PASS.  0.30-0.60 => PARTIAL.
-    < 0.30 => FAIL, and the merge aborts (abort date Sep 10).
+  * Original primary predictor  pi = ||A||_F^2 / (n mu_max^2).
+  * Amendment 1: pi = r / mu_max with r = dbar/mu_max <= 1, so pi contains 1/mu_max and
+    cannot be decorrelated from it (floor measured at -0.673). The better-conditioned
+    predictor is r, for which the staged corpus gives corr(r, mu_max) = +0.037. Both are
+    reported; r is primary after the amendment.
+  * Signed prediction, both: negative slope of sigma_s,crit^2. A positive slope refutes the
+    mechanism regardless of R^2.
+  * Gate: R^2 >= 0.60 with the correct sign => PASS.  0.30-0.60 => PARTIAL.  < 0.30 => FAIL.
 
-The properly conditioned question is the NESTED one: does the graph carry information
-beyond its spectral radius?  That is Delta-R^2 of {mu_max, r} over {mu_max} alone.
+The nested comparison (Delta-R^2 of {mu_max, r} over {mu_max} alone) asks whether the graph
+carries information beyond its spectral radius.
 
 Corpus: e8_out/e8_corpus.json, 65 graphs staged by experiments/e8_corpus.py to span r.
 
@@ -171,7 +170,7 @@ def regress(rows):
     ok = [r for r in rows if np.isfinite(r["crossing"])]
     print(f"\n=== regression on {len(ok)}/{len(rows)} graphs with a crossing ===",
           flush=True)
-    y = np.array([r["crossing"] ** 2 for r in ok])          # PRIMARY response
+    y = np.array([r["crossing"] ** 2 for r in ok])          # primary response
     yraw = np.array([r["crossing"] for r in ok])
     preds = {k: np.array([r[k] for r in ok]) for k in ("r", "pi", "mu_max", "n")}
     preds["inv_n"] = 1.0 / preds["n"]
@@ -202,7 +201,7 @@ def regress(rows):
               f"{sl:>10.4f}{sign:>8}", flush=True)
         out[key] = dict(r2=r2, r2_ci=[r2lo, r2hi], slope=sl, slope_ci=[sllo, slhi])
 
-    # NESTED: does r add anything over mu_max alone?
+    # Nested: does r add anything over mu_max alone?
     Xm = preds["mu_max"][:, None]
     Xmr = np.column_stack([preds["mu_max"], preds["r"]])
     _, r2m = ols(Xm, y)

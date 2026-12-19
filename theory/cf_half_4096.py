@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Measurement (not a test): c_F(1/2) and 2F chi at x = 1/2 on the exact chain, with more seeds and longer runs than before, to resolve
 the F = 256 spread (0.70 / 0.74 / 0.79 across three earlier runs). Same estimator as verify_proofs.prop_critical (reduced_chain.true_exponent).
-Arms: Extension arm: F = 4096 at L = 800F, 32 seeds (same estimator; written after the F <= 1024 arms, to see where the trend goes).
+Arms: extension arm, F = 4096 at L = 800F, 32 seeds (same estimator; written after the F <= 1024 arms, to see where the trend goes).
 Output: theory_out/cf_half.json. Usage: python theory/cf_half.py [--procs 180]"""
 import json, math, os, sys
 import numpy as np

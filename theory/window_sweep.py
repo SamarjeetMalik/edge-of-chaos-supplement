@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""Exponent across the whole critical window, from the exact (q, rho) chain (2026-09-18).
+"""Exponent across the critical window, from the exact (q, rho) chain.
 
-EXPLORATORY, NOT PRE-REGISTERED. Run once on 2026-09-18 to check whether the theory predicts the null
-training result of the initialization grid (paper, "The crossing is a diagnostic"). Any paper claim built on
-it needs its own registered test.
+Exploratory, not pre-registered. Run once to check whether the theory predicts the null training result of the
+initialization grid (paper, "The crossing is a diagnostic"). Any paper claim built on it needs its own registered
+test.
 
-Question. Theorem (window) gives 2F chi* = s^2/3 - 1 + o(1) for s = nu sqrt(F) in [s0, s1], s0 > 0, with
+Question: Theorem (window) gives 2F chi* = s^2/3 - 1 + o(1) for s = nu sqrt(F) in [s0, s1], s0 > 0, with
 nu = log g - log g_lin(F). Between the linearized edge C_lin(F) (s = 0) and the quenched crossing C_q
 (s = sqrt 3), how negative does the exponent get? If |2F chi*| <= 1 + o(1) throughout, a network initialized
-anywhere between the two loci loses at most L/(2F) nats of log-gain against one at C_q: the flat root that
-makes the LOCATION error large (F^-1/2) makes the CONSEQUENCE small (1/(2F) per layer) until L ~ 2F.
+anywhere between the two loci loses at most L/(2F) nats of log-gain against one at C_q: the flat root that makes
+the location error large (F^-1/2) makes the consequence small (1/(2F) per layer) until L ~ 2F.
 
-Observed on 2026-09-18 (4 seeds, tanh, sigma_b = 0): the chain follows s^2/3 - 1 for s >= 0.25, never goes
-below -0.96, and at s = 0 exactly returns ~0 (the state variance vanishes at the linear threshold, which is
-why the theorem needs s0 > 0; a boundary layer of width s ~ 0.1 connects the two).
+Observed (4 seeds, tanh, sigma_b = 0): the chain follows s^2/3 - 1 for s >= 0.25, never goes below -0.96, and at
+s = 0 returns about 0 (the state variance vanishes at the linear threshold, which is why the theorem needs s0 > 0;
+a boundary layer of width s ~ 0.1 connects the two).
 
 Usage: python theory/window_sweep.py -> theory_out/window_sweep.json
 """

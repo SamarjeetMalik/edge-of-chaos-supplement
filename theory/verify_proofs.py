@@ -106,7 +106,7 @@ def lem_L3a():
 
 
 def lem_L3b_steps():
-    """The displayed steps of the rewritten numerator bound: interlacing, trace, spectrum, variance."""
+    """The displayed steps of the numerator bound: interlacing, trace, spectrum, variance."""
     bad = []; phi, dphi = np.tanh, lambda z: 1 / np.cosh(z) ** 2
     for trial in range(300):
         F = int(RNG.integers(6, 60)); q = float(RNG.uniform(0.01, 3)); x = RNG.standard_normal(F)
@@ -300,7 +300,7 @@ def nextorder_and_L4():
 
 def prop_diffusion():
     """Proposition 7(b) [prop:diffusion]: the product law Gamma(x, c) x cosh(eta)^(1 - 2x) solves the stationary Fokker-Planck equation of the
-    layer diffusion when K = 2c (and not when K != 2c: the check has teeth), and E rho^2 = 1/(2x) under it."""
+    layer diffusion when K = 2c (and not when K != 2c, so the check can fail), and E rho^2 = 1/(2x) under it."""
     c, x = 2.0, 1.3
     def resid(K, n):
         Y = np.linspace(-6, 2.5, n); E = np.linspace(-5, 5, n); hY, hE = Y[1] - Y[0], E[1] - E[0]
@@ -384,7 +384,7 @@ def lem_localize():
 
 
 def prop_critical_floor():
-    """Proposition [critical] Step 3 (the corner case, corrected after the items 15-16 review): from states with u = 1 - rho^2 < c_1 q^2 the
+    """Proposition [critical] Step 3 (the corner case): from states with u = 1 - rho^2 < c_1 q^2 the
     injection alone gives 1 - rho'^2 >= c q^2, however deep the corner. Exact chain step, tanh, F = 256, q in {1/F, 8/F, 0.1, 0.5} x
     u/q^2 in {1e-2, 1e-4, 1e-8}, 20000 draws each. Pass = min over all draws of (1 - rho'^2)/q^2 >= 0.1 (threshold set after a probe that gave
     min 0.24; disclosed)."""
@@ -452,7 +452,7 @@ def full_checks():
 
 
 def lem_L1_corner():
-    """L1(d) and Prop [bias] step (2): no atom at rho' = +-1, and the sigma_b > 0 ceiling on rho'^2 (added after the R-g review)."""
+    """L1(d) and Prop [bias] step (2): no atom at rho' = +-1, and the sigma_b > 0 ceiling on rho'^2."""
     from scipy.special import erf as _erf
     acts = {"tanh": (np.tanh, lambda y: 1 / np.cosh(y) ** 2),
             "erf": (lambda y: _erf(math.sqrt(math.pi) * y / 2), lambda y: np.exp(-math.pi * y * y / 4)),

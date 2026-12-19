@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""E1b out-of-sample test: the C_q batch-gradient slope at settings the model has never seen.
+"""E1b out-of-sample test: the C_q batch-gradient slope at settings not previously measured.
 Pre-registration: experiments/PREREG_e1b_oos.md. This file, the predictions (theory_out/e1b_oos_predictions.json)
-and the pre-registration are committed together BEFORE --measure is first run.
+and the pre-registration are committed together before --measure is first run.
 
 The model (experiments/e1b_step2b_model.py, fixed 2026-09-19): per input, log||delta_b||^2 does a zero-drift walk
 from the output whose across-input variance grows at v = psi'(F/2)(3E c^2/(E c)^2 - 1)/2 per layer, with

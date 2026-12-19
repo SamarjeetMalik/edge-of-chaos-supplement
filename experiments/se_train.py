@@ -7,7 +7,7 @@ float64, weights N(0, g/F), no biases. Initializations: g_lin(F), C_q (E1's froz
 training set, standardize each component).
 Optimizers, 3000 steps, batch 128:
   (a) sgd_tuned   plain SGD, learning rate tuned per arm on TUNE_SEED over LRS_SGD
-  (b) sgd_fixed   plain SGD at ONE learning rate per (task, F, r): the rate tuned for the g_lin(F) arm, applied to every init
+  (b) sgd_fixed   plain SGD at one learning rate per (task, F, r): the rate tuned for the g_lin(F) arm, applied to every init
   (c) lars        per-layer-normalized SGD: each weight matrix steps by lr * ||W|| * grad / ||grad|| (removes cross-layer spread),
                   tuned per arm over LRS_LARS
   (d) adam        Adam (default betas), tuned per arm over LRS_ADAM
@@ -65,7 +65,7 @@ def gain(F, init):
 
 
 def build_split(F, L, seed, g, device):
-    """E1's network with the SAME draws (e1_depth.draw_weights) and scaling, but one leaf tensor per layer. E1's single (L, F, F) tensor
+    """E1's network with the same draws (e1_depth.draw_weights) and scaling, but one leaf tensor per layer. E1's single (L, F, F) tensor
     indexed as Ws[l] makes autograd materialize a full (L, F, F) gradient per layer, O(L^2 F^2) per step; the maths is identical."""
     Win, Ws, Wout = E.draw_weights(F, L, seed)
     ps = [Win / math.sqrt(E.NPCA)] + [Ws[l] * math.sqrt(g / F) for l in range(L)] + [Wout / math.sqrt(F)]

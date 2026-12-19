@@ -1,33 +1,24 @@
 #!/usr/bin/env python3
-"""
-E2 / W5 -- C_ind at sigma_b > 0, where C_lin does not exist.
+"""E2: C_ind at sigma_b > 0, where C_lin does not exist.
 
-The backbone's single largest self-declared limitation (s.12): "sigma_b = 0 throughout:
-a nonzero bias removes the origin as a fixed point and Proposition 1 does not apply, so
-nothing here speaks to that case."  C_ind never used the origin -- it solves for the fixed
-point the recursion actually reaches -- so it is defined exactly where C_lin is not.
+A nonzero bias removes the origin as a fixed point, so Proposition 1 does not apply.
+C_ind does not use the origin: it solves for the fixed point the recursion reaches, so
+it is defined where C_lin is not.
 
-THE APPARENT TENSION, AND ITS RESOLUTION.
-an internal note s.6 derives that the sigma_b term **cancels exactly** in the node-difference SDE
-(eq. 25-26): the same bias b^(l) is added to every node, so it is common-mode and drops
-out of any node difference.  C_ind says the crossing **moves** with sigma_b.  Both are
-true, and they are not about the same channel:
+The bias acts through one of two channels:
 
-  * ADDITIVE channel -- bias enters each node embedding identically, so it cancels in
-    node differences and in the tangent recursion.  This is the internal note s.6's cancellation, and
-    it is exact.
-  * MULTIPLICATIVE channel -- bias inflates the state magnitude q*, which depresses
-    phi'(Z), which is a multiplicative factor in the tangent map.  This is C_ind's route,
-    and it survives.
+  * Additive: the same bias b^(l) is added to every node, so it cancels in node
+    differences and in the tangent recursion (an internal note s.6, eq. 25-26). This
+    cancellation is exact.
+  * Multiplicative: the bias inflates the state magnitude q*, which depresses phi'(Z),
+    a multiplicative factor in the tangent map. C_ind moves with sigma_b through this
+    channel.
 
-The repository's own reference implementation already encodes this, and says so:
-`log_paper/bias_gated_fractality.tangent_growth_grid` -- "The bias enters the FORWARD pass
-only; it is absent from the tangent recursion. That is exactly the mechanism under test:
-the bias acts purely by moving the fixed point off the origin and thereby depressing
-tanh'(z*)^2."  So the internal note s.6 closes the additive route; C_ind uses the multiplicative one.
-**No contradiction. Two channels, one closed, one open.**  H1-H3 below test it.
+The reference implementation (log_paper/bias_gated_fractality.tangent_growth_grid)
+encodes the same split: the bias enters the forward pass only and is absent from the
+tangent recursion. H1-H3 below test it.
 
-Predictions to beat (iclr_paper/FINDING_meanfield_sees_no_displacement.md, tanh):
+Predictions (iclr_paper/FINDING_meanfield_sees_no_displacement.md, tanh):
     sigma_b   0      0.05     0.1      0.3      0.6
     C_ind   =C_lin  1.0050  1.0836   1.3029   1.5386
 
@@ -74,10 +65,9 @@ SEEDS = [42, 7, 13, 21, 37, 55, 71, 89]
 SIGMA_B = [0.0, 0.05, 0.1, 0.3, 0.6]
 F_DEF, L_DEF, S_DEF, RES = 6, 160, 8, 120
 C1_A = 0.5632                       # finite-width law, boundary_extensions.py.
-#                                   UNUSED since 2026-08-29: kept for provenance
-#                                   only. Do NOT reintroduce `s * (1 + C1_A/F)` --
-#                                   that scales the crossing, not the conic radius.
-#                                   Use induced_boundary.sigma_s_on_ray_fw.
+#                                   Unused; kept for provenance. Do not apply it as
+#                                   `s * (1 + C1_A/F)`: that scales the crossing, not
+#                                   the conic radius. Use induced_boundary.sigma_s_on_ray_fw.
 MIN_FREE_GB = 5.0
 
 
@@ -105,10 +95,9 @@ def c_ind_prediction(sb, act="tanh", F=F_DEF):
     phi, dphi = ACTIVATIONS[act]
     g = g_critical(phi, dphi, sigma_b=sb)
     s = sigma_s_on_ray(g)
-    # SETTLED 2026-08-29. Was `s * fw`, which scales the ray CROSSING; the
-    # finite-width law scales the conic RADIUS (CLAIM_LEDGER L5a), so the
-    # crossing is sqrt(g*fw^2 - ray_frac^2). Shares one definition with
-    # induced_boundary.sigma_s_on_ray_fw so the two cannot drift apart again.
+    # The finite-width law scales the conic radius (CLAIM_LEDGER L5a), not the ray
+    # crossing, so the crossing is sqrt(g*fw^2 - ray_frac^2). Uses the definition in
+    # induced_boundary.sigma_s_on_ray_fw.
     return g, s, sigma_s_on_ray_fw(g, F)
 
 
@@ -123,13 +112,12 @@ def q0(A, F):
 
 
 def reconciliation(A, F, L, sbs):
-    """H1-H3: bias acts through the STATE, not additively.
+    """H1-H3: bias acts through the state, not additively.
 
-    H1  state magnitude mean|Z| RISES with sigma_b
-    H2  E[phi'(Z)^2] FALLS with sigma_b        (the multiplicative channel)
-    H3  the bias is common-mode across nodes, so it cancels EXACTLY in any node
-        difference (the additive channel the internal note s.6 closes) -- checked directly on the
-        forward pass, not asserted.
+    H1  state magnitude mean|Z| rises with sigma_b
+    H2  E[phi'(Z)^2] falls with sigma_b        (the multiplicative channel)
+    H3  the bias is common-mode across nodes, so it cancels exactly in any node
+        difference (the additive channel); checked directly on the forward pass.
     """
     n = A.shape[0]
     mu = float(np.abs(np.linalg.eigvalsh(A)).max())
@@ -138,9 +126,8 @@ def reconciliation(A, F, L, sbs):
     phi, _ = ACTIVATIONS["tanh"]
     out = []
     for sb in sbs:
-        # Averaged over SEEDS.  A single weight realization is far too noisy to
-        # gate a monotonicity claim on -- an earlier version did exactly that and
-        # H1/H2 flipped between two runs that differed only in L and sigma_b.
+        # Averaged over SEEDS: a single weight realization is too noisy to gate a
+        # monotonicity claim on.
         aZ, d2 = [], []
         for s in SEEDS:
             rng = np.random.default_rng(s)
@@ -169,7 +156,7 @@ def reconciliation(A, F, L, sbs):
                         E_dphi2_se=float(np.std(d2, ddof=1) / np.sqrt(len(d2))),
                         q_star_meanfield=float(qmf)))
 
-    # H3: rerun the SAME weight stream at two bias scales and compare NODE DIFFERENCES
+    # H3: rerun the same weight stream at two bias scales and compare node differences
     # of the pre-activation. The bias term is 1_n (x) b, identical on every node, so
     # every node difference must be bias-independent to machine precision -- at the
     # first layer exactly, and thereafter only insofar as the map stays linear.

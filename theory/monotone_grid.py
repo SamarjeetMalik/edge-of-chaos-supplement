@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Revision diagnostic (written 2026-11-12, before any run of this script): is the exact chain's exponent monotone in the gain
-across the critical window?  It is NOT a proof of uniqueness and not a registered prediction; it is reported whatever it shows.
+"""Diagnostic (written 2026-11-12, before any run of this script): is the exact chain's exponent monotone in the gain
+across the critical window?  It is not a proof of uniqueness and not a registered prediction; it is reported whatever it shows.
 
 Exact (q, rho) chain at sigma_b = 0 (tanh), the chain of theory/verify_proofs.py::chain_run.  Field 2F chi*_F(g) on the grid
 s = nu sqrt(F) in [0.4, 2.4], step 0.05 (41 points, 40 increments), at F = 64, 256, 1024, 4096.  The seed is the same at every g

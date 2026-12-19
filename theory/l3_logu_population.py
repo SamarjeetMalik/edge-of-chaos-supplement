@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""L3 repair route, numerical checks (2026-09-18, EXPLORATORY, see paper/PROOF_AUDIT.md).
+"""Exploratory numerical checks for the log-u step of the proof (L3 in paper/PROOF_AUDIT.md), 2026-09-18.
 (i) population contraction 1-r^2 >= (1-rho^2)(1 + c q rho^2), exact Gauss-Hermite; (ii) raw sampling log-loss
-near the corner. Output of the combined drift test is in theory/l3_logu_drift.py."""
+near the corner. The combined drift test is in theory/l3_logu_drift.py."""
 import numpy as np
 xs, ws = np.polynomial.hermite_e.hermegauss(200); ws = ws/ws.sum()
 phi = np.tanh; dphi = lambda z: 1/np.cosh(z)**2

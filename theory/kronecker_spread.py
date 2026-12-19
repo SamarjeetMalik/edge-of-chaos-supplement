@@ -1,44 +1,40 @@
 #!/usr/bin/env python3
-"""
-W3 -- the Kronecker/vectorized analysis, and the spectral-deficit hypothesis.
+"""W3: Kronecker/vectorized analysis and the spectral-deficit hypothesis.
 
-Two jobs.
-
-(A) --selftest : verify, numerically against direct simulation, the four claims of
-    an internal note section 8 that we intend to reuse.  Two of them ship with `TODO` proofs
-    in the source and one with `(TODO: verify)`, so nothing here may be taken on trust.
+(A) --selftest: verify, numerically against direct simulation, four claims of an
+    internal note (section 8) that we intend to reuse. In the source, two have
+    `TODO` proofs and one is marked `(TODO: verify)`.
 
       A1  Lemma 8.4   E[M_k] = sigma_s^2 I + sigma_n^2 (I_F (x) A^2),   M = L^T L
       A2  Thm 8.5     E||Delta_{k+1}||^2 = sigma_s^2||Delta_k||^2 + sigma_n^2||u_k||^2
                       i.e. E[d^2_{k+1}] = E[d^2_k] (sigma_s^2 + sigma_n^2 Q_k)
-      A3  Lemma 8.7   H^(k) = sum_n A^n X C_n^(k)   (power series; note the
-                      convention flip vs the source, which is almost certainly the
-                      "notational mixup with n" Cor. 8.8 flags)
-      A4  the `sigma_s > 1/sqrt(n)` corollary, flagged `(TODO: verify)` in the source
+      A3  Lemma 8.7   H^(k) = sum_n A^n X C_n^(k)   (power series; the product
+                      order is reversed relative to the source, which is probably
+                      the "notational mixup with n" flagged at Cor. 8.8)
+      A4  the `sigma_s > 1/sqrt(n)` corollary, marked `(TODO: verify)` in the source
 
-(B) --pilot : the PRE-REGISTERED spectral-deficit regression on the existing 17 graphs.
-    Read `experiments/PREREG_spread.md` first.  That file was written before this one was
-    run and fixes the predictor, the response, the model, the gates and the multiplicity
-    correction.  **This 17-graph run is a pilot and is explicitly non-decisive** -- the
-    corpus was assembled to span mu_max, not pi.  The gate is evaluated on the >= 40-graph
-    E8 corpus only.
+(B) --pilot: the pre-registered spectral-deficit regression on the existing 17
+    graphs. experiments/PREREG_spread.md, written before this was run, fixes the
+    predictor, response, model, gates and multiplicity correction. The 17-graph
+    run is a pilot and is not decisive: the corpus was assembled to span mu_max,
+    not pi. The gate is evaluated on the E8 corpus (>= 40 graphs) only.
 
-CONVENTIONS.  We use the backbone's recursion (report eq. 1), H in R^{N x F}:
+Conventions. We use the backbone recursion (report eq. 1), H in R^{N x F}:
 
     H^{l+1} = phi( sigma_s H^l W_s^l  +  sigma_n A H^l W_n^l )
 
-so the graph acts on the LEFT (nodes) and weights on the RIGHT (channels), with
-W entries iid N(0, 1/F).  Column-major vec gives
+so the graph acts on the left (nodes) and weights on the right (channels), with
+W entries iid N(0, 1/F). Column-major vec gives
 
     vec(H W)   = (W^T (x) I_N) vec(H)
     vec(A H W) = (W^T (x) A)   vec(H)
     =>  L_l = sigma_s (W_s^T (x) I_N) + sigma_n (W_n^T (x) A)
 
-an internal note Def. 8.1 writes L = sigma_s(W_s (x) I) + sigma_agg(W_agg (x) A) under the
-mirrored (left-multiplied weights, row-major vec) convention.  The two are related by
-the perfect-shuffle permutation and have identical spectra, so every statement below
-transfers; but the ORDER of the weight product in the power series reverses, which is
-what Cor. 8.8's flagged mixup is about.  We state our convention and keep it.
+The internal note's Def. 8.1 writes L = sigma_s(W_s (x) I) + sigma_agg(W_agg (x) A)
+under the mirrored convention (left-multiplied weights, row-major vec). The two are
+related by the perfect-shuffle permutation and have identical spectra, so the
+statements transfer, but the order of the weight product in the power series
+reverses.
 
 Usage:
     python theory/kronecker_spread.py --selftest
@@ -93,7 +89,7 @@ def graph_zoo():
 
 
 # --------------------------------------------------------------------------------------
-# The functionals.  Fixed by experiments/PREREG_spread.md -- closed list, no additions.
+# The functionals. Fixed by experiments/PREREG_spread.md (closed list, no additions).
 # --------------------------------------------------------------------------------------
 
 def spectral_functionals(A):
@@ -128,16 +124,13 @@ def _L(A, Ws, Wn, ss, sn):
 
 
 def check_lemma_84_exact(A, F=4, ss=0.9, sn=0.35, rng=None):
-    """A1a. The ALGEBRAIC half of Lemma 8.4, for FIXED weights -- no randomness, so this
-    is an identity check at machine precision, not a tolerance check:
+    """A1a. Algebraic half of Lemma 8.4 for fixed weights, checked at machine precision:
 
         L^T L = ss^2 (Ws Ws^T (x) I) + ss sn (Ws Wn^T (x) A)
               + sn ss (Wn Ws^T (x) A) + sn^2 (Wn Wn^T (x) A^2)        (A symmetric)
 
     Taking expectations then needs only E[Ws Ws^T] = I and E[Ws Wn^T] = 0, which A1b
-    checks.  Splitting the lemma this way is also how the proof should be written: the
-    source's `TODO: Fill in` hides an algebraic step and two elementary moments, not a
-    hard estimate.
+    checks.
     """
     rng = rng or np.random.default_rng(RNG_SEED)
     N = A.shape[0]
@@ -153,11 +146,10 @@ def check_lemma_84_exact(A, F=4, ss=0.9, sn=0.35, rng=None):
 
 
 def check_lemma_84_moments(F=4, draws=(20000, 80000), rng=None):
-    """A1b. The STATISTICAL half: E[Ws Ws^T] -> I_F and E[Ws Wn^T] -> 0 for W ~ N(0,1/F).
+    """A1b. Statistical half: E[Ws Ws^T] -> I_F and E[Ws Wn^T] -> 0 for W ~ N(0,1/F).
 
-    Reported as a CONVERGENCE check across a 4x increase in draws -- the deviation must
-    fall by roughly 2x.  A single-tolerance pass at one draw count says nothing about
-    whether the estimator is converging to the claimed limit.
+    Deviations are reported at two draw counts (4x apart; they should fall by roughly 2x),
+    so convergence to the claimed limit can be seen.
     """
     rng = rng or np.random.default_rng(RNG_SEED)
     out = []
@@ -176,13 +168,13 @@ def check_lemma_84_moments(F=4, draws=(20000, 80000), rng=None):
 
 
 def check_thm_85(A1, A2, F=4, ss=0.9, sn=0.35, draws=200000, rng=None):
-    """A2. The EXACT one-step identity behind Thm 8.5, conditional on the states:
+    """A2. The exact one-step identity behind Thm 8.5, conditional on the states:
 
            E_W ||Delta_{k+1}||^2 = ss^2 ||Delta_k||^2 + sn^2 ||u_k||^2,
            u_k = vec(A1 H1) - vec(A2 H2).
 
     Dividing by ||Delta_k||^2 gives E[d^2_{k+1}] = E[d^2_k](ss^2 + sn^2 Q_k) with
-    Q_k = ||u_k||^2 / ||Delta_k||^2 -- i.e. exactly the internal note Thm 8.5 with the source's
+    Q_k = ||u_k||^2 / ||Delta_k||^2, i.e. Thm 8.5 of the internal note with the source's
     C sigma^2 equal to 1 under the N(0, 1/F) normalization.
     """
     rng = rng or np.random.default_rng(RNG_SEED + 1)
@@ -205,12 +197,11 @@ def check_thm_85(A1, A2, F=4, ss=0.9, sn=0.35, draws=200000, rng=None):
 
 def check_lemma_87(A, F=3, ss=0.9, sn=0.35, K=4, rng=None):
     """A3. H^(k) = sum_{m=0}^{k} A^m X C_m^(k), with C_m^(k) a sum over subsets P of
-    {1..k} with |P| = m of the LAYER-ORDERED product W^(1)_{p1} ... W^(k)_{pk}
+    {1..k} with |P| = m of the layer-ordered product W^(1)_{p1} ... W^(k)_{pk}
     (W_n if the layer is in P, else W_s), scaled by ss^{k-m} sn^m.
 
-    The source writes the product as W^(k)...W^(1) -- reversed -- which is correct for
-    its left-multiplication convention and wrong for ours.  Verifying the order is the
-    point of this check.
+    The source writes the product as W^(k)...W^(1), which is correct for its
+    left-multiplication convention and reversed for ours; this check verifies the order.
     """
     rng = rng or np.random.default_rng(RNG_SEED + 2)
     N = A.shape[0]
@@ -235,12 +226,12 @@ def check_lemma_87(A, F=3, ss=0.9, sn=0.35, K=4, rng=None):
 
 
 def check_corollary_sqrt_n(A, F=6, draws=20000, rng=None):
-    """A4. The source's `sigma_s > 1/sqrt(n)` corollary carries `(TODO: verify)`.
+    """A4. The source's `sigma_s > 1/sqrt(n)` corollary is marked `(TODO: verify)`.
 
-    Measure the per-layer second-moment growth factor of the pure self term
-    (sigma_n = 0) under the two weight normalizations, and report the coefficient
-    that multiplies sigma_s^2.  Under N(0, 1/F) it must be 1 -- in which case the
-    corollary's `n` is a normalization artifact, not a graph-size effect.
+    Measures the per-layer second-moment growth factor of the pure self term
+    (sigma_n = 0) under the two weight normalizations, i.e. the coefficient that
+    multiplies sigma_s^2. Under N(0, 1/F) it must be 1, in which case the corollary's
+    `n` is a normalization artifact rather than a graph-size effect.
     """
     rng = rng or np.random.default_rng(RNG_SEED + 3)
     N = A.shape[0]
@@ -280,8 +271,8 @@ def selftest():
     (d1, e1_ss, e1_sn), (d2, e2_ss, e2_sn) = mom
     # Analytic per-entry standard errors for W ~ N(0, 1/F):
     #   Var[(Ws Ws^T)_ii] = 2/F,  Var[(Ws Ws^T)_ij] = 1/F,  Var[(Ws Wn^T)_ij] = 1/F.
-    # Gate the max over F^2 entries at 5 SE -- a fixed, principled bound.  The
-    # draw-to-draw ratio is itself a noisy max-statistic and is reported, not gated.
+    # Gate the max over F^2 entries at a fixed 5 SE. The draw-to-draw ratio is a
+    # noisy max-statistic, so it is reported and not gated.
     se_ss = np.sqrt(2.0 / (F_m * d2))
     se_sn = np.sqrt(1.0 / (F_m * d2))
     ok = (e2_ss < 5 * se_ss) and (e2_sn < 5 * se_sn)
@@ -324,7 +315,7 @@ def selftest():
     print(f"            and it is exactly 1 in this repo's normalization.  DO NOT SHIP")
     print(f"            THE COROLLARY AS STATED.  (Source flag: '(TODO: verify)'.)")
 
-    # ---- the pi range, which decides whether the pilot is even meaningful ------------
+    # ---- the pi range, which decides whether the pilot is meaningful -----------------
     print()
     pis = {lab: spectral_functionals(Ax)["x1_pi"] for lab, Ax in graph_zoo()}
     lo, hi = min(pis.values()), max(pis.values())
