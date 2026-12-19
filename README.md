@@ -9,10 +9,10 @@ Code, measured outputs and supplementary material for the paper.
 
 For the code, start with the first three files below; you do not need to open the data folders.
 
-1. `README.txt`: environment and how to run.
+1. `corrections/README.txt`: environment and how to run.
 2. `REPRODUCE_TIERS.md`: a quick tier (minutes, no GPU), a full tier, and which script makes each figure and main table.
 3. `PREREG_INDEX.md`: every written protocol, its amendments, its results, and what its date can and cannot show.
-4. `REPRODUCTION.md`: every command, the pooling rules and the notes on re-running (moved here from the paper's appendix). `README.txt` predates this and calls it Appendix M.
+4. `REPRODUCTION.md`: every command, the pooling rules and the notes on re-running (moved here from the paper's appendix). Some older files call it "Appendix M".
 
 | Folder | What it holds | Files |
 |---|---|---|
@@ -32,6 +32,7 @@ reads the ones it needs.
 
 The original files are left unchanged so that `TIMESTAMPS/verify.sh` still checks them. Newer versions are in `corrections/`:
 
+- `README.txt`: the original gives the submission title and calls `REPRODUCTION.md` "Appendix M of the paper".
 - `degenerate_crossing.json`: the original predates a fix to the softsign quadrature in `theory/degenerate_crossing.py` (it gives c_phi = 5.58 for softsign; the current code gives 0.101).
 - `e3b_layer_analysis.json`: same estimates and verdicts; bootstrap interval ends differ because input files are now read in sorted order.
 
