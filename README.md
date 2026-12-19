@@ -5,7 +5,7 @@ Samarjeet Malik, ICLR 2027.
 
 Code, measured outputs and supplementary material for the paper.
 
-**Proofs:** [`SUPPLEMENT.pdf`](SUPPLEMENT.pdf) holds every proof in full and the experimental records. Theorem, proposition and lemma numbers are the same as in the paper.
+**Proofs:** [`SUPPLEMENT.pdf`](SUPPLEMENT.pdf) holds every proof in full, the experimental records and the supplementary notes the paper cites. Theorem, proposition and lemma numbers are the same as in the paper.
 
 For the code, start with the first three files below; you do not need to open the data folders.
 
