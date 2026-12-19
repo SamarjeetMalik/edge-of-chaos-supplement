@@ -1,4 +1,4 @@
-# How Root Multiplicity Displaces the Finite-Width Edge of Chaos in MLPs and Regular Message-Passing Networks with Uniform Inputs
+# From Double Root to Square Root: The Finite-Width Edge of Chaos
 
 Samarjeet Malik, ICLR 2027.
 
