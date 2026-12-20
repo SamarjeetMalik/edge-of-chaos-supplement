@@ -1,4 +1,4 @@
-# From Double Root to Square Root: The Finite-Width Edge of Chaos in MLPs and Uniform-Input Regular Graphs
+# From Double Root to Square Root: The Finite-Width Edge of Chaos in MLPs and Non-Bipartite Uniform-Input Regular Graphs
 
 Samarjeet Malik, ICLR 2027.
 
