@@ -13,7 +13,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-plt.rcParams.update({"font.size": 9, "axes.labelsize": 9, "xtick.labelsize": 8, "ytick.labelsize": 8, "legend.fontsize": 7.5,
+plt.rcParams.update({"font.size": 9, "axes.labelsize": 9, "xtick.labelsize": 8, "ytick.labelsize": 8, "legend.fontsize": 8,
                      "axes.spines.top": False, "axes.spines.right": False, "savefig.bbox": "tight", "pdf.fonttype": 42})
 
 EXACT = [(8, 3.1902), (16, 2.8224), (24, 2.6961), (64, 2.5670), (256, 2.5161), (1024, 2.5040), (2048, 2.502)]   # exact chi^2 value P(F)
@@ -24,7 +24,7 @@ HELDOUT_POWERED = [(1150, 2.5016, 0.0391)]                       # registered po
 
 def draw(ax, legend=True):
     ax.axhline(2.5, color="gray", ls="--", lw=0.9, label=r"proved limit $5/2$")
-    ax.plot(*zip(*EXACT), "-", color="#b2182b", lw=1.0, label=r"exact $\chi^2$ value $P(F)$")
+    ax.plot(*zip(*EXACT), "-", color="#b2182b", lw=1.0, label="exact finite-width value")
     ax.errorbar([p[0] for p in EXPLORE], [p[1] for p in EXPLORE], yerr=[p[2] for p in EXPLORE], fmt="o", ms=3.2, color="0.45",
                 capsize=1.5, lw=0.8, label="exploratory runs")
     ax.errorbar([p[0] for p in HELDOUT_OPEN], [p[1] for p in HELDOUT_OPEN], yerr=[p[2] for p in HELDOUT_OPEN], fmt="s", ms=3.6,
@@ -39,6 +39,6 @@ def draw(ax, legend=True):
 
 
 if __name__ == "__main__":
-    fig, ax = plt.subplots(figsize=(3.6, 2.1))
+    fig, ax = plt.subplots(figsize=(3.9, 2.4))
     draw(ax)
     p = os.path.join(HERE, "figures", "figRelu.pdf"); fig.savefig(p); print("wrote", p)

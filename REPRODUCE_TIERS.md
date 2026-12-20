@@ -17,6 +17,9 @@ major versions (2.5, 2.4 and 2.0) with identical conclusions; the one case where
 
 ## Tier 0: integrity (about 1 minute, no Python packages)
 
+> The integrity check below works only on a git clone after `git checkout timestamped-record`; on a later
+> version of the files, or on a zip download, it reports failures.
+
 ```
 bash TIMESTAMPS/verify.sh          # every file against SHA256SUMS.txt; the RFC 3161 receipts; needs OpenSSL 3 for the receipt check
 ```
@@ -36,7 +39,7 @@ at the check that imports networkx, which is why `networkx` is listed above.
 The commands under "Commands that analyse" in Appendix M read the stored outputs and print the numbers in the paper's tables. Examples:
 
 ```
-python experiments/eg_width_audit.py analyze        # the pooled width audit (Table 1, the bias, softsign and rate rows)
+python experiments/eg_width_audit.py analyze        # the pooled width audit (Tables 1 and 4, the bias, softsign and rate rows)
 python experiments/ef_bipartite_audit.py analyze    # the pooled bipartite crossings
 python experiments/sg_merge.py analyze              # input merging, MLP
 python experiments/sg_merge_graphs.py analyze       # input merging on graphs (registered during the discussion period; byte-identical when rerun from this repository)
@@ -47,9 +50,9 @@ python experiments/sh_backward.py analyze         # the backward-signal test (re
 python theory/uniqueness_pieces.py --merge          # the two pieces of the uniqueness proof on the exact chain (post hoc; one width per call: `F`)
 ```
 
-Spot check (13 Nov 2026, fresh environment above, `python -I experiments/eg_width_audit.py analyze`, 5 s): the printed numbers equal the paper's (pooled exponent -0.560 [-0.664, -0.459]; outcome "CLAIM CHANGED" as in Table 4). The regenerated `eg_audit_analysis.json` differs from the shipped file only in the last digits of some floats (about 1e-16 relative, a numpy-version effect); no value differs by more than 1e-9. Only this one Tier 2 command was run in a clean environment; the others were not.
+Spot check (13 Nov 2026, fresh environment above, `python -I experiments/eg_width_audit.py analyze`, 5 s): the printed numbers equal the paper's (pooled exponent -0.560 [-0.664, -0.459]; outcome "CLAIM CHANGED" as in Table 5). The regenerated `eg_audit_analysis.json` differs from the shipped file only in the last digits of some floats (about 1e-16 relative, a numpy-version effect); no value differs by more than 1e-9. Only this one Tier 2 command was run in a clean environment; the others were not.
 
-The per-realization fields behind every cell of Table 1 and the audited tests are in `theory_out/` and `iclr_out/` (Appendix M, "Which raw outputs are shipped").
+The per-realization fields behind every cell of Tables 1 and 4 and the audited tests are in `theory_out/` and `iclr_out/` (Appendix M, "Which raw outputs are shipped").
 Checksums of all of them are in `TIMESTAMPS/SHA256SUMS.txt`.
 
 ## Tier 3: re-running the measurements (hours to days, GPU recommended)
@@ -69,17 +72,27 @@ The intervals overlap in both cells and the verdicts agree; the point estimates 
 
 ## Which paper element comes from which script
 
-| Element | Script or file |
+Figure and table numbers in this section are those of the camera-ready paper. Elsewhere in this repository they are those of
+`SUPPLEMENT.pdf`, the long version, unless a line says otherwise.
+
+| Camera-ready element | Script or file |
 |---|---|
 | Figures 1, 2 | `paper/make_figure_schematic.py` |
-| Figure 3 and the width-law figure | `paper/make_figure_widthlaw.py` |
-| ReLU panel of Figure 4 | `paper/make_figure_relu.py` |
-| Four appendix figures (width decay, forest plot, four-graph field, alignment scatter) | `paper/make_figures_revision.py` |
-| Three appendix figures (mean-field null, Conjecture 1 check, bias panel) | `paper/make_figures_2027.py` |
-| Four appendix figures (speckle, averaging, displacement, activations) | generated under `sweeps/`, copied unchanged |
-| Table 1 (width audit) | `experiments/eg_width_audit.py`, `experiments/scaling_study.py` |
-| Tables 2 and 4 (the 22 predictions) | one protocol, script and result file per row, listed in `PREREG_INDEX.md` |
-| Numerical checks of Theorems 1-4 and the lemmas and propositions of Appendix C | `theory/verify_proofs.py --full` |
+| Figures 3, 4, 7 (constant, width law, softsign) | `paper/make_figure_widthlaw.py` |
+| Figure 5 (ReLU) | `paper/make_figure_relu.py` |
+| Figure 6 (outcomes) | drawn in the paper's LaTeX source from the outcomes in Table 5; no script |
+| Tables 1 and 4 (width audit) | `experiments/eg_width_audit.py`, `experiments/scaling_study.py` |
+| Table 2 (known and new) | text; no script |
+| Table 3 (irregular graphs) | `experiments/eh_audit.py` |
+| Table 5 (the 22 predictions) | one protocol, script and result file per row, listed in `PREREG_INDEX.md`; row IDs in `PROVENANCE_CLASSES.md` |
+| Table 6 (bias) | predicted: `theory/t2_bias_expansion.py --predict`; measured: `experiments/bias_scaling.py`, pooled by `experiments/eh_audit.py` |
+
+| Elsewhere | Script or file |
+|---|---|
+| Four figures of `SUPPLEMENT.pdf` (width decay, forest plot, four-graph field, alignment scatter) | `paper/make_figures_revision.py` |
+| Three figures of `SUPPLEMENT.pdf` (mean-field null, Conjecture 1 check, bias panel) | `paper/make_figures_2027.py` |
+| Four figures of `SUPPLEMENT.pdf` (speckle, averaging, displacement, activations) | generated under `sweeps/`, copied unchanged |
+| Numerical checks of Theorems 1-4 and the lemmas and propositions of Appendix C of `SUPPLEMENT.pdf` | `theory/verify_proofs.py --full` |
 | Existence and uniqueness (Corollary 2, Theorem U1) illustrations | `theory/continuity_grid.py --big`, `theory/monotone_grid.py`, `theory/small_width_scan.py` |
 | Width exponent against the range of widths | `theory/width_sensitivity.py` (note: `WIDTH_SENSITIVITY.md`) |
 | Where each registered prediction came from | `PROVENANCE_CLASSES.md` (with `PREREG_INDEX.md`) |

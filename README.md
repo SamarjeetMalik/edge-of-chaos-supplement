@@ -7,6 +7,10 @@ Code, measured outputs and supplementary material for the paper.
 
 **Proofs:** [`SUPPLEMENT.pdf`](SUPPLEMENT.pdf) holds every proof in full, the experimental records and the supplementary notes the paper cites. Theorem, proposition and lemma numbers are the same as in the paper.
 
+**Updates (December 2026).** Conjecture 1 is stated for connected non-bipartite graphs at gains close enough to the
+linear threshold; the wider statement does not hold (`theory/conjecture_counterexample.c`, `theory/conjecture_graphs.c`).
+The first page of `SUPPLEMENT.pdf` lists the other updates; where the older pages differ, the camera-ready paper applies.
+
 For the code, start with the first three files below; you do not need to open the data folders.
 
 1. `corrections/README.txt`: environment and how to run.

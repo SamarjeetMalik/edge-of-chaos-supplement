@@ -115,13 +115,11 @@ the result it examined.
 
 
 ## The fidelity gate.
- Every measurement runner asserts
-$\max|\text{ours} - \text{reference}| = 0.000\mathrm{e}{+}00$ --- bit-identical, not
-merely close --- against the validated reference field implementation before measuring
-anything. Reproducing this requires matching the reference's operation order: an
-otherwise-equivalent matrix product takes a different BLAS path and differs in the last
-unit in the last place, which fails the gate.
-
+Some measurement runners (for example `experiments/e1_width.py` and `e2_sigma_b.py`) assert a zero difference
+from the reference field implementation before measuring. **Not every runner does**: `scaling_study.py`,
+`bias_scaling.py`, `gpu_field.py`, `e1_field.py`, `eb_large_graphs.py`, `ef_bipartite_audit.py` and
+`bipartite_rate_v3.py` have no such assertion. Where the assertion exists, reproducing it requires matching the
+reference's operation order.
 
 ## Commands that measure.
  Grouped by kind.
